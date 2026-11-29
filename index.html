@@ -1,1 +1,122 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EmyTV - Watch For All</title><script src="https://sdk.minepi.com/pi-sdk.js"></script><script>try{Pi.init({version:"2.0",sandbox:true})}catch(e){}</script><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0f0f0f;color:#fff;padding-bottom:70px}.top{background:#000;padding:10px;text-align:center;border-bottom:3px solid #e50914;display:flex;align-items:center;justify-content:center;gap:10px}.logo{width:42px;height:42px;background:#e50914;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold}.logo-text{font-size:22px;font-weight:900}.logo-text span{color:#e50914}.logo-text small{display:block;font-size:10px;color:#aaa;letter-spacing:2px}.box{max-width:400px;margin:30px auto;padding:20px;background:#1a1a1a;border-radius:15px;text-align:center}.box input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:none}.btn{background:#e50914;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;width:100%;color:#fff}.btn-pi{background:#6d28d9;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;width:100%;color:#fff;margin-top:10px}.btn-pay{background:#f59e0b;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;color:#000;margin-top:10px;width:100%}.hero{padding:20px;text-align:center}.hero h1{font-size:28px}.hero h1 span{color:#e50914}.search{width:92%;margin:10px 4%;padding:13px;border-radius:25px;border:none}.cats{display:flex;gap:8px;overflow-x:auto;padding:5px 15px}.cat{background:#222;padding:8px 15px;border-radius:20px;white-space:nowrap;font-size:13px}.cat.on{background:#e50914}.card{background:#1a1a1a;border-radius:15px;overflow:hidden;margin:15px}.card img{width:100%;height:170px;object-fit:cover}.card-body{padding:12px}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333}.nav div{text-align:center;font-size:12px;color:#aaa}.set{margin:15px;padding:15px;background:#1a1a1a;border-radius:15px}.set input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none}.hidden{display:none}.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.95);z-index:99;display:none;padding:15px}.modal video,.modal iframe{width:100%;height:300px;border-radius:15px;background:#000}.premium{color:#f59e0b;font-size:12px;font-weight:bold}</style></head><body><div class="top"><div class="logo">E</div><div class="logo-text">EMY<span>TV</span><small>WATCH FOR ALL</small></div></div><div id="login"><div class="box"><div class="logo" style="margin:0 auto 10px;width:60px;height:60px;font-size:30px">E</div><h2 style="color:#e50914">EmyTV</h2><p style="color:#ccc;margin:10px 0">Watch TV For Everybody - Free</p><input id="nm" placeholder="Your Name / Pi Username"><input id="ph" placeholder="Phone / WhatsApp"><button class="btn" onclick="login()">LOGIN & WATCH FREE</button><button class="btn-pi" onclick="piLogin()">π Login with Pi</button><p id="pi-status" style="color:#aaa;font-size:13px;margin-top:10px"></p></div></div><div id="main" class="hidden"><div id="homePage"><div class="hero"><h1>Watch Everything.<br><span>For Everybody.</span></h1><p style="color:#ccc;margin:10px 0">Movies • Sports • News • Music • Comedy • Kids</p></div><input class="search" placeholder="🔍 Search movies, sports, news..."><div class="cats"><div class="cat on">All</div><div class="cat">Movies</div><div class="cat">Nollywood</div><div class="cat">Sports</div><div class="cat">News</div><div class="cat">Music</div><div class="cat">Comedy</div><div class="cat">Kids</div></div><div style="padding:5px 15px"><h2>🔥 Trending Now - For All</h2></div><div class="card"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800"><div class="card-body"><h3>1. Nollywood Movie - Love In Lagos</h3><p style="color:#aaa">MOVIE • Nollywood • FREE</p><button class="btn" style="margin-top:10px" onclick="playVideo('Love In Lagos','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4')">▶ Watch Now - FREE</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800"><div class="card-body"><h3>2. Football Highlights - Premier League</h3><p style="color:#aaa">SPORTS • Football • FREE</p><button class="btn" style="margin-top:10px" onclick="playVideo('Football Highlights','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4')">▶ Watch Now - FREE</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800"><div class="card-body"><h3>3. Breaking News Today - Nigeria</h3><p style="color:#aaa">NEWS • Live • FREE</p><button class="btn" style="margin-top:10px" onclick="playVideo('News Today','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4')">▶ Watch Now - FREE</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><div class="card-body"><h3>4. Latest Afrobeats Music Videos</h3><p style="color:#aaa">MUSIC • Afrobeats • FREE</p><button class="btn" style="margin-top:10px" onclick="playVideo('Afrobeats','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4')">▶ Watch Now - FREE</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1527224538127-2104bb71c51b?w=800"><div class="card-body"><h3>5. Comedy Skits - Funny Naija</h3><p style="color:#aaa">COMEDY • Skits • FREE</p><button class="btn" style="margin-top:10px" onclick="playVideo('Comedy','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4')">▶ Watch Now - FREE</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800"><div class="card-body"><h3>7. PREMIUM Action Movie - City War <span class="premium">⭐ PREMIUM</span></h3><p style="color:#aaa">MOVIE • Action • 1 Pi</p><button class="btn-pay" onclick="payPi('City War','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',1)">π Pay 1 Pi To Watch</button></div></div><div class="card"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800"><div class="card-body"><h3>8. PREMIUM Sports - Basketball & More <span class="premium">⭐ PREMIUM</span></h3><p style="color:#aaa">SPORTS • 0.5 Pi</p><button class="btn-pay" onclick="payPi('Basketball','https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',0.5)">π Pay 0.5 Pi To Watch</button></div></div></div><div id="setPage" class="hidden"><div class="set"><h2 style="color:#e50914">⚙️ Settings</h2><p style="margin:10px 0;color:#ccc">Your Profile</p><label>Your Name</label><input id="setName"><label>Phone</label><input id="setPhone"><label>Location</label><input value="Lagos, Nigeria"><button class="btn" onclick="saveSet()">Save Settings</button><button class="btn" style="background:#333;margin-top:10px" onclick="logout()">Logout</button><p style="margin-top:15px;color:#aaa;font-size:13px">App: EmyTV v1.0<br>For Everybody - Movies, Sports, News, Music</p></div></div><div class="nav"><div onclick="show('home')">🏠<br>Home</div><div onclick="show('home')">📺<br>Videos</div><div onclick="show('home')">🔥<br>Trending</div><div onclick="show('set')">⚙️<br>Settings</div></div></div><div class="modal" id="player"><h3 id="playTitle" style="margin:10px 0"></h3><video id="vid" controls autoplay></video><button class="btn" style="margin-top:15px" onclick="closePlayer()">✖ Close Player</button></div><script>function login(){document.getElementById('login').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('setName').value=document.getElementById('nm').value;document.getElementById('setPhone').value=document.getElementById('ph').value}function show(p){document.getElementById('homePage').classList.toggle('hidden',p!='home');document.getElementById('setPage').classList.toggle('hidden',p!='set')}function play(t){alert('Now Playing: '+t)}function saveSet(){alert('Settings Saved!')}function logout(){location.reload()}function piLogin(){var name=document.getElementById('nm').value;if(!name){var u=prompt('Enter your Pi Username');if(!u)return;document.getElementById('nm').value=u;name=u}document.getElementById('pi-status').textContent='Welcome @'+name;login()}function playVideo(title,url){document.getElementById('playTitle').textContent='Now Playing: '+title;var v=document.getElementById('vid');v.src=url;document.getElementById('player').style.display='block';v.play()}function closePlayer(){var v=document.getElementById('vid');v.pause();v.src='';document.getElementById('player').style.display='none'}async function payPi(title,url,amount){if(!confirm('Pay '+amount+' Pi to watch '+title+'?'))return;try{if(typeof Pi!=='undefined'&&Pi.createPayment){await Pi.createPayment({amount:amount,memo:'EmyTV - '+title,metadata:{title:title}},{onReadyForServerApproval:function(id){console.log(id)},onReadyForServerCompletion:function(id,tx){console.log(id,tx)},onCancel:function(id){alert('Payment cancelled')},onError:function(e){alert('Payment error: '+e)}});playVideo(title,url);return}}catch(e){}var ok=confirm('Pi Payment (Test Mode): Pay '+amount+' Pi for '+title+'?\nTap OK to unlock.');if(ok){alert('Payment Successful! Enjoy '+title);playVideo(title,url)}}</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emy Solar TV - Nollywood Movies, News & Entertainment</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:#fff}
+a{color:#ffcc00;text-decoration:none}
+header{background:#000;padding:15px;text-align:center;position:sticky;top:0;z-index:100}
+header h1{color:#ffcc00;font-size:26px}
+header p{font-size:13px;opacity:.8}
+.ticker{background:#c00;color:#fff;padding:8px;overflow:hidden;white-space:nowrap;font-weight:bold}
+.ticker span{background:#000;padding:3px 8px;margin-right:10px}
+.container{max-width:900px;margin:auto;padding:15px}
+.card{background:#1c1c1c;padding:15px;border-radius:12px;margin:15px 0}
+.card img,.card video{width:100%;border-radius:10px;margin-top:10px}
+button{background:#ffcc00;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button.green{background:#25D366;color:#fff}
+button.red{background:#c00;color:#fff}
+input,textarea,select{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:none}
+.movie-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.movie{background:#222;padding:10px;border-radius:10px;text-align:center}
+.movie img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+footer{background:#111;padding:25px 15px;text-align:center;margin-top:30px}
+#terms{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:9999;overflow:auto}
+#terms div{background:#fff;color:#000;max-width:600px;margin:30px auto;padding:20px;border-radius:10px}
+.comment{background:#2a2a2a;padding:8px;border-radius:8px;margin:5px 0;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="ticker"><span>BREAKING</span><marquee>Welcome to Emy Solar TV - Watch Nollywood Movies, News & Entertainment | Lagos, Nigeria - Stay tuned for latest breaking news</marquee></div>
+
+<header>
+<h1>☀️ EMY SOLAR TV</h1>
+<p>Movies • News • Entertainment</p>
+</header>
+
+<div class="container">
+
+<!-- LOGIN DEMO -->
+<div class="card">
+<h2>Welcome 👋</h2>
+<p>Enter any name to test (Demo Login)</p>
+<input id="username" placeholder="Enter your name">
+<button onclick="login()">Enter Site</button>
+<p id="welcomeMsg"></p>
+</div>
+
+<!-- MOVIES -->
+<h2>🎬 Nollywood Movies</h2>
+<div class="movie-grid">
+<div class="movie"><img src="https://via.placeholder.com/300x180?text=Love+In+Lagos"><h3>Love In Lagos</h3><button onclick="alert('Playing Love In Lagos - Demo')">▶ Watch</button></div>
+<div class="movie"><img src="https://via.placeholder.com/300x180?text=The+Wedding+Party"><h3>The Wedding Party</h3><button onclick="alert('Playing The Wedding Party - Demo')">▶ Watch</button></div>
+<div class="movie"><img src="https://via.placeholder.com/300x180?text=King+Of+Boys"><h3>King Of Boys</h3><button onclick="alert('Playing King Of Boys - Demo')">▶ Watch</button></div>
+<div class="movie"><img src="https://via.placeholder.com/300x180?text=Anikulapo"><h3>Anikulapo</h3><button onclick="alert('Playing Anikulapo - Demo')">▶ Watch</button></div>
+</div>
+
+<!-- NEWS ARTICLE -->
+<div class="card">
+<h2>📰 Latest News: Lagos Entertainment Booms</h2>
+<p><small>By Emy Solar TV • Today, Lagos</small></p>
+<img src="https://via.placeholder.com/800x400?text=Emy+Solar+TV+News">
+<p style="margin-top:10px">Nollywood continues to grow as more young creators join Emy Solar TV to share movies, music and stories from Lagos to the world.</p>
+<button onclick="likeNews(this)">❤️ Like (<span>0</span>)</button>
+<button onclick="shareNews()">🔗 Share</button>
+<button class="green" onclick="shareWhatsApp()">💬 Share to WhatsApp</button>
+<h3 style="margin-top:15px">💬 Comments</h3>
+<div id="comments"></div>
+<input id="commentInput" placeholder="Write your comment...">
+<button onclick="addComment()">Post Comment</button>
+</div>
+
+<!-- UPLOAD -->
+<div class="card">
+<h2>📤 Upload Video / Picture</h2>
+<p>Share your video or picture with Emy Solar TV community</p>
+<input type="file" id="uploadFile" accept="video/*,image/*" onchange="previewUpload(event)">
+<div id="preview"></div>
+<input id="uploadTitle" placeholder="Title of your video / picture">
+<textarea id="uploadDesc" placeholder="Describe it..."></textarea>
+<button class="green" onclick="submitUpload()">Upload Now</button>
+<p id="uploadMsg"></p>
+<div id="uploadedList"></div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+<h3>Emy Solar TV</h3>
+<p>Your Home for Nollywood Movies, News & Entertainment</p>
+<p style="margin:10px 0"><a href="mailto:emysolartv@gmail.com" style="color:#fff;">📧 emysolartv@gmail.com</a></p>
+<a href="https://wa.me/2348037895122?text=Hello%20Emy%20Solar%20TV" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:12px 20px;border-radius:25px;font-weight:bold;">💬 Chat on WhatsApp</a>
+<p style="margin-top:15px"><a href="#" onclick="document.getElementById('terms').style.display='block';return false;">Terms & Conditions</a> | <a href="#" style="color:#fff;">Privacy Policy</a></p>
+<p style="font-size:12px;opacity:.7;margin-top:10px">© 2026 Emy Solar TV. All rights reserved.</p>
+</footer>
+
+<!-- TERMS -->
+<div id="terms"><div>
+<h2>Terms & Conditions - Emy Solar TV</h2><br>
+<p><b>1.</b> Emy Solar TV provides movies, news and entertainment for personal viewing only.</p><br>
+<p><b>2.</b> Do not upload stolen, violent, or adult content. Bad content will be removed.</p><br>
+<p><b>3.</b> You are responsible for what you upload, share and comment.</p><br>
+<p><b>4.</b> We can remove any content that breaks our rules without notice.</p><br>
+<p><b>5.</b> For complaints, contact: emysolartv@gmail.com or WhatsApp +2348037895122</p><br>
+<button class="red" onclick="document.getElementById('terms').style.display='none'">Close</button>
+</div></div>
+
+<script>
+function login(){let n=document.getElementById('username').value; if(!n){alert('Enter name');return;} document.getElementById('welcomeMsg').innerText='Welcome, '+n+'! Enjoy Emy Solar TV';}
+function likeNews(btn){let s=btn.querySelector('span'); s.innerText=parseInt(s.innerText)+1;}
+function shareNews(){ if(navigator.share){navigator.share({title:'Emy Solar TV News',text:'Check this news on Emy Solar TV',url:window.location.href})} else {alert('Copy this link: '+window.location.href)} }
+function shareWhatsApp(){ window.open('https://wa.me/?text='+encodeURIComponent('Check this news on Emy Solar TV: '+window.location.href)) }
+function addComment(){let v=document.getElementById('commentInput').value; if(!v) return; let d=document.createElement('div'); d.className='comment'; d.innerText=v; document.getElementById('comments').appendChild(d); document.getElementById('commentInput').value='';}
+function previewUpload(e){let f=e.target.files[0]; if(!f) return; let url=URL.createObjectURL(f); let p=document.getElementById('preview'); if(f.type.startsWith('video')){p.innerHTML='<video controls src="'+url+'"></video>'} else {p.innerHTML='<img src="'+url+'">'} }
+function submitUpload(){let t=document.getElementById('uploadTitle').value; let p=document.getElementById('preview').innerHTML; if(!p){alert('Select video or picture first');return;} let list=document.getElementById('uploadedList'); let div=document.createElement('div'); div.className='card'; div.innerHTML='<h3>'+(t||'My Upload')+'</h3>'+p+'<p>Uploaded successfully (Demo - shows on your phone)</p>'; list.prepend(div); document.getElementById('uploadMsg').innerText='✅ Uploaded! Thank you for sharing.';}
+</script>
+</body>
+</html>
