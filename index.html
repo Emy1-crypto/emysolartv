@@ -118,5 +118,44 @@ function addComment(){let v=document.getElementById('commentInput').value; if(!v
 function previewUpload(e){let f=e.target.files[0]; if(!f) return; let url=URL.createObjectURL(f); let p=document.getElementById('preview'); if(f.type.startsWith('video')){p.innerHTML='<video controls src="'+url+'"></video>'} else {p.innerHTML='<img src="'+url+'">'} }
 function submitUpload(){let t=document.getElementById('uploadTitle').value; let p=document.getElementById('preview').innerHTML; if(!p){alert('Select video or picture first');return;} let list=document.getElementById('uploadedList'); let div=document.createElement('div'); div.className='card'; div.innerHTML='<h3>'+(t||'My Upload')+'</h3>'+p+'<p>Uploaded successfully (Demo - shows on your phone)</p>'; list.prepend(div); document.getElementById('uploadMsg').innerText='✅ Uploaded! Thank you for sharing.';}
 </script>
-</body>
+<div class="card">
+<h2>🎵 Fresh Moon - Official Songs</h2>
+<p>Watch & Enjoy | On Emy Solar TV</p>
+
+<h3>Fresh Moon - Song 1</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
+<iframe src="https://www.youtube.com/embed/ql-sf7DuuBc" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
+</div>
+
+<h3 style="margin-top:20px;">Fresh Moon - Song 2</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
+<iframe src="https://www.youtube.com/embed/WMJWOJP6yZ0" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
+</div>
+
+<h3 style="margin-top:20px;">Fresh Moon - Song 3</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
+<iframe src="https://www.youtube.com/embed/gFn1z23uOSg" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
+</div>
+
+<h3 style="margin-top:20px;">Fresh Moon - Song 4</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
+<iframe src="https://www.youtube.com/embed/Htp1cIf_qTE" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
+</div>
+
+<h3 style="margin-top:20px;">Fresh Moon - Song 5</h3>
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
+<iframe src="https://www.youtube.com/embed/juhbcHCyfDU" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<h2>❤️ Mama's Hands Never Tired</h2>
+<p>Mama na the pillar. Papa na the roof. Children na the future. African parents fit no get plenty, but dem go give you all wey dem get. Respect them while dem dey alive.</p>
+</div>
+
+<div class="card">
+<h2>📰 Latest News - Emy Solar TV</h2>
+<h3>Fresh Moon New Songs Don Drop</h3>
+<p>Fresh Moon don release new songs and we don put all of them for Emy Solar TV Music Section. Go watch, enjoy, and share.</p>
+</div></body>
 </html>
