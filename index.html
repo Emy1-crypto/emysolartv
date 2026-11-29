@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emysolartv</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+body{font-family:Arial;background:#0f0f0f;color:white;text-align:center;margin:0}
+.header{background:#ffcc00;color:black;padding:20px}
+button{background:#6a1b9a;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:18px;margin:10px}
+.video{background:#1e1e1e;margin:15px;border-radius:15px;padding:15px}
+.video img{width:100%;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>EMYSOLARTV</h1>
+<p>Entertainment | Gists | News | Music | Movies</p>
+<button onclick="loginWithPi()">Login with Pi</button>
+<p id="welcome"></p>
+</div>
+<div class="video">
+<img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800">
+<h3>Latest Gist: Entertainment News</h3>
+<button>Watch Now</button>
+</div>
+<div class="video">
+<img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800">
+<h3>Music & Videos</h3>
+<button>Watch Now</button>
+</div>
+<div class="video">
+<img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800">
+<h3>Breaking News & Talk Shows</h3>
+<button>Watch Now</button>
+</div>
+<p>© 2026 Emysolartv | Powered by Pi Network</p>
+<script>
+Pi.init({version:"2.0"});
+async function loginWithPi(){
+try{
+const auth=await Pi.authenticate(['username'],()=>{});
+document.getElementById('welcome').innerText="Welcome, @"+auth.user.username;
+}catch(e){alert("Open in Pi Browser to Login");}
+}
+</script>
+</body>
+</html>
