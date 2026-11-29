@@ -9,7 +9,7 @@ body{background:#0a0a0a;color:#fff;font-family:sans-serif;text-align:center;padd
 .ticker span{display:inline-block;animation:move 20s linear infinite}
 @keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
 .wrap{padding:15px}
-.logo-text{font-size:38px;font-weight:900;margin:15px 0 0;letter-spacing:1px;background:linear-gradient(90deg,#facc15,#fb923c,#ec4899,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 12px rgba(250,204,21,0.5))}
+.logo-text{font-size:38px;font-weight:900;margin:15px 0 0;letter-spacing:1px;background:linear-gradient(90deg,#facc15,#fb923c,#ec4899,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .tagline{font-size:14px;color:#facc15;letter-spacing:3px;margin:2px 0 0;font-weight:bold}
 .sub{color:#aaa;margin:8px 0 15px;font-size:13px}
 .search{width:92%;max-width:400px;padding:12px 18px;border-radius:25px;border:1px solid #333;background:#1a1a1a;color:#fff;outline:none;font-size:15px;margin:10px 0}
@@ -36,7 +36,7 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 .footer{margin-top:30px;padding:20px 0;border-top:1px solid #222;color:#aaa;font-size:14px;line-height:1.8}
 .footer a{color:#facc15;text-decoration:none;font-weight:bold}
 .email-btn{display:inline-block;background:#222;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;margin-top:5px;border:1px solid #444}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:100;justify-content:center;align-items:flex-start;padding:15px;box-sizing:border-box;overflow-y:auto}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:200;justify-content:center;align-items:flex-start;padding:15px;box-sizing:border-box;overflow-y:auto}
 .modal-content{background:#1a1a1a;padding:25px;border-radius:18px;width:100%;max-width:400px;border:1px solid #a855f7;text-align:left;margin:20px auto}
 .modal-content h2{margin:0 0 5px;text-align:center;background:linear-gradient(90deg,#facc15,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .modal-content p{color:#aaa;font-size:13px;text-align:center;margin:0 0 15px}
@@ -54,20 +54,22 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 .terms-box{background:#111;border:1px solid #333;padding:15px;border-radius:12px;text-align:left;font-size:13px;line-height:1.6;color:#ddd;max-height:220px;overflow-y:auto;margin:10px 0}
 .check-row{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#ddd;text-align:left;margin:10px 0}
 .check-row input{width:18px;height:18px;margin-top:2px}
-/* SCROLL ARROW - Only show when scrolling */
-#scrollBtn{position:fixed;bottom:20px;right:15px;z-index:99;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#facc15,#fb923c,#ec4899);color:#000;font-size:24px;font-weight:900;border:2px solid #fff;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;transition:all 0.3s}
-#scrollBtn.show{display:flex}
-#scrollBtn:active{transform:scale(0.9)}
+/* FIXED ARROW - ALWAYS SHOW WHEN YOU SCROLL */
+#scrollBtn{position:fixed !important;bottom:20px !important;right:15px !important;z-index:9999 !important;width:56px;height:56px;border-radius:50%;background:#facc15;color:#000;font-size:26px;font-weight:900;border:3px solid #fff;cursor:pointer;box-shadow:0 5px 20px rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center}
+#scrollBtn.show{display:flex !important}
+.welcome-bar{background:#1a1a1a;border:1px solid #facc15;padding:10px;border-radius:12px;margin:10px auto;max-width:500px;font-size:14px;display:none}
 </style>
 </head>
 <body id="top">
 
-<div class="ticker"><span>🔴 BREAKING: EMYSOLARTV don launch! • No insult, No hate, No scam - Be kind! • Upload your video & article • Sign Up for free •••</span></div>
+<div class="ticker"><span>🔴 BREAKING: EMYSOLARTV don launch! • Sign Up first to Like, Comment & Share • No insult, No hate, No scam •••</span></div>
 
 <div class="wrap">
 <div class="logo-text">EMYSOLARTV</div>
 <div class="tagline">✦ WATCH • LEARN • SHINE ✦</div>
 <p class="sub">Powered by Emy Social • Pi Network Friendly</p>
+
+<div class="welcome-bar" id="welcomeBar"></div>
 
 <input class="search" id="search" placeholder="🔍 Search videos..." oninput="filterVideos()">
 
@@ -79,11 +81,11 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 <button class="cat" onclick="setCat('tutorial',this)">Tutorial</button>
 </div>
 
-<button class="btn" onclick="document.getElementById('signupModal').style.display='flex'">📝 Sign Up</button>
+<button class="btn" id="signupBtn" onclick="document.getElementById('signupModal').style.display='flex'">📝 Sign Up</button>
 <button class="btn-outline" onclick="alert('Connect with Pi coming soon!')">Connect with Pi</button>
 <br>
-<button class="btn-purple" onclick="openUpload()">📤 Upload Video / Picture</button>
-<button class="btn-green" onclick="openArticle()">✍️ Write Article</button>
+<button class="btn-purple" onclick="needLogin(openUpload)">📤 Upload Video / Picture</button>
+<button class="btn-green" onclick="needLogin(openArticle)">✍️ Write Article</button>
 <br>
 <button style="background:transparent;color:#aaa;border:0;text-decoration:underline;font-size:13px;cursor:pointer;margin-top:8px" onclick="document.getElementById('termsModal').style.display='flex'">📜 Read Terms & Conditions</button>
 <br>
@@ -93,7 +95,7 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 
 <div class="modal" id="signupModal"><div class="modal-content">
 <span class="close" onclick="document.getElementById('signupModal').style.display='none'">&times;</span>
-<h2>Join EMYSOLARTV</h2><p>Create free account</p>
+<h2>Join EMYSOLARTV</h2><p>You must Sign Up to Like, Comment, Share & Upload</p>
 <input type="text" id="suName" placeholder="👤 Your Full Name">
 <input type="email" id="suEmail" placeholder="📧 Your Email">
 <input type="tel" id="suPhone" placeholder="📱 Your WhatsApp Number">
@@ -132,34 +134,31 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 <h2>📜 Terms & Conditions</h2>
 <div class="terms-box">
 <b>EMYSOLARTV - Community Rules (Pi Network Friendly)</b><br><br>
-1. <b>BE KIND:</b> No insult, no abuse, no hate speech, no tribal / religious attack.<br><br>
-2. <b>NO SCAM:</b> No fake giveaway, no fake Pi giveaway, no fake investment, no asking for password / wallet phrase.<br><br>
-3. <b>NO FAKE NEWS:</b> Only post wetin you know say na true.<br><br>
-4. <b>NO ADULT / VIOLENCE:</b> No porn, no graphic violence, no drugs.<br><br>
-5. <b>AUTO-DELETE:</b> System go automatically delete any comment / article wey contain bad / insulting words.<br><br>
-6. <b>REPORT:</b> If you see bad content, click REPORT.<br><br>
-7. <b>ADMIN RIGHT:</b> Admin fit delete any content without warning if e break these rules.<br><br>
-8. <b>PI NETWORK:</b> This app follow Pi Network rules. No Pi scam, no selling Pi, no fake Pi news.
+1. <b>BE KIND:</b> No insult, no abuse, no hate speech.<br><br>
+2. <b>NO SCAM:</b> No fake Pi giveaway, no asking for wallet phrase.<br><br>
+3. <b>ONLY MEMBERS:</b> Only people wey don Sign Up fit Like, Comment, Share, Upload & Write Article.<br><br>
+4. <b>AUTO-DELETE:</b> System go automatically delete bad words.<br><br>
+5. <b>ADMIN RIGHT:</b> Admin fit delete any content.
 </div>
 <button class="btn" onclick="document.getElementById('termsModal').style.display='none'">I Understand - I Agree</button>
 </div></div>
 
 <div class="upload-box">
 <h3 style="margin:0;color:#fff">🎥 You get video, picture or article?</h3>
-<p style="color:#aaa;font-size:13px">Show the world your talent! Upload am, we go post am. Remember: No insult, Be Kind!</p>
-<button class="btn-purple" onclick="openUpload()">📤 Upload</button>
-<button class="btn-green" onclick="openArticle()">✍️ Write Article</button>
+<p style="color:#aaa;font-size:13px">Sign Up first, then Upload! No insult, Be Kind!</p>
+<button class="btn-purple" onclick="needLogin(openUpload)">📤 Upload</button>
+<button class="btn-green" onclick="needLogin(openArticle)">✍️ Write Article</button>
 </div>
 
 <div class="section-title">📰 LATEST NEWS STORIES</div>
-<p style="color:#aaa;font-size:13px;margin:0">Read, Comment & Share</p>
+<p style="color:#aaa;font-size:13px;margin:0">Only Signed Up members fit Like, Comment & Share</p>
 
 <div class="news-card" id="news1">
 <h3>☀️ Solar Power Is Changing Lives In Lagos</h3>
 <div class="news-date">📅 29 Nov 2026 • By Emy Social</div>
 <p>Many families in Lagos are now switching to solar power because of high fuel cost and light wahala...</p>
 <div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
-<div class="comment-box"><b style="font-size:14px">💬 Comments</b><div id="comments-news1"></div><input class="comment-input" id="name-news1" placeholder="Your Name"><input class="comment-input" id="input-news1" placeholder="Write kind comment... No insult!" style="margin-top:6px"><button class="btn" style="padding:8px 16px;font-size:14px;margin:8px 0 0" onclick="postComment('news1')">Post Comment</button></div>
+<div class="comment-box"><b style="font-size:14px">💬 Comments (Members Only)</b><div id="comments-news1"></div><input class="comment-input" id="name-news1" placeholder="Your Name"><input class="comment-input" id="input-news1" placeholder="Write kind comment... No insult!" style="margin-top:6px"><button class="btn" style="padding:8px 16px;font-size:14px;margin:8px 0 0" onclick="postComment('news1')">Post Comment</button></div>
 </div>
 
 <div class="news-card" id="news2">
@@ -167,7 +166,7 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 <div class="news-date">📅 29 Nov 2026 • By Emy Social</div>
 <p>We are happy to announce our new website where you can watch videos, read news stories and chat with us directly on WhatsApp...</p>
 <div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
-<div class="comment-box"><b style="font-size:14px">💬 Comments</b><div id="comments-news2"></div><input class="comment-input" id="name-news2" placeholder="Your Name"><input class="comment-input" id="input-news2" placeholder="Write kind comment... No insult!" style="margin-top:6px"><button class="btn" style="padding:8px 16px;font-size:14px;margin:8px 0 0" onclick="postComment('news2')">Post Comment</button></div>
+<div class="comment-box"><b style="font-size:14px">💬 Comments (Members Only)</b><div id="comments-news2"></div><input class="comment-input" id="name-news2" placeholder="Your Name"><input class="comment-input" id="input-news2" placeholder="Write kind comment... No insult!" style="margin-top:6px"><button class="btn" style="padding:8px 16px;font-size:14px;margin:8px 0 0" onclick="postComment('news2')">Post Comment</button></div>
 </div>
 
 <div class="news-card" id="news3">
@@ -175,7 +174,7 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 <div class="news-date">📅 29 Nov 2026 • By Emy Social</div>
 <p>1. Reduce your screen brightness. 2. Close apps you are not using. 3. Turn off Bluetooth...</p>
 <div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
-<div class="comment-box"><b style="font-size:14px">💬 Comments</b><div id="comments-news3"></div><input class="comment-input" id="name-news3" placeholder="Your Name"><input class="comment-input" id="input-news3" placeholder="Write kind comment... No insult!" style="margin-top:6px"><button class="btn" style="padding:8px 16px;font-size:14px;margin:8px 0 0" onclick="postComment('news3')">Post Comment</button></div>
+<div class="comment-box"><b style="font-size:14px">💬 Comments (Members Only)</b><div id="comments-news3"></div><input class="comment-input" id="name-news3" placeholder="Your Name"><input class="comment-input" id="input-news3" placeholder="Write kind comment... No insult!" style="margin-top:6px"><button class="btn" style="padding:8px 16px;font-size:14px;margin:8px 0 0" onclick="postComment('news3')">Post Comment</button></div>
 </div>
 
 <div class="section-title">🎬 WATCH VIDEOS</div>
@@ -196,18 +195,48 @@ Email: <a href="mailto:emysolartv@gmail.com">emysolartv@gmail.com</a><br>
 </div>
 </div>
 
-<!-- SCROLL ARROW BUTTON -->
 <button id="scrollBtn" onclick="scrollAction()">⬇️</button>
 
 <script>
 let currentCat='all';
 const BAD_WORDS=['idiot','stupid','fool','mumu','bastard','bitch','fuck','shit','damn','hate you','kill you','scam','give me your phrase','wallet phrase','send pi','double your pi','free pi','porn','sex'];
-function containsBad(text){let t=text.toLowerCase();return BAD_WORDS.some(w=>t.includes(w));}
+function containsBad(t){let x=t.toLowerCase();return BAD_WORDS.some(w=>x.includes(w));}
+function isLoggedIn(){return localStorage.getItem('emy_user')!==null;}
+function needLogin(action){
+  if(!isLoggedIn()){
+    alert('⚠️ Please Sign Up first! Only members fit do this.');
+    document.getElementById('signupModal').style.display='flex';
+    return false;
+  }
+  if(action) action();
+  return true;
+}
+function updateWelcome(){
+  let u=localStorage.getItem('emy_user');
+  if(u){
+    document.getElementById('welcomeBar').style.display='block';
+    document.getElementById('welcomeBar').innerHTML='👋 Welcome back, <b style="color:#facc15">'+u+'</b>! You fit Like, Comment & Share. <button onclick="logout()" style="background:#cc0000;color:#fff;border:0;padding:4px 10px;border-radius:10px;cursor:pointer;margin-left:5px">Logout</button>';
+    document.getElementById('signupBtn').innerHTML='✅ Signed In As '+u;
+  }
+}
+function logout(){localStorage.removeItem('emy_user');location.reload();}
 function setCat(cat,btn){currentCat=cat;document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filterVideos();}
 function filterVideos(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.box').forEach(box=>{let title=box.getAttribute('data-title').toLowerCase();let cat=box.getAttribute('data-cat');let show=(currentCat==='all'||cat===currentCat) && title.includes(q);box.style.display=show?'block':'none';});}
-function doSignup(){let name=document.getElementById('suName').value;let email=document.getElementById('suEmail').value;let phone=document.getElementById('suPhone').value;let pass=document.getElementById('suPass').value;if(!document.getElementById('suTerms').checked){alert('Please tick I agree to Terms & Conditions first');return;}if(!name || !email || !pass){alert('Please fill Name, Email and Password');return;}document.getElementById('signupModal').style.display='none';alert('Welcome '+name+'! 🎉 Your EMYSOLARTV account don create.');let msg='New Signup: '+name+' | Email: '+email+' | Phone: '+phone;window.open('https://wa.me/2348037895122?text='+encodeURIComponent(msg),'_blank');}
-function likeBtn(btn){let s=btn.querySelector('span');let n=parseInt(s.innerText);if(btn.classList.contains('liked')){n--;btn.classList.remove('liked')}else{n++;btn.classList.add('liked')}s.innerText=n;}
-function shareSite(){let url=window.location.href;let text='Watch EMYSOLARTV - Solar, News & Entertainment! '+url;window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
-function previewFile(){let file=document.getElementById('upFile').files[0];if(!file) return;let url=URL.createObjectURL(file);let area=document.getElementById('previewArea');if(file.type.startsWith('image')){area.innerHTML='<img src="'+url+'">';}else if(file.type.startsWith('video')){area.innerHTML='<video src="'+url+'" controls></video>';}else{area.innerHTML='<p>File selected: '+file.name+'</p>';}}
-function openUpload(){document.getElementById('uploadModal').style.display='flex';}
-function openArticle(){document.getElementById('articleModal').style.display='flex'
+function doSignup(){
+  let name=document.getElementById('suName').value.trim();
+  let email=document.getElementById('suEmail').value.trim();
+  let phone=document.getElementById('suPhone').value.trim();
+  let pass=document.getElementById('suPass').value;
+  if(!document.getElementById('suTerms').checked){alert('Please tick I agree to Terms first');return;}
+  if(!name || !email || !pass){alert('Please fill Name, Email and Password');return;}
+  localStorage.setItem('emy_user',name);
+  document.getElementById('signupModal').style.display='none';
+  alert('Welcome '+name+'! 🎉 You don sign up. Now you fit Like, Comment, Share & Upload!');
+  updateWelcome();
+  let msg='New Signup: '+name+' | Email: '+email+' | Phone: '+phone;
+  window.open('https://wa.me/2348037895122?text='+encodeURIComponent(msg),'_blank');
+}
+function likeBtn(btn){
+  if(!needLogin(null)) return;
+  let s=btn.querySelector('span');let n=parseInt(s.innerText);
+  if(btn.classList.co
