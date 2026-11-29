@@ -21,6 +21,7 @@ body{background:#0a0a0a;color:#fff;font-family:sans-serif;text-align:center;padd
 iframe{width:100%;height:220px;border:0;border-radius:10px}
 .btn{background:linear-gradient(90deg,#facc15,#fb923c);color:#000;padding:12px 22px;border-radius:25px;font-weight:bold;border:0;font-size:16px;margin:5px;cursor:pointer}
 .btn-outline{background:transparent;color:#facc15;padding:12px 22px;border-radius:25px;font-weight:bold;border:2px solid #facc15;font-size:16px;margin:5px;cursor:pointer}
+.btn-purple{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;padding:12px 22px;border-radius:25px;font-weight:bold;border:0;font-size:16px;margin:5px;cursor:pointer}
 .wa{display:inline-block;background:#25D366;color:#fff;padding:12px 22px;border-radius:25px;font-weight:bold;text-decoration:none;margin:10px;font-size:16px}
 .share-btn{background:#1877F2;color:#fff;padding:10px 18px;border-radius:25px;font-weight:bold;border:0;margin:5px;cursor:pointer}
 .section-title{font-size:24px;font-weight:900;margin:30px 0 5px;background:linear-gradient(90deg,#facc15,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -34,18 +35,20 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 .footer{margin-top:30px;padding:20px 0;border-top:1px solid #222;color:#aaa;font-size:14px;line-height:1.8}
 .footer a{color:#facc15;text-decoration:none;font-weight:bold}
 .email-btn{display:inline-block;background:#222;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;margin-top:5px;border:1px solid #444}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:100;justify-content:center;align-items:center;padding:15px;box-sizing:border-box}
-.modal-content{background:#1a1a1a;padding:25px;border-radius:18px;width:100%;max-width:360px;border:1px solid #facc15;text-align:left}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:100;justify-content:center;align-items:center;padding:15px;box-sizing:border-box;overflow-y:auto}
+.modal-content{background:#1a1a1a;padding:25px;border-radius:18px;width:100%;max-width:380px;border:1px solid #a855f7;text-align:left;margin:auto}
 .modal-content h2{margin:0 0 5px;text-align:center;background:linear-gradient(90deg,#facc15,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .modal-content p{color:#aaa;font-size:13px;text-align:center;margin:0 0 15px}
-.modal-content input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box;outline:none;font-size:15px}
+.modal-content input,.modal-content textarea,.modal-content select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box;outline:none;font-size:15px}
 .modal-content .btn{width:100%;margin:12px 0 5px}
 .close{float:right;font-size:22px;cursor:pointer;color:#aaa}
+.preview img,.preview video{width:100%;border-radius:10px;margin-top:10px;max-height:220px;object-fit:cover}
+.upload-box{background:#111;border:2px dashed #a855f7;padding:20px;border-radius:16px;margin:20px auto;max-width:500px}
 </style>
 </head>
 <body>
 
-<div class="ticker"><span>🔴 BREAKING: EMYSOLARTV don launch! • Solar power dey change Lagos • Watch our latest videos now • Sign Up for free to get news first •••</span></div>
+<div class="ticker"><span>🔴 BREAKING: EMYSOLARTV don launch! • Solar power dey change Lagos • Watch our latest videos now • Upload your video & picture • Sign Up for free •••</span></div>
 
 <div class="wrap">
 <div class="logo-text">EMYSOLARTV</div>
@@ -65,6 +68,8 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 <button class="btn" onclick="document.getElementById('signupModal').style.display='flex'">📝 Sign Up</button>
 <button class="btn-outline" onclick="alert('Connect with Pi coming soon!')">Connect with Pi</button>
 <br>
+<button class="btn-purple" onclick="document.getElementById('uploadModal').style.display='flex'">📤 Upload Video / Picture</button>
+<br>
 <a class="wa" href="https://wa.me/2348037895122?text=Hello%20EMYSOLARTV%2C%20I%20want%20to%20watch%20videos">💬 Chat on WhatsApp</a>
 <br>
 <button class="share-btn" onclick="shareSite()">🔗 Share EMYSOLARTV</button>
@@ -79,8 +84,36 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 <input type="tel" id="suPhone" placeholder="📱 Your WhatsApp Number">
 <input type="password" id="suPass" placeholder="🔒 Create Password">
 <button class="btn" onclick="doSignup()">Create Account</button>
-<p style="margin-top:10px">Already have account? <span style="color:#facc15;font-weight:bold;cursor:pointer" onclick="alert('Login coming soon!')">Login</span></p>
 </div>
+</div>
+
+<div class="modal" id="uploadModal">
+<div class="modal-content">
+<span class="close" onclick="document.getElementById('uploadModal').style.display='none'">&times;</span>
+<h2>📤 Upload Your Content</h2>
+<p>Send video or picture to EMYSOLARTV. We go review & post am!</p>
+<input type="text" id="upName" placeholder="👤 Your Name">
+<input type="text" id="upTitle" placeholder="🎬 Title of Video / Picture">
+<select id="upCat">
+<option value="Solar">☀️ Solar</option>
+<option value="Music">🎵 Music</option>
+<option value="News">📰 News</option>
+<option value="Tutorial">💡 Tutorial</option>
+<option value="Entertainment">🎉 Entertainment</option>
+</select>
+<textarea id="upDesc" rows="3" placeholder="📝 Describe your video / picture..."></textarea>
+<label style="color:#facc15;font-size:13px;font-weight:bold">Choose Video or Picture:</label>
+<input type="file" id="upFile" accept="image/*,video/*" onchange="previewFile()">
+<div class="preview" id="previewArea"></div>
+<button class="btn" style="background:linear-gradient(90deg,#a855f7,#ec4899)" onclick="sendUpload()">Send To EMYSOLARTV via WhatsApp</button>
+<p style="font-size:11px">Note: After clicking Send, WhatsApp go open. Attach your file there too, so we go receive am.</p>
+</div>
+</div>
+
+<div class="upload-box">
+<h3 style="margin:0;color:#fff">🎥 You get video or picture?</h3>
+<p style="color:#aaa;font-size:13px">Show the world your talent! Upload am, we go post am for EMYSOLARTV.</p>
+<button class="btn-purple" onclick="document.getElementById('uploadModal').style.display='flex'">📤 Upload Now</button>
 </div>
 
 <div class="section-title">📰 LATEST NEWS STORIES</div>
@@ -89,21 +122,21 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 <div class="news-card">
 <h3>☀️ Solar Power Is Changing Lives In Lagos</h3>
 <div class="news-date">📅 29 Nov 2026 • By Emy Social</div>
-<p>Many families in Lagos are now switching to solar power because of high fuel cost and light wahala. With small solar panels, they can charge phones, watch TV and light their homes all night...</p>
+<p>Many families in Lagos are now switching to solar power because of high fuel cost and light wahala...</p>
 <div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
 </div>
 
 <div class="news-card">
 <h3>🎉 EMYSOLARTV Launches New Website</h3>
 <div class="news-date">📅 29 Nov 2026 • By Emy Social</div>
-<p>We are happy to announce our new website where you can watch videos, read news stories and chat with us directly on WhatsApp. More content coming soon...</p>
+<p>We are happy to announce our new website where you can watch videos, read news stories and chat with us directly on WhatsApp...</p>
 <div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
 </div>
 
 <div class="news-card">
 <h3>💡 5 Ways To Save Your Phone Battery</h3>
 <div class="news-date">📅 29 Nov 2026 • By Emy Social</div>
-<p>1. Reduce your screen brightness. 2. Close apps you are not using. 3. Turn off Bluetooth when you no need am. 4. Use power saving mode. 5. Charge with good charger...</p>
+<p>1. Reduce your screen brightness. 2. Close apps you are not using. 3. Turn off Bluetooth...</p>
 <div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
 </div>
 
@@ -184,7 +217,29 @@ let url=window.location.href;
 let text='Watch EMYSOLARTV - Solar, News & Entertainment! '+url;
 window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 }
-window.onclick=function(e){if(e.target.id=='signupModal'){e.target.style.display='none'}}
+function previewFile(){
+let file=document.getElementById('upFile').files[0];
+if(!file) return;
+let url=URL.createObjectURL(file);
+let area=document.getElementById('previewArea');
+if(file.type.startsWith('image')){area.innerHTML='<img src="'+url+'">';}
+else if(file.type.startsWith('video')){area.innerHTML='<video src="'+url+'" controls></video>';}
+else{area.innerHTML='<p>File selected: '+file.name+'</p>';}
+}
+function sendUpload(){
+let name=document.getElementById('upName').value;
+let title=document.getElementById('upTitle').value;
+let cat=document.getElementById('upCat').value;
+let desc=document.getElementById('upDesc').value;
+let file=document.getElementById('upFile').files[0];
+if(!name || !title){alert('Please put your Name and Title');return;}
+let fileName=file?file.name:'No file selected';
+let msg='📤 NEW UPLOAD FOR EMYSOLARTV\n\nName: '+name+'\nTitle: '+title+'\nCategory: '+cat+'\nDescription: '+desc+'\nFile Name: '+fileName+'\n\nI don select the file for the site, I go attach am here for WhatsApp.';
+document.getElementById('uploadModal').style.display='none';
+alert('Thanks '+name+'! Now attach your video/picture for WhatsApp and send am to us.');
+window.open('https://wa.me/2348037895122?text='+encodeURIComponent(msg),'_blank');
+}
+window.onclick=function(e){if(e.target.classList.contains('modal')){e.target.style.display='none'}}
 </script>
 </body>
 </html>
