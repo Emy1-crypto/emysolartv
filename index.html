@@ -3,181 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emy Solar TV - Nollywood Movies, News & Entertainment</title>
+<title>Emy Solar TV - Music, Movies, News & Stories</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0f0f0f;color:#fff}
-a{color:#ffcc00;text-decoration:none}
-header{background:#000;padding:15px;text-align:center;position:sticky;top:0;z-index:100}
-header h1{color:#ffcc00;font-size:26px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f4f4;color:#222}
+header{background:#111;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:100}
+header h1{color:#ffcc00;font-size:28px}
 header p{font-size:13px;opacity:.8}
-.ticker{background:#c00;color:#fff;padding:8px;overflow:hidden;white-space:nowrap;font-weight:bold}
-.ticker span{background:#000;padding:3px 8px;margin-right:10px}
+nav{background:#ffcc00;padding:10px;text-align:center}
+nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 10px;font-size:14px}
+.hero{background:#000;color:#fff;text-align:center;padding:35px 15px}
+.hero h2{font-size:26px;margin-bottom:8px}
+.hero p{opacity:.85}
+.hero button{background:#ffcc00;border:0;padding:12px 22px;border-radius:25px;font-weight:bold;margin-top:15px;cursor:pointer}
 .container{max-width:900px;margin:auto;padding:15px}
-.card{background:#1c1c1c;padding:15px;border-radius:12px;margin:15px 0}
-.card img,.card video{width:100%;border-radius:10px;margin-top:10px}
-button{background:#ffcc00;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin:5px 3px}
-button.green{background:#25D366;color:#fff}
-button.red{background:#c00;color:#fff}
-input,textarea,select{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:none}
-.movie-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.movie{background:#222;padding:10px;border-radius:10px;text-align:center}
-.movie img{width:100%;height:140px;object-fit:cover;border-radius:8px}
-footer{background:#111;padding:25px 15px;text-align:center;margin-top:30px}
-#terms{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:9999;overflow:auto}
-#terms div{background:#fff;color:#000;max-width:600px;margin:30px auto;padding:20px;border-radius:10px}
-.comment{background:#2a2a2a;padding:8px;border-radius:8px;margin:5px 0;font-size:14px}
+.card{background:#fff;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h2{margin-bottom:12px;font-size:20px}
+.cat-btn{padding:10px 16px;margin:5px;border:0;border-radius:20px;font-weight:bold;cursor:pointer}
+.cat-btn.active{background:#ffcc00}
+.cat-btn.inactive{background:#111;color:#fff}
+.news-item{background:#fff8d6;padding:14px;border-radius:10px;border-left:4px solid #ffcc00;margin-top:12px}
+.news-item h3{margin-bottom:5px}
+.upload-btn{background:#e60000;color:#fff;border:0;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;width:100%}
+.contact-box{background:#111;color:#fff;padding:20px;border-radius:12px;text-align:center}
+.contact-box a{display:inline-block;margin:8px 5px;padding:12px 18px;border-radius:25px;text-decoration:none;font-weight:bold}
+.wa{background:#25D366;color:#fff}
+.mail{background:#ffcc00;color:#111}
+footer{background:#000;color:#ccc;text-align:center;padding:25px 15px;font-size:13px;line-height:1.7}
+footer a{color:#ffcc00;text-decoration:none}
+footer h3{color:#fff;margin-bottom:8px}
 </style>
 </head>
 <body>
 
-<div class="ticker"><span>BREAKING</span><marquee>Welcome to Emy Solar TV - Watch Nollywood Movies, News & Entertainment | Lagos, Nigeria - Stay tuned for latest breaking news</marquee></div>
-
 <header>
 <h1>☀️ EMY SOLAR TV</h1>
-<p>Movies • News • Entertainment</p>
+<p>Music • Movies • News • Stories</p>
 </header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#news">News</a>
+<a href="#stories">Stories</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+<h2>Welcome to Emy Solar TV</h2>
+<p>Your number 1 place for Entertainment, News & Real African Stories</p>
+<button onclick="document.getElementById('news').scrollIntoView({behavior:'smooth'})">Watch Latest News ↓</button>
+</div>
 
 <div class="container">
 
-<!-- LOGIN DEMO -->
-<div class="card">
-<h2>Welcome 👋</h2>
-<p>Enter any name to test (Demo Login)</p>
-<input id="username" placeholder="Enter your name">
-<button onclick="login()">Enter Site</button>
-<p id="welcomeMsg"></p>
+<div class="card" id="categories" style="text-align:center;">
+<h2>📺 Categories</h2>
+<button class="cat-btn active" onclick="showCat('all',this)">All</button>
+<button class="cat-btn inactive" onclick="showCat('music',this)">🎵 Music</button>
+<button class="cat-btn inactive" onclick="showCat('movies',this)">🎬 Movies</button>
+<button class="cat-btn inactive" onclick="showCat('news',this)">📰 News</button>
+<button class="cat-btn inactive" onclick="showCat('story',this)">❤️ Stories</button>
+<p id="catText" style="margin-top:12px;font-weight:bold;">You dey see: All Categories</p>
 </div>
 
-<!-- MOVIES -->
-<h2>🎬 Nollywood Movies</h2>
-<div class="movie-grid">
-<div class="movie"><img src="https://via.placeholder.com/300x180?text=Love+In+Lagos"><h3>Love In Lagos</h3><button onclick="alert('Playing Love In Lagos - Demo')">▶ Watch</button></div>
-<div class="movie"><img src="https://via.placeholder.com/300x180?text=The+Wedding+Party"><h3>The Wedding Party</h3><button onclick="alert('Playing The Wedding Party - Demo')">▶ Watch</button></div>
-<div class="movie"><img src="https://via.placeholder.com/300x180?text=King+Of+Boys"><h3>King Of Boys</h3><button onclick="alert('Playing King Of Boys - Demo')">▶ Watch</button></div>
-<div class="movie"><img src="https://via.placeholder.com/300x180?text=Anikulapo"><h3>Anikulapo</h3><button onclick="alert('Playing Anikulapo - Demo')">▶ Watch</button></div>
+<div class="card" id="news">
+<h2>📰 Latest News</h2>
+<p>Press the button to upload news. E go show here immediately.</p>
+<button class="upload-btn" onclick="uploadNews()">+ Upload News</button>
+<div id="newsBox">
+<div class="news-item">
+<h3>Welcome to Emy Solar TV!</h3>
+<p>We go bring you fresh music, movies, news and real African stories everyday. Stay tuned!</p>
+<small>Just Now - Emy Solar TV</small>
+</div>
+</div>
 </div>
 
-<!-- NEWS ARTICLE -->
-<div class="card">
-<h2>📰 Latest News: Lagos Entertainment Booms</h2>
-<p><small>By Emy Solar TV • Today, Lagos</small></p>
-<img src="https://via.placeholder.com/800x400?text=Emy+Solar+TV+News">
-<p style="margin-top:10px">Nollywood continues to grow as more young creators join Emy Solar TV to share movies, music and stories from Lagos to the world.</p>
-<button onclick="likeNews(this)">❤️ Like (<span>0</span>)</button>
-<button onclick="shareNews()">🔗 Share</button>
-<button class="green" onclick="shareWhatsApp()">💬 Share to WhatsApp</button>
-<h3 style="margin-top:15px">💬 Comments</h3>
-<div id="comments"></div>
-<input id="commentInput" placeholder="Write your comment...">
-<button onclick="addComment()">Post Comment</button>
+<div class="card" id="stories">
+<h2>❤️ Story: A Good African Mother</h2>
+<p>A good African mother wakes up before everybody. She prays for her children before she prays for herself.</p><br>
+<p>She may not have plenty money, but she makes sure her children eat, wear clean clothes, and go to school with respect.</p><br>
+<p>Her hands never get tired. Morning she cooks, afternoon she hustles, night she still checks if her children have slept well.</p><br>
+<p>When you are sick, she sits by your bed all night without sleep. When you cry, her wrapper wipes your tears.</p><br>
+<p>She corrects you with love, but she also disciplines you so you will not spoil. She teaches you respect, hard work, and fear of God.</p><br>
+<p>Even when life is hard, she smiles and says, "My child, it will be better." She carries the family problem on her head, but she does not let her children see her tears.</p><br>
+<p>A good African mother is a teacher, a nurse, a prayer warrior, a cook, and a best friend, all in one person.</p><br>
+<p><b>She does not ask for much. Just that her children succeed, remember her, and respect her when she is old.</b></p>
 </div>
 
-<!-- UPLOAD -->
-<div class="card">
-<h2>📤 Upload Video / Picture</h2>
-<p>Share your video or picture with Emy Solar TV community</p>
-<input type="file" id="uploadFile" accept="video/*,image/*" onchange="previewUpload(event)">
-<div id="preview"></div>
-<input id="uploadTitle" placeholder="Title of your video / picture">
-<textarea id="uploadDesc" placeholder="Describe it..."></textarea>
-<button class="green" onclick="submitUpload()">Upload Now</button>
-<p id="uploadMsg"></p>
-<div id="uploadedList"></div>
+<div class="contact-box" id="contact">
+<h2>📞 Contact Us</h2>
+<p style="margin:10px 0;">Do you have news, music or story? Send am to us!</p>
+<a class="wa" href="https://wa.me/2348037895122" target="_blank">💬 WhatsApp Us</a>
+<a class="mail" href="mailto:emysolartv@gmail.com">✉️ emysolartv@gmail.com</a>
+<p style="margin-top:10px;font-size:13px;">WhatsApp: +2348037895122<br>Email: emysolartv@gmail.com</p>
 </div>
 
 </div>
 
-<!-- FOOTER -->
 <footer>
-<h3>Emy Solar TV</h3>
-<p>Your Home for Nollywood Movies, News & Entertainment</p>
-<p style="margin:10px 0"><a href="mailto:emysolartv@gmail.com" style="color:#fff;">📧 emysolartv@gmail.com</a></p>
-<a href="https://wa.me/2348037895122?text=Hello%20Emy%20Solar%20TV" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:12px 20px;border-radius:25px;font-weight:bold;">💬 Chat on WhatsApp</a>
-<p style="margin-top:15px"><a href="#" onclick="document.getElementById('terms').style.display='block';return false;">Terms & Conditions</a> | <a href="#" style="color:#fff;">Privacy Policy</a></p>
-<p style="font-size:12px;opacity:.7;margin-top:10px">© 2026 Emy Solar TV. All rights reserved.</p>
+<h3>Terms & Conditions</h3>
+<p>By using Emy Solar TV, you agree to our terms. All news, music, movies and stories on this site are for entertainment and information only.</p>
+<p>Do not copy our content without permission. We are not responsible for any external links shared on this site.</p>
+<p style="margin-top:12px;"><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">About Us</a></p>
+<p style="margin-top:12px;">© 2026 Emy Solar TV. All Rights Reserved.<br>Powered by Emy Solar</p>
 </footer>
 
-<!-- TERMS -->
-<div id="terms"><div>
-<h2>Terms & Conditions - Emy Solar TV</h2><br>
-<p><b>1.</b> Emy Solar TV provides movies, news and entertainment for personal viewing only.</p><br>
-<p><b>2.</b> Do not upload stolen, violent, or adult content. Bad content will be removed.</p><br>
-<p><b>3.</b> You are responsible for what you upload, share and comment.</p><br>
-<p><b>4.</b> We can remove any content that breaks our rules without notice.</p><br>
-<p><b>5.</b> For complaints, contact: emysolartv@gmail.com or WhatsApp +2348037895122</p><br>
-<button class="red" onclick="document.getElementById('terms').style.display='none'">Close</button>
-</div></div>
-
 <script>
-function login(){let n=document.getElementById('username').value; if(!n){alert('Enter name');return;} document.getElementById('welcomeMsg').innerText='Welcome, '+n+'! Enjoy Emy Solar TV';}
-function likeNews(btn){let s=btn.querySelector('span'); s.innerText=parseInt(s.innerText)+1;}
-function shareNews(){ if(navigator.share){navigator.share({title:'Emy Solar TV News',text:'Check this news on Emy Solar TV',url:window.location.href})} else {alert('Copy this link: '+window.location.href)} }
-function shareWhatsApp(){ window.open('https://wa.me/?text='+encodeURIComponent('Check this news on Emy Solar TV: '+window.location.href)) }
-function addComment(){let v=document.getElementById('commentInput').value; if(!v) return; let d=document.createElement('div'); d.className='comment'; d.innerText=v; document.getElementById('comments').appendChild(d); document.getElementById('commentInput').value='';}
-function previewUpload(e){let f=e.target.files[0]; if(!f) return; let url=URL.createObjectURL(f); let p=document.getElementById('preview'); if(f.type.startsWith('video')){p.innerHTML='<video controls src="'+url+'"></video>'} else {p.innerHTML='<img src="'+url+'">'} }
-function submitUpload(){let t=document.getElementById('uploadTitle').value; let p=document.getElementById('preview').innerHTML; if(!p){alert('Select video or picture first');return;} let list=document.getElementById('uploadedList'); let div=document.createElement('div'); div.className='card'; div.innerHTML='<h3>'+(t||'My Upload')+'</h3>'+p+'<p>Uploaded successfully (Demo - shows on your phone)</p>'; list.prepend(div); document.getElementById('uploadMsg').innerText='✅ Uploaded! Thank you for sharing.';}
-</script>
-<div class="card">
-<h2>🎵 Fresh Moon - Official Songs</h2>
-<p>Watch & Enjoy | On Emy Solar TV</p>
-
-<h3>Fresh Moon - Song 1</h3>
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
-<iframe src="https://www.youtube.com/embed/ql-sf7DuuBc" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
-</div>
-
-<h3 style="margin-top:20px;">Fresh Moon - Song 2</h3>
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
-<iframe src="https://www.youtube.com/embed/WMJWOJP6yZ0" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
-</div>
-
-<h3 style="margin-top:20px;">Fresh Moon - Song 3</h3>
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
-<iframe src="https://www.youtube.com/embed/gFn1z23uOSg" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
-</div>
-
-<h3 style="margin-top:20px;">Fresh Moon - Song 4</h3>
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
-<iframe src="https://www.youtube.com/embed/Htp1cIf_qTE" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
-</div>
-
-<h3 style="margin-top:20px;">Fresh Moon - Song 5</h3>
-<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin-top:10px;">
-<iframe src="https://www.youtube.com/embed/juhbcHCyfDU" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe>
-</div>
-</div>
-
-<div class="card">
-<h2>❤️ Mama's Hands Never Tired</h2>
-<p>Mama na the pillar. Papa na the roof. Children na the future. African parents fit no get plenty, but dem go give you all wey dem get. Respect them while dem dey alive.</p>
-</div>
-
-<div class="card">
-<h2>📰 Latest News - Emy Solar TV</h2>
-<h3>Fresh Moon New Songs Don Drop</h3>
-<p>Fresh Moon don release new songs and we don put all of them for Emy Solar TV Music Section. Go watch, enjoy, and share.</p>
-</div>  <div class="card" style="text-align:center;">
-<h2>📺 Categories</h2>
-<button onclick="showCat('all')" style="padding:10px 15px;margin:5px;border:0;border-radius:20px;background:#ffcc00;font-weight:bold;">All</button>
-<button onclick="showCat('music')" style="padding:10px 15px;margin:5px;border:0;border-radius:20px;background:#111;color:#fff;font-weight:bold;">🎵 Music</button>
-<button onclick="showCat('movies')" style="padding:10px 15px;margin:5px;border:0;border-radius:20px;background:#111;color:#fff;font-weight:bold;">🎬 Movies</button>
-<button onclick="showCat('news')" style="padding:10px 15px;margin:5px;border:0;border-radius:20px;background:#111;color:#fff;font-weight:bold;">📰 News</button>
-<button onclick="showCat('story')" style="padding:10px 15px;margin:5px;border:0;border-radius:20px;background:#111;color:#fff;font-weight:bold;">❤️ Stories</button>
-<p id="catText" style="margin-top:10px;">You dey see: All</p>
-</div>
-
-<div class="card" style="text-align:center;">
-<h2>📤 Upload News</h2>
-<p>Press button, type your news, e go show for site immediately.</p>
-<button onclick="uploadNews()" style="padding:12px 20px;border:0;border-radius:10px;background:#e60000;color:#fff;font-weight:bold;font-size:16px;">+ Upload News</button>
-<div id="newsBox" style="text-align:left;margin-top:15px;"></div>
-</div>
-
-<script>
-function showCat(c){
+function showCat(c,btn){
   document.getElementById('catText').innerText = "You dey see: " + c;
-  alert("You click: " + c + " category");
+  document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');b.classList.add('inactive')});
+  btn.classList.add('active');btn.classList.remove('inactive');
 }
 function uploadNews(){
   var title = prompt("Type News Title:");
@@ -185,10 +122,12 @@ function uploadNews(){
   var body = prompt("Type News Body:");
   if(!body) return;
   var div = document.createElement('div');
-  div.style.cssText = "background:#fff3cd;padding:12px;border-radius:10px;margin-top:10px;border-left:4px solid #ffcc00;";
+  div.className = "news-item";
   div.innerHTML = "<h3>" + title + "</h3><p>" + body + "</p><small>Just Now - Emy Solar TV</small>";
   document.getElementById('newsBox').prepend(div);
   alert("News don upload! ✅");
 }
-</script></body>
+</script>
+
+</body>
 </html>
