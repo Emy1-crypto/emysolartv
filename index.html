@@ -4,23 +4,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EMYSOLARTV</title>
 <style>
-body{background:#000;color:#fff;font-family:sans-serif;text-align:center;padding:15px;margin:0}
-.logo-img{width:200px;margin-top:15px;border-radius:12px}
-.sub{color:#ccc;margin:5px 0 15px}
-.search{width:92%;max-width:400px;padding:12px;border-radius:25px;border:0;outline:none;font-size:15px;margin:10px 0}
+body{background:#0a0a0a;color:#fff;font-family:sans-serif;text-align:center;padding:0;margin:0}
+.ticker{background:#cc0000;color:#fff;padding:8px;overflow:hidden;white-space:nowrap;font-weight:bold;font-size:13px}
+.ticker span{display:inline-block;animation:move 20s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.wrap{padding:15px}
+.logo-text{font-size:38px;font-weight:900;margin:15px 0 0;letter-spacing:1px;background:linear-gradient(90deg,#facc15,#fb923c,#ec4899,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 12px rgba(250,204,21,0.5))}
+.tagline{font-size:14px;color:#facc15;letter-spacing:3px;margin:2px 0 0;font-weight:bold}
+.sub{color:#aaa;margin:8px 0 15px;font-size:13px}
+.search{width:92%;max-width:400px;padding:12px 18px;border-radius:25px;border:1px solid #333;background:#1a1a1a;color:#fff;outline:none;font-size:15px;margin:10px 0}
 .cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .cat{background:#222;color:#fff;border:0;padding:9px 16px;border-radius:20px;font-size:14px}
-.cat.active{background:#facc15;color:#000;font-weight:bold}
-.box{background:#111;padding:15px;border-radius:14px;margin:18px auto;max-width:500px}
-.box h3{margin:5px 0 10px}
+.cat.active{background:linear-gradient(90deg,#facc15,#fb923c);color:#000;font-weight:bold}
+.box{background:#111;padding:15px;border-radius:16px;margin:18px auto;max-width:500px;border:1px solid #222;text-align:left}
+.box h3{margin:5px 0 10px;color:#facc15;text-align:center}
 iframe{width:100%;height:220px;border:0;border-radius:10px}
-.btn{background:#facc15;color:#000;padding:12px 20px;border-radius:25px;font-weight:bold;border:0;font-size:16px;margin:10px}
-.wa{display:inline-block;background:#25D366;color:#fff;padding:12px 20px;border-radius:25px;font-weight:bold;text-decoration:none;margin:10px;font-size:16px}
+.btn{background:linear-gradient(90deg,#facc15,#fb923c);color:#000;padding:12px 22px;border-radius:25px;font-weight:bold;border:0;font-size:16px;margin:5px;cursor:pointer}
+.btn-outline{background:transparent;color:#facc15;padding:12px 22px;border-radius:25px;font-weight:bold;border:2px solid #facc15;font-size:16px;margin:5px;cursor:pointer}
+.wa{display:inline-block;background:#25D366;color:#fff;padding:12px 22px;border-radius:25px;font-weight:bold;text-decoration:none;margin:10px;font-size:16px}
+.share-btn{background:#1877F2;color:#fff;padding:10px 18px;border-radius:25px;font-weight:bold;border:0;margin:5px;cursor:pointer}
+.section-title{font-size:24px;font-weight:900;margin:30px 0 5px;background:linear-gradient(90deg,#facc15,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.news-card{background:#111;padding:18px;border-radius:16px;margin:15px auto;max-width:500px;border:1px solid #222;text-align:left}
+.news-card h3{color:#fff;margin:0 0 5px;font-size:18px}
+.news-date{color:#facc15;font-size:12px;margin-bottom:8px}
+.news-card p{color:#ddd;font-size:14px;line-height:1.6;margin:0}
+.like-row{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.like-btn{background:#222;color:#fff;border:0;padding:8px 15px;border-radius:20px;cursor:pointer}
+.like-btn.liked{background:#ec4899}
+.footer{margin-top:30px;padding:20px 0;border-top:1px solid #222;color:#aaa;font-size:14px;line-height:1.8}
+.footer a{color:#facc15;text-decoration:none;font-weight:bold}
+.email-btn{display:inline-block;background:#222;color:#fff;padding:10px 20px;border-radius:25px;text-decoration:none;margin-top:5px;border:1px solid #444}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:100;justify-content:center;align-items:center;padding:15px;box-sizing:border-box}
+.modal-content{background:#1a1a1a;padding:25px;border-radius:18px;width:100%;max-width:360px;border:1px solid #facc15;text-align:left}
+.modal-content h2{margin:0 0 5px;text-align:center;background:linear-gradient(90deg,#facc15,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.modal-content p{color:#aaa;font-size:13px;text-align:center;margin:0 0 15px}
+.modal-content input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box;outline:none;font-size:15px}
+.modal-content .btn{width:100%;margin:12px 0 5px}
+.close{float:right;font-size:22px;cursor:pointer;color:#aaa}
 </style>
 </head>
 <body>
 
-<img src="logo.png" class="logo-img">
+<div class="ticker"><span>🔴 BREAKING: EMYSOLARTV don launch! • Solar power dey change Lagos • Watch our latest videos now • Sign Up for free to get news first •••</span></div>
+
+<div class="wrap">
+<div class="logo-text">EMYSOLARTV</div>
+<div class="tagline">✦ WATCH • LEARN • SHINE ✦</div>
 <p class="sub">Powered by Emy Social</p>
 
 <input class="search" id="search" placeholder="🔍 Search videos..." oninput="filterVideos()">
@@ -33,38 +62,88 @@ iframe{width:100%;height:220px;border:0;border-radius:10px}
 <button class="cat" onclick="setCat('tutorial',this)">Tutorial</button>
 </div>
 
-<button class="btn" onclick="alert('Connect with Pi coming soon!')">Connect with Pi</button>
+<button class="btn" onclick="document.getElementById('signupModal').style.display='flex'">📝 Sign Up</button>
+<button class="btn-outline" onclick="alert('Connect with Pi coming soon!')">Connect with Pi</button>
 <br>
 <a class="wa" href="https://wa.me/2348037895122?text=Hello%20EMYSOLARTV%2C%20I%20want%20to%20watch%20videos">💬 Chat on WhatsApp</a>
+<br>
+<button class="share-btn" onclick="shareSite()">🔗 Share EMYSOLARTV</button>
+
+<div class="modal" id="signupModal">
+<div class="modal-content">
+<span class="close" onclick="document.getElementById('signupModal').style.display='none'">&times;</span>
+<h2>Join EMYSOLARTV</h2>
+<p>Create free account to get latest videos & news</p>
+<input type="text" id="suName" placeholder="👤 Your Full Name">
+<input type="email" id="suEmail" placeholder="📧 Your Email">
+<input type="tel" id="suPhone" placeholder="📱 Your WhatsApp Number">
+<input type="password" id="suPass" placeholder="🔒 Create Password">
+<button class="btn" onclick="doSignup()">Create Account</button>
+<p style="margin-top:10px">Already have account? <span style="color:#facc15;font-weight:bold;cursor:pointer" onclick="alert('Login coming soon!')">Login</span></p>
+</div>
+</div>
+
+<div class="section-title">📰 LATEST NEWS STORIES</div>
+<p style="color:#aaa;font-size:13px;margin:0">Read our latest written stories</p>
+
+<div class="news-card">
+<h3>☀️ Solar Power Is Changing Lives In Lagos</h3>
+<div class="news-date">📅 29 Nov 2026 • By Emy Social</div>
+<p>Many families in Lagos are now switching to solar power because of high fuel cost and light wahala. With small solar panels, they can charge phones, watch TV and light their homes all night...</p>
+<div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
+</div>
+
+<div class="news-card">
+<h3>🎉 EMYSOLARTV Launches New Website</h3>
+<div class="news-date">📅 29 Nov 2026 • By Emy Social</div>
+<p>We are happy to announce our new website where you can watch videos, read news stories and chat with us directly on WhatsApp. More content coming soon...</p>
+<div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
+</div>
+
+<div class="news-card">
+<h3>💡 5 Ways To Save Your Phone Battery</h3>
+<div class="news-date">📅 29 Nov 2026 • By Emy Social</div>
+<p>1. Reduce your screen brightness. 2. Close apps you are not using. 3. Turn off Bluetooth when you no need am. 4. Use power saving mode. 5. Charge with good charger...</p>
+<div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
+</div>
+
+<div class="section-title">🎬 WATCH VIDEOS</div>
 
 <div id="videos">
 <div class="box" data-cat="solar" data-title="Video 1 Emysolartv">
 <h3>Video 1 - EMYSOLARTV</h3>
 <iframe src="https://www.youtube.com/embed/ql-sf7DuuBc" allowfullscreen></iframe>
+<div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
 </div>
-
 <div class="box" data-cat="solar" data-title="Video 2 Emysolartv">
 <h3>Video 2 - EMYSOLARTV</h3>
 <iframe src="https://www.youtube.com/embed/WMJWOJP6yZ0" allowfullscreen></iframe>
+<div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
 </div>
-
 <div class="box" data-cat="solar" data-title="Video 3 Emysolartv">
 <h3>Video 3 - EMYSOLARTV</h3>
 <iframe src="https://www.youtube.com/embed/_MGjXEH8aQc" allowfullscreen></iframe>
+<div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
 </div>
-
 <div class="box" data-cat="solar" data-title="Video 4 Emysolartv">
 <h3>Video 4 - EMYSOLARTV</h3>
 <iframe src="https://www.youtube.com/embed/VV6tvDB87eM" allowfullscreen></iframe>
+<div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
 </div>
-
 <div class="box" data-cat="solar" data-title="Video 5 Emysolartv">
 <h3>Video 5 - EMYSOLARTV</h3>
 <iframe src="https://www.youtube.com/embed/Htp1cIf_qTE" allowfullscreen></iframe>
+<div class="like-row"><button class="like-btn" onclick="likeBtn(this)">❤️ Like (<span>0</span>)</button><button class="like-btn" onclick="shareSite()">🔗 Share</button></div>
 </div>
 </div>
 
-<p>© 2026 Emy Social | WhatsApp: +2348037895122</p>
+<div class="footer">
+© 2026 Emy Social<br>
+WhatsApp: +2348037895122<br>
+Email: <a href="mailto:emysolartv@gmail.com">emysolartv@gmail.com</a><br>
+<a class="email-btn" href="mailto:emysolartv@gmail.com">📧 Send Us Email</a>
+</div>
+</div>
 
 <script>
 let currentCat='all';
@@ -83,6 +162,29 @@ let show=(currentCat==='all'||cat===currentCat) && title.includes(q);
 box.style.display=show?'block':'none';
 });
 }
+function doSignup(){
+let name=document.getElementById('suName').value;
+let email=document.getElementById('suEmail').value;
+let phone=document.getElementById('suPhone').value;
+let pass=document.getElementById('suPass').value;
+if(!name || !email || !pass){alert('Please fill Name, Email and Password');return;}
+document.getElementById('signupModal').style.display='none';
+alert('Welcome '+name+'! 🎉 Your EMYSOLARTV account don create.');
+let msg='New Signup: '+name+' | Email: '+email+' | Phone: '+phone;
+window.open('https://wa.me/2348037895122?text='+encodeURIComponent(msg),'_blank');
+}
+function likeBtn(btn){
+let s=btn.querySelector('span');
+let n=parseInt(s.innerText);
+if(btn.classList.contains('liked')){n--;btn.classList.remove('liked')}else{n++;btn.classList.add('liked')}
+s.innerText=n;
+}
+function shareSite(){
+let url=window.location.href;
+let text='Watch EMYSOLARTV - Solar, News & Entertainment! '+url;
+window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+window.onclick=function(e){if(e.target.id=='signupModal'){e.target.style.display='none'}}
 </script>
 </body>
 </html>
