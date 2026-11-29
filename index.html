@@ -4,34 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Emy Solar TV - Music, Movies, News & Stories</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f4f4;color:#222}
+body{background:#f4f4f4;color:#222;padding-bottom:20px}
 header{background:#111;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:100}
 header h1{color:#ffcc00;font-size:28px}
 header p{font-size:13px;opacity:.8}
+/* BREAKING NEWS MOVING */
+.ticker{background:#e60000;color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:bold}
+.ticker span{display:inline-block;padding-left:100%;animation:move 18s linear infinite}
+@keyframes move{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 nav{background:#ffcc00;padding:10px;text-align:center}
-nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 10px;font-size:14px}
-.hero{background:#000;color:#fff;text-align:center;padding:35px 15px}
-.hero h2{font-size:26px;margin-bottom:8px}
-.hero p{opacity:.85}
-.hero button{background:#ffcc00;border:0;padding:12px 22px;border-radius:25px;font-weight:bold;margin-top:15px;cursor:pointer}
+nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 8px;font-size:14px}
+.hero{background:#000;color:#fff;text-align:center;padding:30px 15px}
+.hero h2{font-size:26px}
+.hero p{opacity:.85;margin-top:8px}
 .container{max-width:900px;margin:auto;padding:15px}
 .card{background:#fff;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card h2{margin-bottom:12px;font-size:20px}
+.card h2{margin-bottom:12px}
 .cat-btn{padding:10px 16px;margin:5px;border:0;border-radius:20px;font-weight:bold;cursor:pointer}
 .cat-btn.active{background:#ffcc00}
 .cat-btn.inactive{background:#111;color:#fff}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.video-box{background:#000;color:#fff;border-radius:10px;overflow:hidden;text-align:center}
+.video-box img{width:100%;height:130px;object-fit:cover}
+.video-box p{padding:10px;font-size:14px}
+.video-box button{background:#e60000;color:#fff;border:0;padding:8px 15px;border-radius:20px;margin-bottom:10px;font-weight:bold}
 .news-item{background:#fff8d6;padding:14px;border-radius:10px;border-left:4px solid #ffcc00;margin-top:12px}
-.news-item h3{margin-bottom:5px}
 .upload-btn{background:#e60000;color:#fff;border:0;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;width:100%}
+.pi-box{background:#6d28d9;color:#fff;padding:20px;border-radius:12px;text-align:center;margin-bottom:15px}
+.pi-box button{background:#ffcc00;border:0;padding:12px 22px;border-radius:25px;font-weight:bold;margin-top:10px;cursor:pointer}
 .contact-box{background:#111;color:#fff;padding:20px;border-radius:12px;text-align:center}
 .contact-box a{display:inline-block;margin:8px 5px;padding:12px 18px;border-radius:25px;text-decoration:none;font-weight:bold}
 .wa{background:#25D366;color:#fff}
 .mail{background:#ffcc00;color:#111}
 footer{background:#000;color:#ccc;text-align:center;padding:25px 15px;font-size:13px;line-height:1.7}
 footer a{color:#ffcc00;text-decoration:none}
-footer h3{color:#fff;margin-bottom:8px}
+footer h3{color:#fff}
 </style>
 </head>
 <body>
@@ -41,54 +51,68 @@ footer h3{color:#fff;margin-bottom:8px}
 <p>Music • Movies • News • Stories</p>
 </header>
 
+<!-- MOVING BREAKING NEWS - BACK -->
+<div class="ticker"><span>🚨 BREAKING NEWS: Welcome to Emy Solar TV • Fresh Music Videos Don Land • Nollywood News • Lagos News • Stay Tuned Everyday ••• </span></div>
+
 <nav>
 <a href="#">Home</a>
 <a href="#categories">Categories</a>
+<a href="#videos">Videos</a>
 <a href="#news">News</a>
-<a href="#stories">Stories</a>
 <a href="#contact">Contact</a>
 </nav>
 
 <div class="hero">
 <h2>Welcome to Emy Solar TV</h2>
 <p>Your number 1 place for Entertainment, News & Real African Stories</p>
-<button onclick="document.getElementById('news').scrollIntoView({behavior:'smooth'})">Watch Latest News ↓</button>
 </div>
 
 <div class="container">
 
+<!-- PI NETWORK - BACK -->
+<div class="pi-box">
+<h2>π Pi Network</h2>
+<p>Login with Pi to support Emy Solar TV</p>
+<p style="margin-top:8px;font-size:14px;">Pi Username: <b>@emysolartv0884</b><br>Pi App: <b>emysolartv0884.pinet.com</b></p>
+<button onclick="piLogin()">π Login with Pi</button>
+<p id="pi-status" style="margin-top:10px;font-size:13px;"></p>
+</div>
+
 <div class="card" id="categories" style="text-align:center;">
 <h2>📺 Categories</h2>
-<button class="cat-btn active" onclick="showCat('all',this)">All</button>
-<button class="cat-btn inactive" onclick="showCat('music',this)">🎵 Music</button>
-<button class="cat-btn inactive" onclick="showCat('movies',this)">🎬 Movies</button>
-<button class="cat-btn inactive" onclick="showCat('news',this)">📰 News</button>
-<button class="cat-btn inactive" onclick="showCat('story',this)">❤️ Stories</button>
-<p id="catText" style="margin-top:12px;font-weight:bold;">You dey see: All Categories</p>
+<button class="cat-btn active" onclick="showCat('All',this)">All</button>
+<button class="cat-btn inactive" onclick="showCat('Music',this)">🎵 Music</button>
+<button class="cat-btn inactive" onclick="showCat('Movies',this)">🎬 Movies</button>
+<button class="cat-btn inactive" onclick="showCat('News',this)">📰 News</button>
+<button class="cat-btn inactive" onclick="showCat('Stories',this)">❤️ Stories</button>
+<p id="catText" style="margin-top:12px;font-weight:bold;">You dey see: All</p>
+</div>
+
+<!-- MUSIC VIDEOS - BACK -->
+<div class="card" id="videos">
+<h2>🎵 Latest Music Videos</h2>
+<div class="video-grid">
+<div class="video-box"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><p>Afrobeats Music Video 1</p><button onclick="play('Afrobeats 1')">▶ Watch</button></div>
+<div class="video-box"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800"><p>Afrobeats Music Video 2</p><button onclick="play('Afrobeats 2')">▶ Watch</button></div>
+<div class="video-box"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800"><p>Gospel Music Video</p><button onclick="play('Gospel')">▶ Watch</button></div>
+<div class="video-box"><img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=800"><p>Naija Street Music</p><button onclick="play('Naija Street')">▶ Watch</button></div>
+</div>
 </div>
 
 <div class="card" id="news">
 <h2>📰 Latest News</h2>
-<p>Press the button to upload news. E go show here immediately.</p>
 <button class="upload-btn" onclick="uploadNews()">+ Upload News</button>
 <div id="newsBox">
-<div class="news-item">
-<h3>Welcome to Emy Solar TV!</h3>
-<p>We go bring you fresh music, movies, news and real African stories everyday. Stay tuned!</p>
-<small>Just Now - Emy Solar TV</small>
-</div>
+<div class="news-item"><h3>Welcome to Emy Solar TV!</h3><p>We go bring you fresh music, movies, news and real African stories everyday.</p><small>Just Now - Emy Solar TV</small></div>
 </div>
 </div>
 
-<div class="card" id="stories">
+<div class="card">
 <h2>❤️ Story: A Good African Mother</h2>
 <p>A good African mother wakes up before everybody. She prays for her children before she prays for herself.</p><br>
 <p>She may not have plenty money, but she makes sure her children eat, wear clean clothes, and go to school with respect.</p><br>
 <p>Her hands never get tired. Morning she cooks, afternoon she hustles, night she still checks if her children have slept well.</p><br>
 <p>When you are sick, she sits by your bed all night without sleep. When you cry, her wrapper wipes your tears.</p><br>
-<p>She corrects you with love, but she also disciplines you so you will not spoil. She teaches you respect, hard work, and fear of God.</p><br>
-<p>Even when life is hard, she smiles and says, "My child, it will be better." She carries the family problem on her head, but she does not let her children see her tears.</p><br>
-<p>A good African mother is a teacher, a nurse, a prayer warrior, a cook, and a best friend, all in one person.</p><br>
 <p><b>She does not ask for much. Just that her children succeed, remember her, and respect her when she is old.</b></p>
 </div>
 
@@ -97,7 +121,7 @@ footer h3{color:#fff;margin-bottom:8px}
 <p style="margin:10px 0;">Do you have news, music or story? Send am to us!</p>
 <a class="wa" href="https://wa.me/2348037895122" target="_blank">💬 WhatsApp Us</a>
 <a class="mail" href="mailto:emysolartv@gmail.com">✉️ emysolartv@gmail.com</a>
-<p style="margin-top:10px;font-size:13px;">WhatsApp: +2348037895122<br>Email: emysolartv@gmail.com</p>
+<p style="margin-top:10px;font-size:13px;">WhatsApp: +2348037895122<br>Email: emysolartv@gmail.com<br>Pi: @emysolartv0884</p>
 </div>
 
 </div>
@@ -107,27 +131,33 @@ footer h3{color:#fff;margin-bottom:8px}
 <p>By using Emy Solar TV, you agree to our terms. All news, music, movies and stories on this site are for entertainment and information only.</p>
 <p>Do not copy our content without permission. We are not responsible for any external links shared on this site.</p>
 <p style="margin-top:12px;"><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">About Us</a></p>
-<p style="margin-top:12px;">© 2026 Emy Solar TV. All Rights Reserved.<br>Powered by Emy Solar</p>
+<p style="margin-top:12px;">© 2026 Emy Solar TV. All Rights Reserved.</p>
 </footer>
 
 <script>
+Pi.init({version:"2.0", sandbox:true});
 function showCat(c,btn){
-  document.getElementById('catText').innerText = "You dey see: " + c;
-  document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');b.classList.add('inactive')});
-  btn.classList.add('active');btn.classList.remove('inactive');
+document.getElementById('catText').innerText="You dey see: "+c;
+document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');b.classList.add('inactive')});
+btn.classList.add('active');btn.classList.remove('inactive');
 }
+function play(t){alert('Now Playing: '+t)}
 function uploadNews(){
-  var title = prompt("Type News Title:");
-  if(!title) return;
-  var body = prompt("Type News Body:");
-  if(!body) return;
-  var div = document.createElement('div');
-  div.className = "news-item";
-  div.innerHTML = "<h3>" + title + "</h3><p>" + body + "</p><small>Just Now - Emy Solar TV</small>";
-  document.getElementById('newsBox').prepend(div);
-  alert("News don upload! ✅");
+var title=prompt("Type News Title:"); if(!title) return;
+var body=prompt("Type News Body:"); if(!body) return;
+var div=document.createElement('div'); div.className="news-item";
+div.innerHTML="<h3>"+title+"</h3><p>"+body+"</p><small>Just Now - Emy Solar TV</small>";
+document.getElementById('newsBox').prepend(div); alert("News don upload! ✅");
+}
+async function piLogin(){
+var s=document.getElementById('pi-status');
+try{
+s.textContent="Connecting to Pi...";
+const auth=await Pi.authenticate(['username'], ()=>{});
+s.textContent="Welcome "+auth.user.username+" ✅";
+}catch(e){ s.textContent="Open in Pi Browser to login with Pi. Your Pi: @emysolartv0884"; }
 }
 </script>
 
 </body>
-</html>
+  </html>
