@@ -3,123 +3,15 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EMYSOLARTV</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 body{margin:0;font-family:Arial;background:#111;color:white;text-align:center}
 header{background:#FFD700;color:black;padding:15px;display:flex;align-items:center;justify-content:center;gap:10px}
 header img{width:60px;height:60px;border-radius:50%;background:white;object-fit:cover}
-header h1{margin:0;font-size:24px}
-.hero{padding:30px 20px 10px}
-.hero h2{font-size:28px;margin:5px}
-.btn{display:inline-block;padding:12px 20px;margin:8px;border-radius:30px;text-decoration:none;font-weight:bold}
+.hero{padding:25px 15px 10px}
+.btn{display:inline-block;padding:12px 20px;margin:8px;border-radius:30px;text-decoration:none;font-weight:bold;border:none;cursor:pointer}
 .yellow{background:#FFD700;color:black}
+.purple{background:#7B2CBF;color:white}
 .red{background:#FF0000;color:white}
 .green{background:#25D366;color:white}
-.search-box{margin:15px}
-.search-box input{width:85%;max-width:400px;padding:13px;border-radius:30px;border:none;font-size:16px;text-align:center;outline:none}
-.cats{margin:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.cat-btn{padding:9px 16px;border-radius:20px;border:1px solid #FFD700;background:#222;color:white;cursor:pointer;font-weight:bold}
-.cat-btn.active{background:#FFD700;color:black}
-.card{background:#222;margin:15px;padding:20px;border-radius:15px}
-.video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-top:15px}
-.video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-.badge{display:inline-block;background:#FFD700;color:black;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:5px}
-.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.4);z-index:99}
-</style>
-</head>
-<body>
-
-<header>
-<img src="logo.png" alt="EMYSOLARTV Logo" onerror="this.style.display='none'">
-<div style="text-align:left"><h1>EMYSOLARTV</h1><small style="font-weight:bold">Powered by Emy Social</small></div>
-</header>
-
-<div class="hero">
-<h2>Watch Nollywood, Music & Entertainment</h2>
-<p>Powered by Emy Social - Anytime, Anywhere</p>
-<a class="btn yellow" href="#videos">▶ Watch Now</a>
-<a class="btn green" href="https://wa.me/2348037895122">💬 Chat on WhatsApp</a>
-</div>
-
-<div class="search-box">
-<input type="text" id="searchInput" placeholder="🔍 Search videos... e.g Prophet, Music" onkeyup="filterVideos()">
-</div>
-
-<div class="cats" id="videos">
-<button class="cat-btn active" onclick="filterCat('all',this)">All</button>
-<button class="cat-btn" onclick="filterCat('entertainment',this)">Entertainment</button>
-<button class="cat-btn" onclick="filterCat('nollywood',this)">Nollywood</button>
-<button class="cat-btn" onclick="filterCat('music',this)">Music</button>
-<button class="cat-btn" onclick="filterCat('comedy',this)">Comedy</button>
-</div>
-
-<div class="card video-card" data-cat="entertainment">
-<span class="badge">ENTERTAINMENT</span>
-<h3>🔥 Video 1</h3>
-<p><b>Prophet Who Prophecied Gbenga Adeboye Marriage Will Fail Finally Reacts</b></p>
-<div class="video-box">
-<iframe src="https://www.youtube.com/embed/bEBCgq-4Opw" allowfullscreen></iframe>
-</div>
-<br>
-<a class="btn red" href="https://youtube.com/watch?v=bEBCgq-4Opw" target="_blank">▶ Watch on YouTube</a>
-</div>
-
-<div class="card video-card" data-cat="nollywood">
-<span class="badge">NOLLYWOOD</span>
-<h3>🔥 Video 2</h3>
-<div class="video-box">
-<iframe src="https://www.youtube.com/embed/rKLT_C84nLs" allowfullscreen></iframe>
-</div>
-<br>
-<a class="btn red" href="https://youtube.com/watch?v=rKLT_C84nLs" target="_blank">▶ Watch on YouTube</a>
-</div>
-
-<div class="card video-card" data-cat="music">
-<span class="badge">MUSIC</span>
-<h3>🔥 Video 3</h3>
-<div class="video-box">
-<iframe src="https://www.youtube.com/embed/Htp1cIf_qTE" allowfullscreen></iframe>
-</div>
-<br>
-<a class="btn red" href="https://youtube.com/watch?v=Htp1cIf_qTE" target="_blank">▶ Watch on YouTube</a>
-</div>
-
-<div class="card video-card" data-cat="comedy">
-<span class="badge">COMEDY</span>
-<h3>🔥 Video 4</h3>
-<div class="video-box">
-<iframe src="https://www.youtube.com/embed/WMJWOJP6yZ0" allowfullscreen></iframe>
-</div>
-<br>
-<a class="btn red" href="https://youtube.com/watch?v=WMJWOJP6yZ0" target="_blank">▶ Watch on YouTube</a>
-</div>
-
-<div class="card">
-<h3>About EMYSOLARTV</h3>
-<p>Your home for Nollywood movies, comedy, music and entertainment. Powered by Emy Social.</p>
-<a class="btn green" href="https://wa.me/2348037895122">Contact Us on WhatsApp</a>
-</div>
-
-<a class="whatsapp" href="https://wa.me/2348037895122">💬 WhatsApp</a>
-
-<script>
-function filterVideos(){
-  var q = document.getElementById('searchInput').value.toLowerCase();
-  var cards = document.querySelectorAll('.video-card');
-  cards.forEach(function(c){
-    var txt = c.innerText.toLowerCase();
-    c.style.display = txt.includes(q) ? 'block' : 'none';
-  });
-}
-function filterCat(cat, btn){
-  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  var cards = document.querySelectorAll('.video-card');
-  cards.forEach(function(c){
-    if(cat==='all' || c.getAttribute('data-cat')===cat){ c.style.display='block'; } else { c.style.display='none'; }
-  });
-  document.getElementById('searchInput').value='';
-}
-</script>
-
-</body>
-  </html>
+.search-box input{width:85%;max-width:400px
