@@ -3,26 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emy Solar TV - Music, Movies, News & Stories</title>
+<title>Emy Solar TV</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f4f4;color:#222;padding-bottom:20px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f4f4f4;color:#222}
 header{background:#111;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:100}
 header h1{color:#ffcc00;font-size:28px}
-header p{font-size:13px;opacity:.8}
-/* BREAKING NEWS MOVING */
 .ticker{background:#e60000;color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:bold}
 .ticker span{display:inline-block;padding-left:100%;animation:move 18s linear infinite}
 @keyframes move{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 nav{background:#ffcc00;padding:10px;text-align:center}
 nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 8px;font-size:14px}
 .hero{background:#000;color:#fff;text-align:center;padding:30px 15px}
-.hero h2{font-size:26px}
-.hero p{opacity:.85;margin-top:8px}
 .container{max-width:900px;margin:auto;padding:15px}
 .card{background:#fff;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card h2{margin-bottom:12px}
 .cat-btn{padding:10px 16px;margin:5px;border:0;border-radius:20px;font-weight:bold;cursor:pointer}
 .cat-btn.active{background:#ffcc00}
 .cat-btn.inactive{background:#111;color:#fff}
@@ -32,53 +27,47 @@ nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 8px;font-size:14
 .video-box p{padding:10px;font-size:14px}
 .video-box button{background:#e60000;color:#fff;border:0;padding:8px 15px;border-radius:20px;margin-bottom:10px;font-weight:bold}
 .news-item{background:#fff8d6;padding:14px;border-radius:10px;border-left:4px solid #ffcc00;margin-top:12px}
-.upload-btn{background:#e60000;color:#fff;border:0;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;width:100%}
+.news-item img{width:100%;border-radius:8px;margin-top:10px}
+.upload-btn{background:#e60000;color:#fff;border:0;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;width:100%;margin-top:8px}
+.pic-btn{background:#111;color:#fff;border:0;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;width:100%;margin-top:8px}
 .pi-box{background:#6d28d9;color:#fff;padding:20px;border-radius:12px;text-align:center;margin-bottom:15px}
 .pi-box button{background:#ffcc00;border:0;padding:12px 22px;border-radius:25px;font-weight:bold;margin-top:10px;cursor:pointer}
+.admin-box{background:#fff3cd;border:2px dashed #ffcc00;padding:20px;border-radius:12px;text-align:center;margin-bottom:15px}
+.admin-box button{background:#111;color:#ffcc00;border:0;padding:12px 22px;border-radius:25px;font-weight:bold;margin-top:10px;cursor:pointer}
 .contact-box{background:#111;color:#fff;padding:20px;border-radius:12px;text-align:center}
 .contact-box a{display:inline-block;margin:8px 5px;padding:12px 18px;border-radius:25px;text-decoration:none;font-weight:bold}
 .wa{background:#25D366;color:#fff}
 .mail{background:#ffcc00;color:#111}
 footer{background:#000;color:#ccc;text-align:center;padding:25px 15px;font-size:13px;line-height:1.7}
 footer a{color:#ffcc00;text-decoration:none}
-footer h3{color:#fff}
+input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
-<header>
-<h1>☀️ EMY SOLAR TV</h1>
-<p>Music • Movies • News • Stories</p>
-</header>
-
-<!-- MOVING BREAKING NEWS - BACK -->
+<header><h1>☀️ EMY SOLAR TV</h1><p>Music • Movies • News • Stories</p></header>
 <div class="ticker"><span>🚨 BREAKING NEWS: Welcome to Emy Solar TV • Fresh Music Videos Don Land • Nollywood News • Lagos News • Stay Tuned Everyday ••• </span></div>
-
-<nav>
-<a href="#">Home</a>
-<a href="#categories">Categories</a>
-<a href="#videos">Videos</a>
-<a href="#news">News</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="hero">
-<h2>Welcome to Emy Solar TV</h2>
-<p>Your number 1 place for Entertainment, News & Real African Stories</p>
-</div>
+<nav><a href="#">Home</a> <a href="#videos">Videos</a> <a href="#news">News</a> <a href="#contact">Contact</a> <a href="#" onclick="adminLogin()">👑 Admin</a></nav>
+<div class="hero"><h2>Welcome to Emy Solar TV</h2><p>Your number 1 place for Entertainment, News & Real African Stories</p></div>
 
 <div class="container">
 
-<!-- PI NETWORK - BACK -->
+<div class="admin-box" id="adminBox">
+<h2>👑 Admin Panel</h2>
+<p id="adminStatus">You are NOT logged in as Admin. Only Admin fit upload & delete.</p>
+<button onclick="adminLogin()">Login as Admin</button>
+<button onclick="adminLogout()" style="background:#e60000;color:#fff;">Logout</button>
+</div>
+
 <div class="pi-box">
 <h2>π Pi Network</h2>
-<p>Login with Pi to support Emy Solar TV</p>
-<p style="margin-top:8px;font-size:14px;">Pi Username: <b>@emysolartv0884</b><br>Pi App: <b>emysolartv0884.pinet.com</b></p>
+<p>Pi Username: <b>@emysolartv0884</b><br>Pi App: <b>emysolartv0884.pinet.com</b></p>
 <button onclick="piLogin()">π Login with Pi</button>
 <p id="pi-status" style="margin-top:10px;font-size:13px;"></p>
 </div>
 
-<div class="card" id="categories" style="text-align:center;">
+<div class="card" style="text-align:center;">
 <h2>📺 Categories</h2>
 <button class="cat-btn active" onclick="showCat('All',this)">All</button>
 <button class="cat-btn inactive" onclick="showCat('Music',this)">🎵 Music</button>
@@ -88,7 +77,6 @@ footer h3{color:#fff}
 <p id="catText" style="margin-top:12px;font-weight:bold;">You dey see: All</p>
 </div>
 
-<!-- MUSIC VIDEOS - BACK -->
 <div class="card" id="videos">
 <h2>🎵 Latest Music Videos</h2>
 <div class="video-grid">
@@ -100,8 +88,11 @@ footer h3{color:#fff}
 </div>
 
 <div class="card" id="news">
-<h2>📰 Latest News</h2>
+<h2>📰 Latest News & Pictures</h2>
+<p>Admin only fit upload. Login as Admin first.</p>
 <button class="upload-btn" onclick="uploadNews()">+ Upload News</button>
+<input type="file" id="picInput" accept="image/*" class="hidden" onchange="uploadPic(event)">
+<button class="pic-btn" onclick="checkAdminForPic()">📸 Upload Pictures</button>
 <div id="newsBox">
 <div class="news-item"><h3>Welcome to Emy Solar TV!</h3><p>We go bring you fresh music, movies, news and real African stories everyday.</p><small>Just Now - Emy Solar TV</small></div>
 </div>
@@ -109,19 +100,16 @@ footer h3{color:#fff}
 
 <div class="card">
 <h2>❤️ Story: A Good African Mother</h2>
-<p>A good African mother wakes up before everybody. She prays for her children before she prays for herself.</p><br>
-<p>She may not have plenty money, but she makes sure her children eat, wear clean clothes, and go to school with respect.</p><br>
-<p>Her hands never get tired. Morning she cooks, afternoon she hustles, night she still checks if her children have slept well.</p><br>
-<p>When you are sick, she sits by your bed all night without sleep. When you cry, her wrapper wipes your tears.</p><br>
+<p>A good African mother wakes up before everybody. She prays for her children before she prays for herself. She may not have plenty money, but she makes sure her children eat, wear clean clothes, and go to school with respect.</p><br>
 <p><b>She does not ask for much. Just that her children succeed, remember her, and respect her when she is old.</b></p>
 </div>
 
 <div class="contact-box" id="contact">
 <h2>📞 Contact Us</h2>
 <p style="margin:10px 0;">Do you have news, music or story? Send am to us!</p>
-<a class="wa" href="https://wa.me/2348037895122" target="_blank">💬 WhatsApp Us</a>
+<a class="wa" href="https://wa.me/2349131952537" target="_blank">💬 WhatsApp Us</a>
 <a class="mail" href="mailto:emysolartv@gmail.com">✉️ emysolartv@gmail.com</a>
-<p style="margin-top:10px;font-size:13px;">WhatsApp: +2348037895122<br>Email: emysolartv@gmail.com<br>Pi: @emysolartv0884</p>
+<p style="margin-top:10px;font-size:13px;">WhatsApp: +2349131952537<br>Email: emysolartv@gmail.com<br>Pi: @emysolartv0884</p>
 </div>
 
 </div>
@@ -136,28 +124,60 @@ footer h3{color:#fff}
 
 <script>
 Pi.init({version:"2.0", sandbox:true});
+let isAdmin = false;
+const ADMIN_CODE = "Emy1515";
+
+function adminLogin(){
+  let code = prompt("Enter Admin Code:");
+  if(code === ADMIN_CODE){
+    isAdmin = true;
+    document.getElementById('adminStatus').innerText = "✅ Welcome Admin Emy! You fit upload news & pictures now.";
+    alert("Welcome Admin Emy! 👑");
+  } else {
+    alert("Wrong code! Only Admin fit enter.");
+  }
+}
+function adminLogout(){
+  isAdmin = false;
+  document.getElementById('adminStatus').innerText = "You are NOT logged in as Admin.";
+  alert("Admin logged out");
+}
+function checkAdminForPic(){
+  if(!isAdmin){ alert("Only Admin fit upload pictures. Click Login as Admin first."); return; }
+  document.getElementById('picInput').click();
+}
+function uploadPic(event){
+  let file = event.target.files[0];
+  if(!file) return;
+  let reader = new FileReader();
+  reader.onload = function(e){
+    let div = document.createElement('div');
+    div.className = "news-item";
+    div.innerHTML = "<h3>📸 New Picture from Emy Solar TV</h3><img src='"+e.target.result+"'><p>Fresh picture uploaded by Admin</p><small>Just Now - Admin Emy</small><br><button onclick='this.parentElement.remove()' style='background:red;color:#fff;border:0;padding:6px 12px;border-radius:10px;margin-top:8px;'>Delete (Admin)</button>";
+    document.getElementById('newsBox').prepend(div);
+    alert("Picture don upload! ✅");
+  };
+  reader.readAsDataURL(file);
+}
 function showCat(c,btn){
-document.getElementById('catText').innerText="You dey see: "+c;
-document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');b.classList.add('inactive')});
-btn.classList.add('active');btn.classList.remove('inactive');
+  document.getElementById('catText').innerText="You dey see: "+c;
+  document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');b.classList.add('inactive')});
+  btn.classList.add('active');btn.classList.remove('inactive');
 }
 function play(t){alert('Now Playing: '+t)}
 function uploadNews(){
-var title=prompt("Type News Title:"); if(!title) return;
-var body=prompt("Type News Body:"); if(!body) return;
-var div=document.createElement('div'); div.className="news-item";
-div.innerHTML="<h3>"+title+"</h3><p>"+body+"</p><small>Just Now - Emy Solar TV</small>";
-document.getElementById('newsBox').prepend(div); alert("News don upload! ✅");
+  if(!isAdmin){ alert("Only Admin fit upload news. Login as Admin first."); return; }
+  var title=prompt("Type News Title:"); if(!title) return;
+  var body=prompt("Type News Body:"); if(!body) return;
+  var div=document.createElement('div'); div.className="news-item";
+  div.innerHTML="<h3>"+title+"</h3><p>"+body+"</p><small>Just Now - Admin Emy</small><br><button onclick='this.parentElement.remove()' style='background:red;color:#fff;border:0;padding:6px 12px;border-radius:10px;margin-top:8px;'>Delete (Admin)</button>";
+  document.getElementById('newsBox').prepend(div); alert("News don upload! ✅");
 }
 async function piLogin(){
-var s=document.getElementById('pi-status');
-try{
-s.textContent="Connecting to Pi...";
-const auth=await Pi.authenticate(['username'], ()=>{});
-s.textContent="Welcome "+auth.user.username+" ✅";
-}catch(e){ s.textContent="Open in Pi Browser to login with Pi. Your Pi: @emysolartv0884"; }
+  var s=document.getElementById('pi-status');
+  try{ s.textContent="Connecting to Pi..."; const auth=await Pi.authenticate(['username'], ()=>{}); s.textContent="Welcome "+auth.user.username+" ✅"; }
+  catch(e){ s.textContent="Open in Pi Browser to login with Pi. Your Pi: @emysolartv0884"; }
 }
 </script>
-
 </body>
-  </html>
+</html>
