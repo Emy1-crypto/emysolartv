@@ -31,8 +31,6 @@ nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 7px;font-size:13
 .news-item img,.news-item video{width:100%;border-radius:8px;margin-top:10px;max-height:400px;object-fit:cover}
 .btn{border:0;padding:14px 20px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;width:100%;margin-top:10px;display:block;text-align:center}
 .upload-btn{background:#e60000;color:#fff}
-.pic-btn{background:#111;color:#fff}
-.video-btn{background:#0066cc;color:#fff}
 .post-btn{background:#25D366;color:#fff}
 .pi-box{background:#6d28d9;color:#fff;padding:20px;border-radius:14px;text-align:center;margin-bottom:16px}
 .pi-box button{background:#ffcc00;border:0;padding:12px 22px;border-radius:25px;font-weight:bold;margin-top:10px;cursor:pointer}
@@ -48,7 +46,7 @@ footer{background:#000;color:#ccc;text-align:center;padding:25px 15px;font-size:
 footer a{color:#ffcc00;text-decoration:none}
 input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:15px}
 .hidden{display:none}
-.preview-box{display:none;margin-top:10px;text-align:center;background:#f8f9fa;padding:10px;border-radius:12px;border:1px dashed #aaa}
+.preview-box{margin-top:10px;text-align:center;background:#f8f9fa;padding:10px;border-radius:12px;border:1px dashed #aaa}
 .preview-box img,.preview-box video{width:100%;max-height:300px;border-radius:10px;object-fit:cover}
 .preview-box p{font-size:13px;font-weight:bold;margin:6px 0}
 .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -128,15 +126,17 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 
 <div class="file-wrap">
 <p>📸 STEP 1 - Choose Picture</p>
-<input type="file" id="picInput" accept="image/*" onchange="previewPic(this)">
+<input type="file" id="picInput" accept="image/*">
+<p id="picStatus" style="font-size:13px;margin-top:8px;color:#ffcc00;">No picture chosen yet</p>
+<button type="button" class="btn post-btn" onclick="postPic()">✅ STEP 2 - POST THIS PICTURE</button>
 </div>
-<div class="preview-box" id="picPreviewBox"><p id="picFileName">Picture selected</p><img id="picPreview" src=""><button type="button" class="btn post-btn" onclick="postPic()">✅ POST THIS PICTURE</button><button type="button" class="btn" style="background:#888;" onclick="cancelPic()">❌ Cancel</button></div>
 
 <div class="file-wrap2">
 <p>🎬 STEP 1 - Choose Video</p>
-<input type="file" id="videoInput" accept="video/*" onchange="previewVideo(this)">
+<input type="file" id="videoInput" accept="video/*">
+<p id="videoStatus" style="font-size:13px;margin-top:8px;color:#fff;">No video chosen yet</p>
+<button type="button" class="btn post-btn" onclick="postVideo()">✅ STEP 2 - POST THIS VIDEO</button>
 </div>
-<div class="preview-box" id="videoPreviewBox"><p id="videoFileName">Video selected</p><video id="videoPreview" controls playsinline></video><button type="button" class="btn post-btn" onclick="postVideo()">✅ POST THIS VIDEO</button><button type="button" class="btn" style="background:#888;" onclick="cancelVideo()">❌ Cancel</button></div>
 
 <p style="font-size:12px;color:#888;text-align:center;margin-top:8px;">Admin Code: Emy1515 - E go ask only when you click POST</p>
 <div id="newsBox"></div>
@@ -156,8 +156,6 @@ let isAdmin=false;
 const ADMIN_CODE="Emy1515";
 let currentUser="Guest";
 let myMood="🙂";
-let tempPicData="";
-let tempVideoUrl="";
 try{ currentUser = localStorage.getItem('emyUser') || "Guest"; }catch(e){ currentUser="Guest"; }
 function pickMood(m){ myMood=m; document.getElementById('moodText').innerText="Your mood: "+m; }
 function addEmojiToTopic(e){ var t=document.getElementById('topicBody'); t.value += " "+e+" "; t.focus(); }
@@ -172,5 +170,12 @@ function postComment(btn){ var input=btn.parentElement.querySelector('input'); v
 function shareMe(title){ var url=window.location.href; var text="Check this for Emy Solar TV: "+title+" - "+url; if(navigator.share){ navigator.share({title:title, text:text, url:url}); } else { window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank"); } }
 function adminLogin(){ var code=prompt("Enter Admin Code:"); if(code===ADMIN_CODE){ isAdmin=true; document.getElementById('adminStatus').innerText="✅ Welcome Admin Emy!"; alert("Welcome Admin Emy! 👑"); } else alert("Wrong code!"); }
 function adminLogout(){ isAdmin=false; document.getElementById('adminStatus').innerText="You are NOT logged in as Admin."; alert("Admin logged out"); }
-function previewPic(input){
-  alert("Picture se
+function postPic(){
+  if(!ensureAdmin()) return;
+  var input=document.getElementById('picInput');
+  var file=input.files[0];
+  if(!file){ alert("Abeg choose picture first for STEP 1"); return; }
+  document.getElementById('picStatus').innerText="E dey load "+file.name+"... wait small";
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var div=document.createElement('div'); div.className="news-item"; div.innerHTML="<h3>📸 New Picture from Emy Solar TV</h3><img src='"+e.targe
