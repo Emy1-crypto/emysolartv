@@ -1,72 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emy Solar TV</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f8f9fa;color:#222;line-height:1.5;padding-top:34px;font-size:14px}
-.ticker{position:fixed;top:0;left:0;right:0;z-index:9999;background:#e60000;color:#fff;overflow:hidden;white-space:nowrap;padding:7px 0;font-weight:bold;font-size:12px}
-.ticker span{display:inline-block;padding-left:100%;animation:move 18s linear infinite}
-@keyframes move{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-header{background:#111;color:#fff;padding:10px;text-align:center}
-header h1{color:#ffcc00;font-size:20px}
-nav{background:#ffcc00;padding:9px;text-align:center;position:sticky;top:34px;z-index:900}
-nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 6px;font-size:12px}
-.hero{background:#111;color:#fff;text-align:center;padding:14px 10px}
-.container{max-width:900px;margin:auto;padding:12px}
-.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
-.card h2{font-size:17px;margin-bottom:8px}
-.cat-btn{padding:7px 12px;margin:3px;border:0;border-radius:18px;font-weight:bold;cursor:pointer;font-size:12px}
-.cat-btn.active{background:#ffcc00}
-.cat-btn.inactive{background:#111;color:#fff}
-.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.video-box{background:#000;color:#fff;border-radius:10px;overflow:hidden;text-align:center}
-.video-box img{width:100%;height:110px;object-fit:cover}
-.video-box p{padding:8px;font-size:12px}
-.video-box button{background:#e60000;color:#fff;border:0;padding:6px 12px;border-radius:16px;margin-bottom:8px;font-weight:bold;cursor:pointer;font-size:12px}
-.news-item{background:#fff8d6;padding:12px;border-radius:10px;border-left:3px solid #ffcc00;margin-top:10px}
-.news-item img,.news-item video{width:100%;border-radius:8px;margin-top:8px;max-height:350px;object-fit:cover}
-.btn{border:0;padding:9px 14px;border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer;display:inline-block}
-.btn-block{width:100%;display:block;text-align:center}
-.post-btn{background:#25D366;color:#fff}
-.signup-box{background:#e6ffe6;border:2px solid #25D366;padding:14px;border-radius:12px;text-align:center;margin-bottom:12px}
-.signup-box button{background:#25D366;color:#fff;border:0;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:8px;cursor:pointer;font-size:13px}
-.admin-box{background:#fff3cd;border:2px dashed #ffcc00;padding:14px;border-radius:12px;text-align:center;margin-bottom:12px}
-.contact-box{background:#111;color:#fff;padding:14px;border-radius:12px;text-align:center}
-.contact-box a{display:inline-block;margin:5px 3px;padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
-.wa{background:#25D366;color:#fff}
-.mail{background:#ffcc00;color:#111}
-footer{background:#000;color:#ccc;text-align:center;padding:20px 12px;font-size:12px}
-input,textarea,select{width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #ccc;font-size:13px}
-.hidden{display:none}
-.actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.actions button{border:0;padding:6px 10px;border-radius:16px;font-weight:bold;cursor:pointer;font-size:12px}
-.like-btn{background:#ffe6e6;color:#e60000}
-.comment-btn{background:#e6f0ff;color:#0066cc}
-.share-btn{background:#e6ffe6;color:#0a7a2a}
-.comments{margin-top:8px;background:#fff;padding:8px;border-radius:8px}
-.comment-input{display:flex;gap:5px;margin-top:6px}
-.comment-input input{flex:1}
-.comment-input button{background:#111;color:#fff;border:0;padding:8px 10px;border-radius:8px;font-weight:bold;font-size:12px}
-.one-comment{background:#f4f4f4;padding:6px;border-radius:6px;margin-top:5px;font-size:13px}
-.forum-header{background:#111;color:#fff;padding:14px;border-radius:12px 12px 0 0}
-.forum-header h2{color:#ffcc00}
-.forum-tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
-.forum-tabs button{border:0;padding:6px 10px;border-radius:16px;font-weight:bold;cursor:pointer;background:#eee;font-size:12px}
-.forum-tabs button.active{background:#111;color:#ffcc00}
-.topic{background:#fff;border:1px solid #eee;padding:12px;border-radius:10px;margin-top:10px}
-.topic .meta{font-size:11px;color:#777}
-.topic .cat-tag{display:inline-block;background:#ffcc00;padding:2px 8px;border-radius:16px;font-size:10px;font-weight:bold}
-.forum-comment{background:#f8f9fa;padding:9px;border-radius:8px;margin-top:6px;font-size:13px;border-left:3px solid #111}
-.reply-input{display:flex;gap:5px;margin-top:8px}
-.reply-input input{flex:1}
-.reply-input button{background:#e60000;color:#fff;border:0;padding:8px 10px;border-radius:8px;font-weight:bold;font-size:12px}
-.new-topic-box{background:#f0f8ff;padding:12px;border-radius:10px;margin-top:10px;border:1px dashed #0066cc}
-.reactions{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;background:#fff;padding:6px;border-radius:20px;border:1px solid #eee;width:fit-content}
-.react-btn{background:#f4f4f4;border:0;padding:5px 8px;border-radius:16px;font-size:14px;cursor:pointer;display:flex;gap:3px;align-items:center}
-.react-btn span{font-size:11px;font-weight:bold;color:#555}
-.react-btn.active{background:#ffcc00}
-.react-label{font-size:11px;color:#888;margin-top:6px;font-weight:bold}
-.
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Emy Solar TV</title>
+<style>body{font-family:Arial;background:#f8f9fa;padding:10px}header{background:#111;color:#fff;text-align:center;padding:12px}h1{color:#ffcc00}.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0}button{padding:9px 14px;border:0;border-radius:20px;font-weight:bold;margin:3px;cursor:pointer}.cat{background:#111;color:#fff}.cat.on{background:#ffcc00;color:#111}.react{background:#eee}.react.on{background:#ffcc00}input{width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #ccc}.green{background:#25D366;color:#fff}.red{background:#e60000;color:#fff}</style></head>
+<body>
+<header><h1>☀️ EMY SOLAR TV</h1><p>Music • News • Forum</p></header>
+<div class="card"><b id="test">⏳ Loading...</b></div>
+<div class="card"><h3>Categories - CLICK ME</h3><button class="cat on" onclick="cat('All',this)">All</button><button class="cat" onclick="cat('Music',this)">Music</button><button class="cat" onclick="cat('Movies',this)">Movies</button><p id="catText">You dey see: All</p></div>
+<div class="card"><h3>Welcome Post</h3><p>Fresh music don land!</p><button class="react" onclick="r(this)">😂 <span>0</span></button><button class="react" onclick="r(this)">❤️ <span>0</span></button><button class="react" onclick="r(this)">🔥 <span>0</span></button><br><br><button class="red" onclick="like(this)">Like (<span>0</span>)</button></div>
+<div class="card"><h3>Join</h3><input id="nm" placeholder="Your name"><button class="green" onclick="join()">Sign Up</button><p id="joinMsg"></p></div>
+<div class="card"><h3>Admin Upload</h3><input id="code" placeholder="Type Emy1515"><button onclick="unlock()">Unlock</button><p id="unlockMsg"></p></div>
+<script>
+function cat(c,b){document.getElementById('catText').innerHTML='You dey see: '+c+' - WORKING!';var a=document.querySelectorAll('.cat');for(var i=0;i<a.length;i++){a[i].classList.remove('on')};b.classList.add('on')}
+function r(b){var s=b.querySelector('span');var n=parseInt(s.innerHTML);if(b.classList.contains('on')){s.innerHTML=n-1;b.classList.remove('on')}else{s.innerHTML=n+1;b.classList.add('on')}}
+function like(b){var s=b.querySelector('span');s.innerHTML=parseInt(s.innerHTML)+1}
+function join(){var n=document.getElementById('nm').value;if(!n){alert('Type name');return}document.getElementById('joinMsg').innerHTML='Welcome '+n;alert('Welcome '+n)}
+function unlock(){var c=document.getElementById('code').value;if(c=='Emy1515'){document.getElementById('unlockMsg').innerHTML='Unlocked!';alert('Unlocked!')}else{alert('Wrong code')}}
+document.getElementById('test').innerHTML='✅ WORKING! If you see this, code paste complete';
+</script>
+</body></html>
