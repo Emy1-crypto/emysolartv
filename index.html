@@ -9,11 +9,9 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
 body{background:#f8f9fa;color:#222;line-height:1.6;padding-top:36px}
 html{scroll-behavior:smooth}
-/* 1. BREAKING NEWS - VERY TOP, ALWAYS VISIBLE */
 .ticker{position:fixed;top:0;left:0;right:0;z-index:9999;background:#e60000;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;font-size:14px;box-shadow:0 2px 5px rgba(0,0,0,.3)}
 .ticker span{display:inline-block;padding-left:100%;animation:move 18s linear infinite}
 @keyframes move{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-/* 2. HEADER - SMALL, NOT STICKY, NO BLOCKING */
 header{background:#111;color:#fff;padding:12px 10px;text-align:center}
 header h1{color:#ffcc00;font-size:24px;line-height:1.2}
 header p{font-size:12px;color:#ddd;margin-top:2px}
@@ -84,24 +82,22 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 .react-label{font-size:12px;color:#888;margin-top:6px;font-weight:bold}
 .emoji-picker{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .emoji-picker button{background:#fff;border:1px solid #ddd;font-size:22px;padding:8px 10px;border-radius:12px;cursor:pointer}
-/* 4. FLOATING ARROWS */
-.float-btn{position:fixed;right:12px;z-index:9998;width:48px;height:48px;border-radius:50%;border:0;font-size:22px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
-#toTop{bottom:80px;background:#ffcc00;color:#111}
-#toBottom{bottom:22px;background:#111;color:#fff}
+.float-btn{position:fixed;right:0;z-index:9998;width:32px;height:44px;border:0;font-size:14px;cursor:pointer;background:rgba(120,120,120,0.35);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:12px 0 0 12px}
+.float-btn:active{background:rgba(120,120,120,0.6)}
+#toTop{bottom:110px}
+#toBottom{bottom:60px}
 </style>
 </head>
 <body>
 
-<!-- BREAKING NEWS FOR VERY TOP - ALWAYS SHOW -->
 <div class="ticker"><span>🚨 BREAKING NEWS: Welcome to Emy Solar TV • React With Smiley 😂❤️😮 • Join Our Forum & Discuss • Fresh Music Videos Don Land ••• </span></div>
 
 <header><h1>☀️ EMY SOLAR TV</h1><p>Music • Movies • News • Stories • Forum</p></header>
 <nav><a href="#">Home</a> <a href="#videos">Videos</a> <a href="#news">News</a> <a href="#forum">💬 Forum</a> <a href="#contact">Contact</a> <a href="#" onclick="adminLogin()">👑 Admin</a></nav>
 <div class="hero"><h2>Welcome to Emy Solar TV</h2><p>Entertainment, News, Real African Stories & Community Discussion</p><p style="margin-top:8px;font-size:22px;">😂 ❤️ 😮 😢 😡 👍 🔥</p></div>
 
-<!-- FLOATING ARROWS -->
-<button class="float-btn" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to Top">⬆️</button>
-<button class="float-btn" id="toBottom" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})" title="Go to Bottom">⬇️</button>
+<button class="float-btn" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to Top">▲</button>
+<button class="float-btn" id="toBottom" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})" title="Go to Bottom">▼</button>
 
 <div class="container">
 
@@ -153,7 +149,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 <h2>📰 Latest News & Pictures</h2>
 <p>Admin only fit upload. Everybody fit React 😂, Comment & Share.</p>
 <button class="btn upload-btn" onclick="uploadNews()">+ Upload News</button>
-<!-- FIXED UPLOAD: Real file inputs, not hidden behind -->
 <label class="btn pic-btn" for="picInput">📸 Upload Pictures - Click Here</label>
 <input type="file" id="picInput" accept="image/*" style="display:none;" onchange="uploadPic(event)">
 <label class="btn video-btn" for="videoInput">🎬 Upload Video - Click Here</label>
@@ -222,19 +217,9 @@ function updateUserUI(){ if(currentUser){ document.getElementById('userStatus').
 updateUserUI();
 function signUp(){ let n=document.getElementById('userName').value.trim(); if(!n){alert("Abeg type your name first");return;} currentUser=n; localStorage.setItem('emyUser', n); updateUserUI(); alert("Welcome "+n+" "+myMood+"! You don join Emy Solar TV ✅"); }
 function needLogin(){ if(!currentUser){ alert("Abeg Sign Up first with your name!"); document.getElementById('userName').focus(); return false; } return true; }
-function ensureAdmin(){
-  if(isAdmin) return true;
-  let code=prompt("Enter Admin Code to Upload:");
-  if(code===ADMIN_CODE){ isAdmin=true; document.getElementById('adminStatus').innerText="✅ Welcome Admin Emy! You fit upload now."; return true; }
-  alert("Wrong code! Only Admin fit upload."); return false;
-}
+function ensureAdmin(){ if(isAdmin) return true; let code=prompt("Enter Admin Code to Upload:"); if(code===ADMIN_CODE){ isAdmin=true; document.getElementById('adminStatus').innerText="✅ Welcome Admin Emy! You fit upload now."; return true; } alert("Wrong code! Only Admin fit upload."); return false; }
 function makeReactions(){ return `<div class="react-label">How you feel? Tap smiley:</div><div class="reactions"><button class="react-btn" onclick="reactMe(this)">👍 <span>0</span></button><button class="react-btn" onclick="reactMe(this)">❤️ <span>0</span></button><button class="react-btn" onclick="reactMe(this)">😂 <span>0</span></button><button class="react-btn" onclick="reactMe(this)">😮 <span>0</span></button><button class="react-btn" onclick="reactMe(this)">😢 <span>0</span></button><button class="react-btn" onclick="reactMe(this)">😡 <span>0</span></button><button class="react-btn" onclick="reactMe(this)">🔥 <span>0</span></button><button class="react-btn" onclick="reactMe(this)">🙏 <span>0</span></button></div>`; }
-function reactMe(btn){
-  if(!needLogin()) return;
-  let span=btn.querySelector('span'); let count=parseInt(span.innerText);
-  if(btn.classList.contains('active')){ span.innerText=count-1; btn.classList.remove('active'); }
-  else { let group=btn.parentElement; group.querySelectorAll('.react-btn').forEach(b=>{ if(b.classList.contains('active')){ b.querySelector('span').innerText=parseInt(b.querySelector('span').innerText)-1; b.classList.remove('active'); } }); span.innerText=count+1; btn.classList.add('active'); }
-}
+function reactMe(btn){ if(!needLogin()) return; let span=btn.querySelector('span'); let count=parseInt(span.innerText); if(btn.classList.contains('active')){ span.innerText=count-1; btn.classList.remove('active'); } else { let group=btn.parentElement; group.querySelectorAll('.react-btn').forEach(b=>{ if(b.classList.contains('active')){ b.querySelector('span').innerText=parseInt(b.querySelector('span').innerText)-1; b.classList.remove('active'); } }); span.innerText=count+1; btn.classList.add('active'); } }
 function makeActions(title){ return `<div class="actions"><button class="like-btn" onclick="likeMe(this)">❤️ Like (<span>0</span>)</button><button class="comment-btn" onclick="toggleComment(this)">💬 Comment</button><button class="share-btn" onclick="shareMe('${title}')">🔗 Share</button></div><div class="comments hidden"><div class="comment-list"></div><div class="comment-input"><input placeholder="Write comment..."><button onclick="postComment(this)">Send</button></div></div>` + makeReactions(); }
 function likeMe(btn){ if(!needLogin()) return; let span=btn.querySelector('span'); let count=parseInt(span.innerText); if(btn.dataset.liked=="1"){ span.innerText=count-1; btn.dataset.liked="0"; btn.style.background="#ffe6e6"; btn.style.color="#e60000"; } else { span.innerText=count+1; btn.dataset.liked="1"; btn.style.background="#e60000"; btn.style.color="#fff"; } }
 function toggleComment(btn){ if(!needLogin()) return; btn.parentElement.nextElementSibling.classList.toggle('hidden'); }
@@ -242,11 +227,5 @@ function postComment(btn){ if(!needLogin()) return; let input=btn.parentElement.
 function shareMe(title){ let url=window.location.href; let text="Check this for Emy Solar TV: "+title+" - "+url; if(navigator.share){ navigator.share({title:title, text:text, url:url}); } else { window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank"); } }
 function adminLogin(){ let code=prompt("Enter Admin Code:"); if(code===ADMIN_CODE){ isAdmin=true; document.getElementById('adminStatus').innerText="✅ Welcome Admin Emy! You fit upload news & pictures now."; alert("Welcome Admin Emy! 👑"); } else alert("Wrong code!"); }
 function adminLogout(){ isAdmin=false; document.getElementById('adminStatus').innerText="You are NOT logged in as Admin."; alert("Admin logged out"); }
-function uploadPic(event){
-  if(!ensureAdmin()){ event.target.value=""; return; }
-  let file=event.target.files[0]; if(!file) return;
-  let reader=new FileReader();
-  reader.onload=function(e){
-    let div=document.createElement('div'); div.className="news-item";
-    div.innerHTML="<h3>📸 New Picture from Emy Solar TV</h3><img src='"+e.target.result+"'><p>Fresh picture uploaded by Admin</p><small>Just Now - Admin Emy</small>"+makeActions("New Picture")+"<br><button onclick='this.parentElement.remove()' style='background:red;color:#fff;border:0;padding:6px 12px;border-radius:10px;margin-top:8px;'>Delete (Admin)</button>";
-    document.getElementById('newsBox').prepend(div); alert("Picture don uploa
+function uploadPic(event){ if(!ensureAdmin()){ event.target.value=""; return; } let file=event.target.files[0]; if(!file) return; let reader=new FileReader(); reader.onload=function(e){ let div=document.createElement('div'); div.className="news-item"; div.innerHTML="<h3>📸 New Picture from Emy Solar TV</h3><img src='"+e.target.result+"'><p>Fresh picture uploaded by Admin</p><small>Just Now - Admin Emy</small>"+makeActions("New Picture")+"<br><button onclick='this.parentElement.remove()' style='background:red;color:#fff;border:0;padding:6px 12px;border-radius:10px;margin-top:8px;'>Delete (Admin)</button>"; document.getElementById('newsBox').prepend(div); alert("Picture don upload! ✅"); }; reader.readAsDataURL(file); }
+function uploadVideo(event){ if(!ensureAdmin()){ event.target.value=""; return; } let file=event.target.files[0]; if(!file) return; let url=URL.createObjectURL(file); let div=document.createElement('div'); div.className="news-item"; div.innerHTML="<h3>🎬 New Vi
