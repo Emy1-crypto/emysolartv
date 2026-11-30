@@ -84,6 +84,12 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 .float-btn{position:fixed;right:0;z-index:9998;width:32px;height:44px;border:0;font-size:14px;cursor:pointer;background:rgba(120,120,120,0.35);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:12px 0 0 12px}
 #toTop{bottom:110px}
 #toBottom{bottom:60px}
+.file-wrap{background:#111;color:#fff;padding:14px;border-radius:12px;margin-top:10px;text-align:center}
+.file-wrap p{font-weight:bold;margin-bottom:8px}
+.file-wrap input{background:#fff;color:#111}
+.file-wrap2{background:#0066cc;color:#fff;padding:14px;border-radius:12px;margin-top:10px;text-align:center}
+.file-wrap2 p{font-weight:bold;margin-bottom:8px}
+.file-wrap2 input{background:#fff;color:#111}
 </style>
 </head>
 <body>
@@ -120,12 +126,16 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 <p>Admin only fit upload. Everybody fit React 😂, Comment & Share - NO sign up needed for smiley!</p>
 <button type="button" class="btn upload-btn" onclick="uploadNews()">+ Upload News</button>
 
-<label for="picInput" class="btn pic-btn">📸 Upload Pictures - Click Here</label>
-<input type="file" id="picInput" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;" onchange="previewPic(event)">
+<div class="file-wrap">
+<p>📸 STEP 1 - Choose Picture</p>
+<input type="file" id="picInput" accept="image/*" onchange="previewPic(this)">
+</div>
 <div class="preview-box" id="picPreviewBox"><p id="picFileName">Picture selected</p><img id="picPreview" src=""><button type="button" class="btn post-btn" onclick="postPic()">✅ POST THIS PICTURE</button><button type="button" class="btn" style="background:#888;" onclick="cancelPic()">❌ Cancel</button></div>
 
-<label for="videoInput" class="btn video-btn">🎬 Upload Video - Click Here</label>
-<input type="file" id="videoInput" accept="video/*" style="position:absolute;opacity:0;width:1px;height:1px;" onchange="previewVideo(event)">
+<div class="file-wrap2">
+<p>🎬 STEP 1 - Choose Video</p>
+<input type="file" id="videoInput" accept="video/*" onchange="previewVideo(this)">
+</div>
 <div class="preview-box" id="videoPreviewBox"><p id="videoFileName">Video selected</p><video id="videoPreview" controls playsinline></video><button type="button" class="btn post-btn" onclick="postVideo()">✅ POST THIS VIDEO</button><button type="button" class="btn" style="background:#888;" onclick="cancelVideo()">❌ Cancel</button></div>
 
 <p style="font-size:12px;color:#888;text-align:center;margin-top:8px;">Admin Code: Emy1515 - E go ask only when you click POST</p>
@@ -162,10 +172,5 @@ function postComment(btn){ var input=btn.parentElement.querySelector('input'); v
 function shareMe(title){ var url=window.location.href; var text="Check this for Emy Solar TV: "+title+" - "+url; if(navigator.share){ navigator.share({title:title, text:text, url:url}); } else { window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank"); } }
 function adminLogin(){ var code=prompt("Enter Admin Code:"); if(code===ADMIN_CODE){ isAdmin=true; document.getElementById('adminStatus').innerText="✅ Welcome Admin Emy!"; alert("Welcome Admin Emy! 👑"); } else alert("Wrong code!"); }
 function adminLogout(){ isAdmin=false; document.getElementById('adminStatus').innerText="You are NOT logged in as Admin."; alert("Admin logged out"); }
-function previewPic(event){
-  alert("Picture selected! E dey load...");
-  var file=event.target.files[0]; if(!file){ alert("No file picked"); return; }
-  var reader=new FileReader();
-  reader.onload=function(e){
-    tempPicData=e.target.result;
-    document.getElementById('picPreview').src=tempPi
+function previewPic(input){
+  alert("Picture se
