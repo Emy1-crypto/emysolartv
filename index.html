@@ -7,18 +7,14 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f8f9fa;color:#222;line-height:1.5;padding-top:34px;font-size:14px}
-html{scroll-behavior:smooth}
 .ticker{position:fixed;top:0;left:0;right:0;z-index:9999;background:#e60000;color:#fff;overflow:hidden;white-space:nowrap;padding:7px 0;font-weight:bold;font-size:12px}
 .ticker span{display:inline-block;padding-left:100%;animation:move 18s linear infinite}
 @keyframes move{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 header{background:#111;color:#fff;padding:10px;text-align:center}
 header h1{color:#ffcc00;font-size:20px}
-header p{font-size:11px;color:#ddd}
 nav{background:#ffcc00;padding:9px;text-align:center;position:sticky;top:34px;z-index:900}
 nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 6px;font-size:12px}
 .hero{background:#111;color:#fff;text-align:center;padding:14px 10px}
-.hero h2{font-size:18px}
-.hero p{font-size:13px}
 .container{max-width:900px;margin:auto;padding:12px}
 .card{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
 .card h2{font-size:17px;margin-bottom:8px}
@@ -32,22 +28,17 @@ nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 6px;font-size:12
 .video-box button{background:#e60000;color:#fff;border:0;padding:6px 12px;border-radius:16px;margin-bottom:8px;font-weight:bold;cursor:pointer;font-size:12px}
 .news-item{background:#fff8d6;padding:12px;border-radius:10px;border-left:3px solid #ffcc00;margin-top:10px}
 .news-item img,.news-item video{width:100%;border-radius:8px;margin-top:8px;max-height:350px;object-fit:cover}
-.btn{border:0;padding:9px 14px;border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer;width:auto;display:inline-block}
+.btn{border:0;padding:9px 14px;border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer;display:inline-block}
 .btn-block{width:100%;display:block;text-align:center}
-.upload-btn{background:#e60000;color:#fff}
 .post-btn{background:#25D366;color:#fff}
-.pi-box{background:#6d28d9;color:#fff;padding:14px;border-radius:12px;text-align:center;margin-bottom:12px}
-.pi-box button{background:#ffcc00;border:0;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:8px;cursor:pointer;font-size:13px}
-.admin-box{background:#fff3cd;border:2px dashed #ffcc00;padding:14px;border-radius:12px;text-align:center;margin-bottom:12px}
-.admin-box button{background:#111;color:#ffcc00;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;margin-top:6px;cursor:pointer;font-size:12px}
 .signup-box{background:#e6ffe6;border:2px solid #25D366;padding:14px;border-radius:12px;text-align:center;margin-bottom:12px}
 .signup-box button{background:#25D366;color:#fff;border:0;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:8px;cursor:pointer;font-size:13px}
+.admin-box{background:#fff3cd;border:2px dashed #ffcc00;padding:14px;border-radius:12px;text-align:center;margin-bottom:12px}
 .contact-box{background:#111;color:#fff;padding:14px;border-radius:12px;text-align:center}
 .contact-box a{display:inline-block;margin:5px 3px;padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
 .wa{background:#25D366;color:#fff}
 .mail{background:#ffcc00;color:#111}
-footer{background:#000;color:#ccc;text-align:center;padding:20px 12px;font-size:12px;line-height:1.6}
-footer a{color:#ffcc00;text-decoration:none}
+footer{background:#000;color:#ccc;text-align:center;padding:20px 12px;font-size:12px}
 input,textarea,select{width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #ccc;font-size:13px}
 .hidden{display:none}
 .actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
@@ -66,109 +57,16 @@ input,textarea,select{width:100%;padding:9px;margin:5px 0;border-radius:8px;bord
 .forum-tabs button{border:0;padding:6px 10px;border-radius:16px;font-weight:bold;cursor:pointer;background:#eee;font-size:12px}
 .forum-tabs button.active{background:#111;color:#ffcc00}
 .topic{background:#fff;border:1px solid #eee;padding:12px;border-radius:10px;margin-top:10px}
-.topic .meta{font-size:11px;color:#777;margin:4px 0}
+.topic .meta{font-size:11px;color:#777}
 .topic .cat-tag{display:inline-block;background:#ffcc00;padding:2px 8px;border-radius:16px;font-size:10px;font-weight:bold}
 .forum-comment{background:#f8f9fa;padding:9px;border-radius:8px;margin-top:6px;font-size:13px;border-left:3px solid #111}
 .reply-input{display:flex;gap:5px;margin-top:8px}
 .reply-input input{flex:1}
 .reply-input button{background:#e60000;color:#fff;border:0;padding:8px 10px;border-radius:8px;font-weight:bold;font-size:12px}
 .new-topic-box{background:#f0f8ff;padding:12px;border-radius:10px;margin-top:10px;border:1px dashed #0066cc}
-.reactions{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;background:#fff;padding:6px;border-radius:20px;border:1px solid #eee;width:fit-content;max-width:100%}
+.reactions{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;background:#fff;padding:6px;border-radius:20px;border:1px solid #eee;width:fit-content}
 .react-btn{background:#f4f4f4;border:0;padding:5px 8px;border-radius:16px;font-size:14px;cursor:pointer;display:flex;gap:3px;align-items:center}
 .react-btn span{font-size:11px;font-weight:bold;color:#555}
-.react-btn.active{background:#ffcc00;transform:scale(1.1)}
+.react-btn.active{background:#ffcc00}
 .react-label{font-size:11px;color:#888;margin-top:6px;font-weight:bold}
-.emoji-picker{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.emoji-picker button{background:#fff;border:1px solid #ddd;font-size:19px;padding:6px 8px;border-radius:10px;cursor:pointer}
-.float-btn{position:fixed;right:0;z-index:9998;width:28px;height:38px;border:0;font-size:12px;cursor:pointer;background:rgba(120,120,120,0.35);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:10px 0 0 10px}
-#toTop{bottom:100px}
-#toBottom{bottom:55px}
-.upload-row{display:flex;gap:8px;align-items:center;background:#f4f4f4;padding:10px;border-radius:10px;margin-top:8px;flex-wrap:wrap}
-.upload-row .file-input{flex:1;min-width:140px;margin:0}
-.admin-unlock{display:flex;gap:6px;margin-top:8px}
-.admin-unlock input{flex:1;margin:0}
-.admin-unlock button{background:#111;color:#ffcc00;border:0;padding:9px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:12px;white-space:nowrap}
-.upload-bottom{background:#111;color:#fff;padding:14px;border-radius:12px;margin-bottom:12px}
-.upload-bottom h2{color:#ffcc00}
-.upload-bottom .upload-row{background:#222;color:#fff}
-</style>
-</head>
-<body>
-<div class="ticker"><span>🚨 BREAKING: Welcome to Emy Solar TV • React 😂❤️😮 • Join Forum • Fresh Music Don Land ••• </span></div>
-<header><h1>☀️ EMY SOLAR TV</h1><p>Music • Movies • News • Stories • Forum</p></header>
-<nav><a href="#">Home</a> <a href="#videos">Videos</a> <a href="#news">News</a> <a href="#forum">💬 Forum</a> <a href="#contact">Contact</a> <a href="#" onclick="goUpload();return false;">👑 Admin</a></nav>
-<div class="hero"><h2>Welcome to Emy Solar TV</h2><p>Entertainment, News, Real African Stories & Community</p><p style="margin-top:6px;font-size:18px;">😂 ❤️ 😮 😢 😡 👍 🔥</p></div>
-<button class="float-btn" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
-<button class="float-btn" id="toBottom" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">▼</button>
-
-<div class="container">
-<div class="signup-box">
-<h2>👤 Join Emy Solar TV</h2>
-<p id="userStatus">Sign up to Like, React, Comment & Join Forum!</p>
-<div class="emoji-picker" style="justify-content:center;"><button type="button" onclick="pickMood('😂')">😂</button><button type="button" onclick="pickMood('❤️')">❤️</button><button type="button" onclick="pickMood('😍')">😍</button><button type="button" onclick="pickMood('😮')">😮</button><button type="button" onclick="pickMood('😢')">😢</button><button type="button" onclick="pickMood('😡')">😡</button><button type="button" onclick="pickMood('🔥')">🔥</button><button type="button" onclick="pickMood('🙏')">🙏</button></div>
-<p id="moodText" style="margin-top:6px;font-weight:bold;font-size:13px;">Your mood: 🙂</p>
-<input type="text" id="userName" placeholder="Your name e.g. Tunde">
-<button type="button" onclick="signUp()">✅ Sign Up Free</button>
-<p id="signupMsg" style="font-size:12px;color:#0a7a2a;font-weight:bold;margin-top:6px;"></p>
-</div>
-
-<div class="admin-box"><h2>👑 Admin Panel</h2><p id="adminStatus">You are NOT logged in as Admin.</p><button type="button" onclick="goUpload()">Go to Upload - Bottom</button><button type="button" onclick="adminLogout()" style="background:#e60000;color:#fff;">Logout</button></div>
-
-<div class="pi-box"><h2>π Pi Network</h2><p>Pi: <b>@emysolartv0884</b> • App: <b>emysolartv0884.pinet.com</b></p><button type="button" onclick="piLogin()">π Login with Pi</button><p id="pi-status" style="margin-top:8px;font-size:12px;">Open inside Pi Browser to login.</p></div>
-
-<div class="card" style="text-align:center;"><h2>📺 Categories</h2><button type="button" class="cat-btn active" onclick="showCat('All',this)">All</button><button type="button" class="cat-btn inactive" onclick="showCat('Music',this)">🎵 Music</button><button type="button" class="cat-btn inactive" onclick="showCat('Movies',this)">🎬 Movies</button><button type="button" class="cat-btn inactive" onclick="showCat('News',this)">📰 News</button><button type="button" class="cat-btn inactive" onclick="showCat('Stories',this)">❤️ Stories</button><p id="catText" style="margin-top:8px;font-weight:bold;font-size:13px;">You dey see: All</p></div>
-
-<div class="card" id="videos"><h2>🎵 Latest Music Videos</h2><div class="video-grid"><div class="video-box"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><p>Afrobeats 1</p><button type="button" onclick="play('Afrobeats 1')">▶ Watch</button></div><div class="video-box"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800"><p>Afrobeats 2</p><button type="button" onclick="play('Afrobeats 2')">▶ Watch</button></div><div class="video-box"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800"><p>Gospel</p><button type="button" onclick="play('Gospel')">▶ Watch</button></div><div class="video-box"><img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=800"><p>Naija Street</p><button type="button" onclick="play('Naija Street')">▶ Watch</button></div></div></div>
-
-<div class="card" id="news">
-<h2>📰 Latest News & Pictures</h2>
-<p style="font-size:13px;">Everybody fit React 😂, Comment & Share. Admin upload dey for bottom of page.</p>
-<div id="newsBox"></div>
-</div>
-
-<div class="card" id="forum" style="padding:0;overflow:hidden;"><div class="forum-header"><h2>💬 Emy Solar TV Forum</h2><p>Discuss, reply & react with smiley.</p></div><div style="padding:14px;"><div class="forum-tabs" id="forumTabs"><button type="button" class="active" onclick="filterForum('All',this)">All</button><button type="button" onclick="filterForum('Music',this)">🎵 Music</button><button type="button" onclick="filterForum('Movies',this)">🎬 Movies</button><button type="button" onclick="filterForum('News',this)">📰 News</button><button type="button" onclick="filterForum('Football',this)">⚽ Football</button><button type="button" onclick="filterForum('Life',this)">❤️ Life</button></div><div class="new-topic-box"><h3>✍️ Start New Discussion</h3><div class="emoji-picker"><button type="button" onclick="addEmojiToTopic('😂')">😂</button><button type="button" onclick="addEmojiToTopic('❤️')">❤️</button><button type="button" onclick="addEmojiToTopic('😮')">😮</button><button type="button" onclick="addEmojiToTopic('🔥')">🔥</button><button type="button" onclick="addEmojiToTopic('🙏')">🙏</button></div><input type="text" id="topicTitle" placeholder="Topic Title"><select id="topicCat"><option>Music</option><option>Movies</option><option>News</option><option>Football</option><option>Life</option></select><textarea id="topicBody" rows="3" placeholder="Write your topic..."></textarea><button type="button" class="btn btn-block" style="background:#111;color:#ffcc00;" onclick="postTopic()">+ Post Topic</button></div><p id="forumCount" style="margin-top:10px;font-weight:bold;font-size:13px;"></p><div id="forumBox"></div></div></div>
-
-<div class="card"><h2>❤️ Story: A Good African Mother</h2><p>A good African mother wakes up before everybody. She prays for her children before she prays for herself.</p><p style="margin-top:8px;"><b>She does not ask for much. Just that her children succeed, remember her, and respect her when she is old.</b></p><div id="storyBox"></div></div>
-
-<div class="contact-box" id="contact"><h2>📞 Contact Us</h2><p style="margin:8px 0;font-size:13px;">Do you have news, music or story? Send am!</p><a class="wa" href="https://wa.me/2349131952537" target="_blank">💬 WhatsApp Us</a><a class="mail" href="mailto:emysolartv@gmail.com">✉️ emysolartv@gmail.com</a><p style="margin-top:8px;font-size:12px;">WhatsApp: +2349131952537<br>Email: emysolartv@gmail.com<br>Pi: @emysolartv0884</p></div>
-
-<div class="upload-bottom" id="upload">
-<h2>⬇️ Admin Upload - Bottom</h2>
-<p style="font-size:13px;margin:6px 0;">Only Admin fit upload. Follow 1-2-3:</p>
-<div style="background:#fff3cd;color:#111;padding:10px;border-radius:10px;margin-top:8px;">
-<p style="font-weight:bold;font-size:13px;">🔐 STEP 1 - Unlock</p>
-<p id="unlockStatus" style="font-size:12px;color:#555;">Type code, click Unlock</p>
-<div class="admin-unlock">
-<input type="password" id="adminCodeInput" placeholder="Type Admin Code - Emy1515">
-<button type="button" onclick="unlockAdmin()">Unlock</button>
-</div>
-</div>
-<div style="display:flex;gap:6px;margin-top:10px;"><button type="button" class="btn upload-btn" onclick="uploadNews()">+ Upload News</button></div>
-<div class="upload-row"><span style="font-weight:bold;font-size:13px;">📸 Picture:</span><input type="file" id="picInput" accept="image/*" class="file-input" onchange="onPicChoose(this)"><button type="button" class="btn post-btn" onclick="postPic()">✅ Post</button></div>
-<p id="picStatus" style="font-size:12px;color:#ffcc00;margin-top:4px;">No picture chosen yet</p>
-<div class="upload-row"><span style="font-weight:bold;font-size:13px;">🎬 Video:</span><input type="file" id="videoInput" accept="video/*" class="file-input" onchange="onVideoChoose(this)"><button type="button" class="btn post-btn" style="background:#0066cc;" onclick="postVideo()">✅ Post</button></div>
-<p id="videoStatus" style="font-size:12px;color:#ffcc00;margin-top:4px;">No video chosen yet</p>
-</div>
-
-</div>
-
-<footer><h3>Terms & Conditions</h3><p>Be respectful in Forum - no insult, no hate. Do not copy our content without permission.</p><p style="margin-top:10px;">© 2026 Emy Solar TV. All Rights Reserved.</p></footer>
-
-<script>
-let isAdmin=false;
-const ADMIN_CODE="Emy1515";
-let currentUser="Guest";
-let myMood="🙂";
-try{ currentUser = localStorage.getItem('emyUser') || "Guest"; if(localStorage.getItem('emyAdmin')=="1"){ isAdmin=true; } }catch(e){}
-if(isAdmin){ setTimeout(function(){ var a=document.getElementById('adminStatus'); if(a) a.innerText="✅ Welcome Admin Emy!"; var u=document.getElementById('unlockStatus'); if(u) u.innerText="✅ Unlocked - You fit post now"; },100); }
-function goUpload(){ document.getElementById('upload').scrollIntoView({behavior:'smooth'}); alert("Scroll down - Upload dey for bottom, just before Terms"); }
-function pickMood(m){ myMood=m; document.getElementById('moodText').innerText="Your mood: "+m; }
-function addEmojiToTopic(e){ var t=document.getElementById('topicBody'); t.value += " "+e+" "; t.focus(); }
-function signUp(){ var n=document.getElementById('userName').value.trim(); if(!n){ alert("Abeg type your name first"); return; } currentUser=n; try{ localStorage.setItem('emyUser', n); }catch(e){} document.getElementById('userStatus').innerText="✅ Welcome, "+currentUser+" "+myMood+"!"; document.getElementById('signupMsg').innerText="Welcome "+n+"! You don join ✅"; }
-function unlockAdmin(){ var code=document.getElementById('adminCodeInput').value.trim(); if(code===ADMIN_CODE){ isAdmin=true; try{ localStorage.setItem('emyAdmin',"1"); }catch(e){} document.getElementById('adminStatus').innerText="✅ Welcome Admin Emy!"; document.getElementById('unlockStatus').innerText="✅ Unlocked - You fit post now"; document.getElementById('unlockStatus').style.color="green"; alert("Unlocked ✅ You fit post now"); } else { alert("Wrong code! Type Emy1515 - capital E"); document.getElementById('unlockStatus').innerText="❌ Wrong code - Type Emy1515, capital E"; document.getElementById('unlockStatus').style.color="red"; } }
-function ensureAdmin(){ if(isAdmin) return true; document.getElementById('unlockStatus').innerText="❌ Abeg Unlock first - STEP 1 above"; document.getElementById('unlockStatus').style.color="red"; alert("Abeg do STEP 1 first - type Emy1515 for yellow box, click Unlock"); document.getElementById('upload').scrollIntoView({behavior:'smooth'}); return false; }
-function onPicChoose(input){ if(input.files && input.files[0]){ document.getElementById('picStatus').innerText="✅ "+input.files[0].name+" ready! Now click ✅ Post"; document.getElementById('picStatus').style.color="#25D366"; } }
-function onVideoChoose(input){ if(input.files && input.files[0]){ document.getElementById('videoStatus').innerText="✅ "+input.files[0].name+" ready! Now click ✅ Post"; document.getElementById('videoStatus').style.color="#25D366"; } }
-function makeReactions(){ return '<div class="react-label">How you feel? Tap smiley:</div><div class="reactions"><button type="button" class="react-btn" onclick="reactMe(this)">👍 <span>0</span></button><button type="button" class="react-btn" onclick="reactMe(this)">❤️ <span>0</span></button><button type="button" class="react-btn" onclick="reactMe(this)">😂 <span>0</span></button><button type="button" class="react-btn" onclick="reactMe(this)">😮 <span>0</span></button><button type="button" class="react-btn" onclick="reactMe(this)">😢 <span>0</span></button><button type="button" class="react-btn" onclick="reactMe(this)">😡 <span>0</span></button><button type="button" class="react-btn" onclick="reactMe(this)">🔥 <span>0</span></button><button type="button" class="react-btn" onclick="reactMe(this)">🙏 <span>0</span></button></div>'; }
-function reactMe(btn){ var span=btn.querySelector('span'); var count=parseInt(span.innerText); if(btn.classList.contains('active')){ span.innerText=count-1; btn.classList.remove('active'); } else { var group=btn.parentElement; group.querySelectorAll('.react-btn').forEach(function(b){ if(b.classList.contains('active')){ b.querySelector('span').innerText=parseInt(b.querySelector('span').innerText)-1; b.classList.remove('active'); } }); span.innerText=count+1; btn.classList.add('active'); } }
-function makeActions(title){ var safeTitle=(title||"News").replace(/'/g,""); return '<div class="actions"><button type="button" class="like-btn" onclick="likeMe(this)">❤️ Like (<span>0</span>)</button><button type="button" class="comment-btn" onclick="toggleComment(this)">💬 Comment</button><button type="button" class="share-btn" onclick="shareMe(\''+safeTitle+'\')">🔗 Share</button></div><div class="comments hidden"><div class="comment-list"></div><div class="comment-input"><input placeholder="Write co
+.
