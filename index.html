@@ -1,47 +1,73 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emy Solar TV</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f8f9fa;font-size:14px;padding-top:32px}.tk{position:fixed;top:0;left:0;right:0;z-index:999;background:#e60000;color:#fff;overflow:hidden;white-space:nowrap;padding:7px 0;font-weight:bold;font-size:12px}.tk span{display:inline-block;padding-left:100%;animation:m 18s linear infinite}@keyframes m{to{transform:translateX(-100%)}}header{background:#111;color:#fff;text-align:center;padding:12px}h1{color:#ffcc00;font-size:22px}nav{background:#ffcc00;padding:9px;text-align:center;position:sticky;top:32px;z-index:900}nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 5px;font-size:12px}.hero{background:#111;color:#fff;text-align:center;padding:14px}.c{max-width:900px;margin:auto;padding:10px}.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px}.cat{padding:7px 12px;margin:3px;border:0;border-radius:18px;font-weight:bold;cursor:pointer;background:#111;color:#fff;font-size:12px}.cat.on{background:#ffcc00;color:#111}button{cursor:pointer}input,textarea,select{width:100%;padding:9px;margin:5px 0;border-radius:8px;border:1px solid #ccc;font-size:13px}.btn{border:0;padding:9px 14px;border-radius:10px;font-weight:bold}.green{background:#25D366;color:#fff}.red{background:#e60000;color:#fff}.dark{background:#111;color:#ffcc00}.vg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vb{background:#000;color:#fff;border-radius:10px;text-align:center;overflow:hidden}.vb img{width:100%;height:110px;object-fit:cover}.vb p{padding:8px}.vb button{background:#e60000;color:#fff;border:0;padding:6px 12px;border-radius:16px;margin-bottom:8px;font-weight:bold}.news{background:#fff8d6;padding:12px;border-radius:10px;border-left:3px solid #ffcc00;margin-top:10px}.news img,.news video{width:100%;border-radius:8px;margin-top:8px;max-height:350px;object-fit:cover}.act{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.act button{border:0;padding:6px 10px;border-radius:16px;font-weight:bold;font-size:12px}.cm{margin-top:8px;background:#fff;padding:8px;border-radius:8px}.cm-in{display:flex;gap:5px;margin-top:6px}.cm-in input{flex:1}.cm-in button{background:#111;color:#fff;border:0;padding:8px;border-radius:8px}.oc{background:#f4f4f4;padding:6px;border-radius:6px;margin-top:5px}.react{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;background:#fff;padding:6px;border-radius:20px;border:1px solid #eee;width:fit-content}.react button{background:#f4f4f4;border:0;padding:5px 8px;border-radius:16px;font-size:14px}.react button.on{background:#ffcc00}.hid{display:none}.topic{background:#fff;border:1px solid #eee;padding:12px;border-radius:10px;margin-top:10px}.tag{background:#ffcc00;padding:2px 8px;border-radius:16px;font-size:10px;font-weight:bold}.fc{background:#f8f9fa;padding:9px;border-radius:8px;margin-top:6px;border-left:3px solid #111}.contact{background:#111;color:#fff;padding:14px;border-radius:12px;text-align:center}.contact a{display:inline-block;margin:5px;padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:bold}.up{background:#111;color:#fff;padding:14px;border-radius:12px}.up h2{color:#ffcc00}.row{display:flex;gap:8px;align-items:center;background:#222;padding:10px;border-radius:10px;margin-top:8px;flex-wrap:wrap}.row input{flex:1;min-width:120px;margin:0}.unlock{display:flex;gap:6px}.unlock input{flex:1;margin:0}footer{background:#000;color:#ccc;text-align:center;padding:20px;font-size:12px}</style></head>
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMYSOLARTV</title>
+<style>
+body{background:#000;color:#fff;font-family:sans-serif;text-align:center;padding:15px;margin:0}
+.logo-img{width:200px;margin-top:15px;border-radius:12px}
+.sub{color:#ccc;margin:5px 0 15px}
+.search{width:92%;max-width:400px;padding:12px;border-radius:25px;border:0;outline:none;font-size:15px;margin:10px 0}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.cat{background:#222;color:#fff;border:0;padding:9px 16px;border-radius:20px;font-size:14px}
+.cat.active{background:#facc15;color:#000;font-weight:bold}
+.box{background:#111;padding:15px;border-radius:14px;margin:18px auto;max-width:500px}
+.box h3{margin:5px 0 10px}
+iframe{width:100%;height:220px;border:0;border-radius:10px}
+.btn{background:#facc15;color:#000;padding:12px 20px;border-radius:25px;font-weight:bold;border:0;font-size:16px;margin:10px}
+.wa{display:inline-block;background:#25D366;color:#fff;padding:12px 20px;border-radius:25px;font-weight:bold;text-decoration:none;margin:10px;font-size:16px}
+</style>
+</head>
 <body>
-<div class="tk"><span>🚨 BREAKING: Welcome to Emy Solar TV • Fresh Music Don Land • React 😂❤️🔥 • Join Forum • Super Eagles News ••• </span></div>
-<header><h1>☀️ EMY SOLAR TV</h1><p>Music • Movies • News • Stories • Forum</p></header>
-<nav><a href="#">Home</a><a href="#videos">Videos</a><a href="#news">News</a><a href="#forum">💬 Forum</a><a href="#contact">Contact</a><a href="#" onclick="goUp();return false">👑 Admin</a></nav>
-<div class="hero"><h2>Welcome to Emy Solar TV</h2><p>Entertainment, News, Real African Stories & Community</p></div>
-<div class="c">
-<div class="card" style="background:#e6ffe6;border:2px solid #25D366;text-align:center"><h2>👤 Join Emy Solar TV</h2><p id="uSt">Sign up to Like, React, Comment & Join Forum!</p><input id="uName" placeholder="Your name"><button class="btn green" onclick="signUp()">✅ Sign Up Free</button><p id="uMsg"></p></div>
-<div class="card" style="background:#fff3cd;border:2px dashed #ffcc00;text-align:center"><h2>👑 Admin Panel</h2><p id="aSt">You are NOT logged in as Admin.</p><button class="btn dark" onclick="goUp()">Go to Upload - Bottom</button></div>
-<div class="card" style="text-align:center"><h2>📺 Categories</h2><button class="cat on" onclick="showCat('All',this)">All</button><button class="cat" onclick="showCat('Music',this)">🎵 Music</button><button class="cat" onclick="showCat('Movies',this)">🎬 Movies</button><button class="cat" onclick="showCat('News',this)">📰 News</button><p id="catText" style="margin-top:8px;font-weight:bold">You dey see: All</p></div>
-<div class="card" id="videos"><h2>🎵 Latest Music Videos</h2><div class="vg"><div class="vb"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800"><p>Afrobeats 1</p><button onclick="alert('Now Playing: Afrobeats 1')">▶ Watch</button></div><div class="vb"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800"><p>Afrobeats 2</p><button onclick="alert('Now Playing: Afrobeats 2')">▶ Watch</button></div></div></div>
-<div class="card" id="news"><h2>📰 Latest News & Pictures</h2><div id="newsBox"></div></div>
-<div class="card" id="forum" style="padding:0;overflow:hidden"><div style="background:#111;color:#fff;padding:14px"><h2 style="color:#ffcc00">💬 Forum - Talk Am!</h2></div><div style="padding:14px"><div><button class="cat on" onclick="fFilter('All',this)">All</button><button class="cat" onclick="fFilter('Music',this)">🎵 Music</button><button class="cat" onclick="fFilter('Football',this)">⚽ Football</button></div><div style="background:#f0f8ff;padding:12px;border-radius:10px;margin-top:10px;border:1px dashed #0066cc"><input id="tTitle" placeholder="Topic Title"><select id="tCat"><option>Music</option><option>Movies</option><option>News</option><option>Football</option><option>Life</option></select><textarea id="tBody" rows="3" placeholder="Write your topic..."></textarea><button class="btn dark" style="width:100%" onclick="postTopic()">+ Post Topic</button></div><div id="forumBox"></div></div></div>
-<div class="card"><h2>❤️ Story: A Good African Mother</h2><p>A good African mother wakes up before everybody. She prays for her children before she prays for herself. She dey sacrifice everything for family.</p><div id="storyBox"></div></div>
-<div class="contact" id="contact"><h2>📞 Contact Us</h2><a style="background:#25D366;color:#fff" href="https://wa.me/2349131952537" target="_blank">💬 WhatsApp Us</a><a style="background:#ffcc00;color:#111" href="mailto:emysolartv@gmail.com">✉️ emysolartv@gmail.com</a><p style="margin-top:8px;font-size:12px">Pi: @emysolartv0884</p></div>
-<div class="up" id="upload"><h2>⬇️ Admin Upload - Bottom</h2><p style="font-size:13px">STEP 1 Unlock, STEP 2 Choose, STEP 3 Post:</p><div style="background:#fff3cd;color:#111;padding:10px;border-radius:10px;margin-top:8px"><b>🔐 STEP 1 - Unlock</b><p id="unSt" style="font-size:12px">Type code, click Unlock</p><div class="unlock"><input id="aCode" placeholder="Type Admin Code - Emy1515"><button class="btn dark" onclick="unlock()">Unlock</button></div></div><div class="row"><b>📸 Picture:</b><input type="file" id="picIn" accept="image/*" onchange="chPic(this)"><button class="btn green" onclick="postPic()">✅ Post</button></div><p id="picSt" style="font-size:12px;color:#ffcc00">No picture chosen yet</p><div class="row"><b>🎬 Video:</b><input type="file" id="vidIn" accept="video/*" onchange="chVid(this)"><button class="btn" style="background:#0066cc;color:#fff" onclick="postVid()">✅ Post</button></div><p id="vidSt" style="font-size:12px;color:#ffcc00">No video chosen yet</p></div>
+
+<img src="logo.png" class="logo-img">
+<p class="sub">Powered by Emy Social</p>
+
+<input class="search" id="search" placeholder="🔍 Search videos..." oninput="filterVideos()">
+
+<div class="cats">
+<button class="cat active" onclick="setCat('all',this)">All</button>
+<button class="cat" onclick="setCat('solar',this)">Solar</button>
+<button class="cat" onclick="setCat('music',this)">Music</button>
+<button class="cat" onclick="setCat('news',this)">News</button>
+<button class="cat" onclick="setCat('tutorial',this)">Tutorial</button>
 </div>
-<footer><h3>Terms & Conditions</h3><p>Be respectful in Forum - no insult, no hate.</p><p style="margin-top:10px">© 2026 Emy Solar TV. All Rights Reserved.</p></footer>
+
+<button class="btn" onclick="alert('Connect with Pi coming soon!')">Connect with Pi</button>
+<br>
+<a class="wa" href="https://wa.me/2348037895122?text=Hello%20EMYSOLARTV%2C%20I%20want%20to%20watch%20videos">💬 Chat on WhatsApp</a>
+
+<div id="videos">
+<div class="box" data-cat="solar" data-title="Video 1 Emysolartv">
+<h3>Video 1 - EMYSOLARTV</h3>
+<iframe src="https://www.youtube.com/embed/ql-sf7DuuBc" allowfullscreen></iframe>
+</div>
+
+<div class="box" data-cat="solar" data-title="Video 2 Emysolartv">
+<h3>Video 2 - EMYSOLARTV</h3>
+<iframe src="https://www.youtube.com/embed/WMJWOJP6yZ0" allowfullscreen></iframe>
+</div>
+</div>
+
+<p>© 2026 Emy Social | WhatsApp: +2348037895122</p>
+
 <script>
-var admin=false,user="Guest";
-function goUp(){document.getElementById('upload').scrollIntoView()}
-function signUp(){var n=document.getElementById('uName').value;if(!n){alert('Type your name');return}user=n;document.getElementById('uSt').innerHTML='Welcome, '+n+'!';document.getElementById('uMsg').innerHTML='Welcome '+n;alert('Welcome '+n)}
-function unlock(){var c=document.getElementById('aCode').value;if(c=='Emy1515'){admin=true;document.getElementById('aSt').innerHTML='Welcome Admin Emy!';document.getElementById('unSt').innerHTML='Unlocked - You fit post now';alert('Unlocked!')}else{alert('Wrong code! Type Emy1515')}}
-function needAdmin(){if(admin)return true;alert('Do STEP 1 first - type Emy1515, click Unlock');goUp();return false}
-function chPic(i){if(i.files[0])document.getElementById('picSt').innerHTML=i.files[0].name+' ready! Click Post'}
-function chVid(i){if(i.files[0])document.getElementById('vidSt').innerHTML=i.files[0].name+' ready! Click Post'}
-function react(){return '<div style="font-size:11px;color:#888;margin-top:6px;font-weight:bold">How you feel? Tap smiley:</div><div class="react"><button onclick="rMe(this)">👍 <span>0</span></button><button onclick="rMe(this)">❤️ <span>0</span></button><button onclick="rMe(this)">😂 <span>0</span></button><button onclick="rMe(this)">😮 <span>0</span></button><button onclick="rMe(this)">🔥 <span>0</span></button></div>'}
-function rMe(b){var s=b.querySelector('span'),n=parseInt(s.innerHTML);if(b.classList.contains('on')){s.innerHTML=n-1;b.classList.remove('on')}else{s.innerHTML=n+1;b.classList.add('on')}}
-function acts(){return '<div class="act"><button style="background:#ffe6e6;color:#e60000" onclick="like(this)">Like (<span>0</span>)</button><button style="background:#e6f0ff;color:#0066cc" onclick="togC(this)">Comment</button><button style="background:#e6ffe6;color:#0a7a2a" onclick="share()">Share</button></div><div class="cm hid"><div class="cList"></div><div class="cm-in"><input placeholder="Write comment..."><button onclick="pCom(this)">Send</button></div></div>'+react()}
-function like(b){var s=b.querySelector('span');s.innerHTML=parseInt(s.innerHTML)+1}
-function togC(b){b.parentElement.nextElementSibling.classList.toggle('hid')}
-function pCom(b){var i=b.parentElement.querySelector('input'),t=i.value;if(!t)return;var d=document.createElement('div');d.className='oc';d.innerHTML='<b>'+user+':</b> '+t;b.closest('.cm').querySelector('.cList').appendChild(d);i.value=''}
-function share(){window.open('https://wa.me/?text='+encodeURIComponent('Check Emy Solar TV: '+location.href),'_blank')}
-function postPic(){if(!needAdmin())return;var f=document.getElementById('picIn').files[0];if(!f){alert('Choose picture first');return}var rd=new FileReader();rd.onload=function(e){var d=document.createElement('div');d.className='news';d.innerHTML='<h3>New Picture</h3><img src="'+e.target.result+'">'+acts();document.getElementById('newsBox').prepend(d);document.getElementById('picSt').innerHTML='Posted!';alert('Picture don POST!');document.getElementById('news').scrollIntoView()};rd.readAsDataURL(f)}
-function postVid(){if(!needAdmin())return;var f=document.getElementById('vidIn').files[0];if(!f){alert('Choose video first');return}var u=URL.createObjectURL(f);var d=document.createElement('div');d.className='news';d.innerHTML='<h3>New Video</h3><video src="'+u+'" controls></video>'+acts();document.getElementById('newsBox').prepend(d);alert('Video don POST!')}
-function showCat(c,b){document.getElementById('catText').innerHTML='You dey see: '+c+' - WORKING!';var a=document.querySelectorAll('.cat');for(var i=0;i<a.length;i++){if(a[i].parentElement.tagName!='DIV'||a[i].closest('.card')&&a[i].closest('.card').querySelector('#catText')){}};var btns=document.getElementById('catText').parentElement.querySelectorAll('.cat');for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');b.classList.add('on')}
-function mkTopic(t,c,b,a){var d=document.createElement('div');d.className='topic';d.setAttribute('data-cat',c);d.innerHTML='<span class="tag">'+c+'</span><h3>'+t+'</h3><p>'+b+'</p><div style="font-size:11px;color:#777">By <b>'+a+'</b></div><div class="act"><button style="background:#ffe6e6;color:#e60000" onclick="like(this)">Like (<span>0</span>)</button><button style="background:#e6f0ff;color:#0066cc" onclick="togR(this)">Reply</button></div>'+react()+'<div class="reps"></div><div class="cm-in hid"><input placeholder="Reply..."><button class="btn red" onclick="pRep(this)">Send</button></div>';return d}
-function postTopic(){var t=document.getElementById('tTitle').value,c=document.getElementById('tCat').value,b=document.getElementById('tBody').value;if(!t||!b){alert('Fill Title and Details');return}document.getElementById('forumBox').prepend(mkTopic(t,c,b,user));document.getElementById('tTitle').value='';document.getElementById('tBody').value='';alert('Topic don post!')}
-function togR(b){b.closest('.topic').querySelector('.cm-in').classList.toggle('hid')}
-function pRep(b){var i=b.parentElement.querySelector('input'),t=i.value;if(!t)return;var d=document.createElement('div');d.className='fc';d.innerHTML='<b>'+user+':</b> '+t;b.closest('.topic').querySelector('.reps').appendChild(d);i.value=''}
-function fFilter(c,b){var btns=b.parentElement.querySelectorAll('.cat');for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');b.classList.add('on');var ts=document.querySelectorAll('.topic');for(var i=0;i<ts.length;i++){ts[i].style.display=(c=='All'||ts[i].getAttribute('data-cat')==c)?'block':'none'}}
-document.getElementById('newsBox').innerHTML='<div class="news"><h3>Welcome to Emy Solar TV!</h3><p>Fresh music, movies, news and real African stories everyday.</p>'+acts()+'</div>';
-document.getElementById('storyBox').innerHTML=acts();
-var fb=document.getElementById('forumBox');fb.appendChild(mkTopic('Who be best Afrobeats artist?','Music','Davido, Burna, Wizkid - who carry crown?','Admin Emy'));fb.appendChild(mkTopic('Super Eagles go win AFCON?','Football','Wetin you think?','Admin Emy'));
-</script></body></html>
- </html>
-|
+let currentCat='all';
+function setCat(cat,btn){
+currentCat=cat;
+document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+filterVideos();
+}
+function filterVideos(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.box').forEach(box=>{
+let title=box.getAttribute('data-title').toLowerCase();
+let cat=box.getAttribute('data-cat');
+let show=(currentCat==='all'||cat===currentCat) && title.includes(q);
+box.style.display=show?'block':'none';
+});
+}
+</script>
+</body>
+</html>
