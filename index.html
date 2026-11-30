@@ -6,15 +6,20 @@
 <style>
 body{margin:0;font-family:sans-serif;background:#f6f7f9;color:#222}
 body.dark{background:#111;color:#fff}
-body.dark .card,body.dark .cat{background:#222;color:#fff;border-color:#333}
+body.dark .card,body.dark .cat,body.dark #notifBox{background:#222;color:#fff;border-color:#333}
 body.dark .comments{background:#333}
+body.dark input,body.dark textarea,body.dark select{background:#333;color:#fff;border-color:#444}
 .top-fixed{position:sticky;top:0;z-index:50}
 .ticker{background:#d60000;color:#fff;padding:9px;overflow:hidden;white-space:nowrap;font-weight:600;font-size:13px}
 .ticker span{display:inline-block;animation:move 25s linear infinite}@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.header{background:#111;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.logo-text{font-weight:700;font-size:21px}.logo-text span{color:#facc15}
-.header button{background:#facc15;border:0;padding:9px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.header{background:#111;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo-text{font-weight:800;font-size:22px;letter-spacing:.5px}.logo-text span{color:#facc15}
+.header-btns{display:flex;gap:8px;align-items:center}
+.icon-btn{background:#facc15;border:0;width:42px;height:42px;border-radius:50%;font-size:19px;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center}
+.badge{position:absolute;top:-3px;right:-3px;background:#d60000;color:#fff;font-size:11px;min-width:18px;height:18px;padding:2px;border-radius:50%;font-weight:800;display:flex;align-items:center;justify-content:center}
+.signin-btn{background:#facc15;border:0;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer}
 .pi-bar{background:#fff3cd;color:#111;padding:9px 12px;text-align:center;font-size:13px;font-weight:600}
+#notifBox{display:none;background:#fff;border:2px solid #facc15;border-radius:14px;padding:14px;margin:10px 16px;font-weight:600;line-height:1.6}
 .hero{max-width:1100px;margin:16px auto;padding:0 16px}
 .hero-main{background:#111;color:#fff;border-radius:16px;overflow:hidden}
 .hero-main img{width:100%;height:130px;object-fit:cover}
@@ -23,7 +28,7 @@ body.dark .comments{background:#333}
 .cat{background:#fff;border:1px solid #eee;padding:10px 18px;border-radius:25px;font-weight:600;cursor:pointer}.cat.active{background:#111;color:#fff}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px 30px}
 .card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;box-sizing:border-box}
 .btn{background:#111;color:#fff;padding:12px 18px;border-radius:25px;font-weight:700;border:0;width:100%;cursor:pointer}.btn-yellow{background:#facc15;color:#000}
 .auth-card{display:flex;gap:8px;flex-wrap:wrap}.auth-card input{flex:1;min-width:130px}.auth-card button{flex:1}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{background:#f1f1f1;border:0;padding:9px 13px;border-radius:20px;font-weight:600;cursor:pointer}
@@ -36,38 +41,37 @@ iframe{width:100%;height:230px;border:0;border-radius:14px}
 .wa{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:14px;font-weight:700;text-decoration:none;margin-top:12px}
 .footer{background:#111;color:#ccc;text-align:center;padding:28px 16px;line-height:1.7}.footer a{color:#facc15;text-decoration:none;margin:0 10px;font-weight:700}
 .small{font-size:13px;color:#777}
-#notifBox{display:none;background:#fff;border:2px solid #facc15;border-radius:14px;padding:14px;margin:10px 16px;font-weight:600}
-body.dark #notifBox{background:#222;color:#fff}
+#msgBox{font-weight:700;color:#0a7a2f;background:#e8f5e9;padding:10px;border-radius:10px;display:none}
 </style>
 </head>
 <body>
 <div class="top-fixed">
-<div class="ticker"><span>BREAKING - EMYSOLARTV IS LIVE WORLDWIDE - Post Video - Follow People - Go Live - Premium - Sign Up Free -</span></div>
-<div class="header"><div class="logo-text">EMY<span>SOLAR</span>TV</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button onclick="toggleDark()">Dark Mode</button><button onclick="showBell()">Bell 0</button><button onclick="document.getElementById('auth').scrollIntoView()">Sign In</button></div></div>
+<div class="ticker"><span>BREAKING — EMYSOLARTV IS LIVE WORLDWIDE • Post Video • Follow People • Go Live • Premium • Sign Up Free •</span></div>
+<div class="header"><div class="logo-text">EMY<span>SOLAR</span>TV</div><div class="header-btns"><button class="icon-btn" onclick="toggleDark()" title="Dark Mode">🌙</button><button class="icon-btn" onclick="showBell()" title="Notifications">🔔<span class="badge" id="bellCount">0</span></button><button class="signin-btn" onclick="document.getElementById('auth').scrollIntoView()">Sign In</button></div></div>
 </div>
-<div id="notifBox">🔔 No new notifications yet. When someone likes or comments your post, e go show here. <br><br><button onclick="document.getElementById('notifBox').style.display='none'" style="background:#111;color:#fff;padding:8px 14px;border-radius:20px;border:0;font-weight:700">Close</button></div>
-<div class="pi-bar">LIVE Pi Price: <span id="piPrice">Loading...</span> - Live market price, no be EMYSOLARTV set am.</div>
+<div id="notifBox"><b>🔔 Notifications</b><div id="notifList" style="margin-top:8px">No new notifications yet. When someone likes or comments, e go show here.</div><br><button onclick="clearNotifs()" style="background:#111;color:#fff;padding:8px 14px;border-radius:20px;border:0;font-weight:700">Clear All</button> <button onclick="document.getElementById('notifBox').style.display='none'" style="background:#eee;padding:8px 14px;border-radius:20px;border:0;font-weight:700">Close</button></div>
+<div class="pi-bar">LIVE Pi Price: <span id="piPrice">Loading...</span> • Live market price, no be EMYSOLARTV set am.</div>
 
-<div class="hero"><div class="hero-main"><img src="logo.png" onerror="this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900'"><div><h1>Welcome to EMYSOLARTV - post video, picture and news, and join the conversation.</h1><p>Follow people, go live, explore premium stories and trending posts, all in one calm place.</p></div></div></div>
+<div class="hero"><div class="hero-main"><img src="logo.png" onerror="this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900'"><div><h1>Welcome to EMYSOLARTV — post video, picture and news, and join the conversation.</h1><p>Follow people, go live, explore premium stories and trending posts, all in one calm place.</p></div></div></div>
 
 <div class="cats"><button class="cat active" onclick="setCat('all',this)">All</button><button class="cat" onclick="setCat('solar',this)">Solar</button><button class="cat" onclick="setCat('music',this)">Music</button><button class="cat" onclick="setCat('news',this)">News</button><button class="cat" onclick="setCat('tutorial',this)">Tutorial</button><button class="cat" onclick="setCat('community',this)">Community</button><button class="cat" onclick="setCat('premium',this)">Premium</button><button class="cat" onclick="setCat('live',this)">Live</button></div>
 
 <div class="wrap">
-<div class="card" id="auth"><h2>Welcome Join EMYSOLARTV</h2><p class="small">Admin: emysolartv</p><div class="auth-card"><input id="username" placeholder="Your name"><input id="userpass" type="password" placeholder="Password"></div><div class="auth-card"><button class="btn btn-yellow" onclick="signup()">Sign Up Free</button><button class="btn" onclick="signin()">Sign In</button><button class="btn" onclick="piLogin()">Login with Pi</button></div><p id="welcome" style="font-weight:700;color:#0a7a2f"></p><p id="msgBox" style="font-weight:700;color:#0a7a2f;background:#e8f5e9;padding:10px;border-radius:10px;display:none"></p></div>
+<div class="card" id="auth"><h2>Welcome — Join EMYSOLARTV</h2><p class="small">Admin: emysolartv</p><div class="auth-card"><input id="username" placeholder="Your name"><input id="userpass" type="password" placeholder="Password"></div><div class="auth-card"><button class="btn btn-yellow" onclick="signup()">Sign Up Free</button><button class="btn" onclick="signin()">Sign In</button><button class="btn" onclick="piLogin()">Login with Pi</button></div><p id="welcome" style="font-weight:700;color:#0a7a2f"></p><p id="msgBox"></p></div>
 
-<div class="card"><h2>Go Live</h2><video id="liveVideo" autoplay playsinline muted style="width:100%;border-radius:14px;background:#000;display:none"></video><button class="btn" style="background:#d60000" onclick="goLive()">Go Live Now</button><button class="btn" onclick="stopLive()">Stop Live</button><p id="liveStatus" style="font-weight:700;color:red"></p></div>
+<div class="card"><h2>📹 Go Live</h2><video id="liveVideo" autoplay playsinline muted style="width:100%;border-radius:14px;background:#000;display:none"></video><button class="btn" style="background:#d60000" onclick="goLive()">Go Live Now</button><button class="btn" onclick="stopLive()" style="margin-top:8px">Stop Live</button><p id="liveStatus" style="font-weight:700;color:red"></p></div>
 
-<div class="card"><h2>Post Video / Picture / News</h2><input id="postTitle" placeholder="Headline..."><textarea id="postText" rows="3" placeholder="Write your story..."></textarea><select id="postCat"><option value="news">News</option><option value="solar">Solar</option><option value="music">Music</option><option value="tutorial">Tutorial</option><option value="community">Community</option><option value="premium">Premium - Unlock with Pi</option><option value="live">Live</option></select><input id="ytLink" placeholder="OR paste YouTube link...">
+<div class="card"><h2>✍️ Post Video / Picture / News</h2><input id="postTitle" placeholder="Headline..."><textarea id="postText" rows="3" placeholder="Write your story..."></textarea><select id="postCat"><option value="news">News</option><option value="solar">Solar</option><option value="music">Music</option><option value="tutorial">Tutorial</option><option value="community">Community</option><option value="premium">Premium — Unlock with Pi</option><option value="live">Live</option></select><input id="ytLink" placeholder="OR paste YouTube link...">
 <div class="upload-box">
-<label class="upload-label">Upload Picture - Tap Here <input type="file" accept="image/*" onchange="previewFile(this,'image')"></label>
-<label class="upload-label">Upload Video File - Tap Here <input type="file" accept="video/*" onchange="previewFile(this,'video')"></label>
+<label class="upload-label">🖼️ Upload Picture — Tap Here <input type="file" accept="image/*" onchange="previewFile(this,'image')"></label>
+<label class="upload-label">🎬 Upload Video File — Tap Here <input type="file" accept="video/*" onchange="previewFile(this,'video')"></label>
 <p class="small" id="previewText">No file yet</p>
 <img id="previewImg" class="post-media" style="display:none">
 <video id="previewVid" class="post-media" controls style="display:none"></video>
 </div>
 <button class="btn btn-yellow" onclick="addPost()">Publish Post</button></div>
 
-<input id="search" placeholder="Search..." oninput="renderPosts()">
+<input id="search" placeholder="🔍 Search posts..." oninput="renderPosts()">
 <div id="feed"></div>
 </div>
 
@@ -77,10 +81,14 @@ body.dark #notifBox{background:#222;color:#fff}
 var currentUser=''; try{currentUser=localStorage.getItem('emy_user')||'';}catch(e){}
 var currentCat='all';
 var posts=[]; try{posts=JSON.parse(localStorage.getItem('emy_posts')||'[]');}catch(e){posts=[];}
+var notifs=[]; try{notifs=JSON.parse(localStorage.getItem('emy_notifs')||'[]');}catch(e){notifs=[];}
 var tempMedia=null,tempType=null;
 function showMsg(t){var m=document.getElementById('msgBox');m.innerText=t;m.style.display='block';}
 function toggleDark(){document.body.classList.toggle('dark');}
-function showBell(){var b=document.getElementById('notifBox');b.style.display=(b.style.display==='block'?'none':'block');}
+function showBell(){var b=document.getElementById('notifBox');b.style.display=(b.style.display==='block'?'none':'block');renderNotifs();}
+function renderNotifs(){var l=document.getElementById('notifList');document.getElementById('bellCount').innerText=notifs.length;if(!notifs.length){l.innerHTML='No new notifications yet. When someone likes or comments, e go show here.';return;}var h='';for(var i=0;i<notifs.length;i++){h+='<div style="padding:8px 0;border-bottom:1px solid #eee">• '+notifs[i]+'</div>';}l.innerHTML=h;}
+function addNotif(t){notifs.unshift(t);try{localStorage.setItem('emy_notifs',JSON.stringify(notifs));}catch(e){}renderNotifs();}
+function clearNotifs(){notifs=[];try{localStorage.setItem('emy_notifs','[]');}catch(e){}renderNotifs();}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 if(currentUser){document.getElementById('welcome').innerText='Welcome, '+currentUser+' ✅';}
 function signup(){var u=document.getElementById('username').value.trim();var p=document.getElementById('userpass').value;if(!u||!p){showMsg('Put name and password');return;}try{localStorage.setItem('emy_user_'+u,p);localStorage.setItem('emy_user',u);}catch(e){}currentUser=u;document.getElementById('welcome').innerText='Welcome, '+u+' ✅';showMsg('Welcome '+u+'! Sign Up successful ✅');}
@@ -88,18 +96,19 @@ function signin(){var u=document.getElementById('username').value.trim();var p=d
 function piLogin(){var u=prompt('Enter your Pi username:');if(u){currentUser=u;try{localStorage.setItem('emy_user',u);}catch(e){}document.getElementById('welcome').innerText='Welcome, '+u+' ✅';showMsg('Pi Login successful!');}}
 function setCat(c,b){currentCat=c;var a=document.querySelectorAll('.cat');for(var i=0;i<a.length;i++){a[i].classList.remove('active');}b.classList.add('active');renderPosts();}
 function getYT(url){if(!url)return null;var m=url.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null;}
-function previewFile(input,type){var f=input.files[0];if(!f)return;if(f.size>12000000){showMsg('File too big! Pick under 12MB');return;}var r=new FileReader();r.onload=function(e){tempMedia=e.target.result;tempType=type;document.getElementById('previewText').innerText='Ready! '+f.name+' - Tap Publish';if(type==='image'){document.getElementById('previewImg').src=tempMedia;document.getElementById('previewImg').style.display='block';document.getElementById('previewVid').style.display='none';}else{document.getElementById('previewVid').src=tempMedia;document.getElementById('previewVid').style.display='block';document.getElementById('previewImg').style.display='none';}};r.readAsDataURL(f);}
-function addPost(){if(!currentUser){showMsg('Please Sign Up first');return;}var t=document.getElementById('postTitle').value.trim();var txt=document.getElementById('postText').value.trim();var c=document.getElementById('postCat').value;var yt=getYT(document.getElementById('ytLink').value);if(!t||!txt){showMsg('Put headline and story');return;}posts.unshift({id:Date.now(),title:t,text:txt,cat:c,user:currentUser,likes:0,comments:[],media:tempMedia,mediaType:tempType,yt:yt});try{localStorage.setItem('emy_posts',JSON.stringify(posts));}catch(e){showMsg('Video too big, use YouTube link');}document.getElementById('postTitle').value='';document.getElementById('postText').value='';document.getElementById('ytLink').value='';tempMedia=null;tempType=null;document.getElementById('previewImg').style.display='none';document.getElementById('previewVid').style.display='none';renderPosts();showMsg('Published! ✅');}
+function previewFile(input,type){var f=input.files[0];if(!f)return;if(f.size>12000000){showMsg('File too big! Pick under 12MB');return;}var r=new FileReader();r.onload=function(e){tempMedia=e.target.result;tempType=type;document.getElementById('previewText').innerText='Ready! '+f.name+' — Tap Publish';if(type==='image'){document.getElementById('previewImg').src=tempMedia;document.getElementById('previewImg').style.display='block';document.getElementById('previewVid').style.display='none';}else{document.getElementById('previewVid').src=tempMedia;document.getElementById('previewVid').style.display='block';document.getElementById('previewImg').style.display='none';}};r.readAsDataURL(f);}
+function addPost(){if(!currentUser){showMsg('Please Sign Up first');return;}var t=document.getElementById('postTitle').value.trim();var txt=document.getElementById('postText').value.trim();var c=document.getElementById('postCat').value;var yt=getYT(document.getElementById('ytLink').value);if(!t||!txt){showMsg('Put headline and story');return;}posts.unshift({id:Date.now(),title:t,text:txt,cat:c,user:currentUser,likes:0,comments:[],media:tempMedia,mediaType:tempType,yt:yt});try{localStorage.setItem('emy_posts',JSON.stringify(posts));}catch(e){showMsg('Video too big, use YouTube link');}document.getElementById('postTitle').value='';document.getElementById('postText').value='';document.getElementById('ytLink').value='';tempMedia=null;tempType=null;document.getElementById('previewImg').style.display='none';document.getElementById('previewVid').style.display='none';renderPosts();showMsg('Published! ✅');addNotif('You published: '+t);}
 var liveStream=null;
 function goLive(){if(!navigator.mediaDevices){showMsg('Browser no support Live');return;}navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(s){liveStream=s;var v=document.getElementById('liveVideo');v.srcObject=s;v.style.display='block';document.getElementById('liveStatus').innerText='YOU ARE LIVE NOW!';}).catch(function(){showMsg('Allow camera to go live.');});}
 function stopLive(){if(liveStream){liveStream.getTracks().forEach(function(t){t.stop();});}document.getElementById('liveVideo').style.display='none';document.getElementById('liveStatus').innerText='Live ended.';}
-function renderPosts(){var feed=document.getElementById('feed');var q=(document.getElementById('search').value||'').toLowerCase();feed.innerHTML='';for(var idx=0;idx<posts.length;idx++){var p=posts[idx];if(currentCat!=='all'&&p.cat!==currentCat)continue;if(q&&(p.title+p.text).toLowerCase().indexOf(q)===-1)continue;var cm='';for(var j=0;j<p.comments.length;j++){cm+='<p><b>'+esc(p.comments[j].user)+':</b> '+esc(p.comments[j].text)+'</p>';}var media='';if(p.yt)media='<iframe src="https://www.youtube.com/embed/'+p.yt+'" allowfullscreen></iframe>';else if(p.media&&p.mediaType==='image')media='<img src="'+p.media+'" class="post-media">';else if(p.media&&p.mediaType==='video')media='<video src="'+p.media+'" class="post-media" controls playsinline></video>';feed.innerHTML+='<div class="card"><b>'+esc(p.cat.toUpperCase())+' - by '+esc(p.user)+'</b><h2>'+esc(p.title)+'</h2><p>'+esc(p.text)+'</p>'+media+'<div class="actions"><button onclick="likePost('+idx+')">Like '+p.likes+'</button><button onclick="sharePost('+idx+')">Share</button></div><div class="comments"><div>'+cm+'</div><input id="c'+idx+'" placeholder="Write comment..."><button onclick="addComment('+idx+')">Reply</button></div></div>';}}
-function likePost(i){posts[i].likes++;try{localStorage.setItem('emy_posts',JSON.stringify(posts));}catch(e){}renderPosts();}
-function addComment(i){if(!currentUser){showMsg('Sign In first');return;}var inp=document.getElementById('c'+i);if(!inp.value)return;posts[i].comments.push({user:currentUser,text:inp.value});try{localStorage.setItem('emy_posts',JSON.stringify(posts));}catch(e){}renderPosts();}
-function sharePost(i){var t=posts[i].title;if(navigator.share){navigator.share({title:t,text:t,url:location.href});}else{prompt('Copy link:',location.href+' - '+t);}}
+function renderPosts(){var feed=document.getElementById('feed');var q=(document.getElementById('search').value||'').toLowerCase();feed.innerHTML='';for(var idx=0;idx<posts.length;idx++){var p=posts[idx];if(currentCat!=='all'&&p.cat!==currentCat)continue;if(q&&(p.title+p.text).toLowerCase().indexOf(q)===-1)continue;var cm='';for(var j=0;j<p.comments.length;j++){cm+='<p><b>'+esc(p.comments[j].user)+':</b> '+esc(p.comments[j].text)+'</p>';}var media='';if(p.yt)media='<iframe src="https://www.youtube.com/embed/'+p.yt+'" allowfullscreen></iframe>';else if(p.media&&p.mediaType==='image')media='<img src="'+p.media+'" class="post-media">';else if(p.media&&p.mediaType==='video')media='<video src="'+p.media+'" class="post-media" controls playsinline></video>';feed.innerHTML+='<div class="card"><b>'+esc(p.cat.toUpperCase())+' — by '+esc(p.user)+'</b><h2>'+esc(p.title)+'</h2><p>'+esc(p.text)+'</p>'+media+'<div class="actions"><button onclick="likePost('+idx+')">❤️ Like '+p.likes+'</button><button onclick="sharePost('+idx+')">↗️ Share</button></div><div class="comments"><div>'+cm+'</div><input id="c'+idx+'" placeholder="Write comment..."><button onclick="addComment('+idx+')">Reply</button></div></div>';}}
+function likePost(i){posts[i].likes++;try{localStorage.setItem('emy_posts',JSON.stringify(posts));}catch(e){}renderPosts();addNotif('Someone liked your post: '+posts[i].title);}
+function addComment(i){if(!currentUser){showMsg('Sign In first');return;}var inp=document.getElementById('c'+i);if(!inp.value)return;posts[i].comments.push({user:currentUser,text:inp.value});try{localStorage.setItem('emy_posts',JSON.stringify(posts));}catch(e){}renderPosts();addNotif(currentUser+' commented on: '+posts[i].title);}
+function sharePost(i){var t=posts[i].title;if(navigator.share){navigator.share({title:t,text:t,url:location.href});}else{prompt('Copy link:',location.href+' — '+t);}}
 function loadPiPrice(){var x=new XMLHttpRequest();x.open('GET','https://api.coingecko.com/api/v3/simple/price?ids=pi-network&vs_currencies=usd',true);x.onload=function(){try{var d=JSON.parse(x.responseText);var p=d['pi-network'].usd;document.getElementById('piPrice').innerText='1 Pi = $'+p.toFixed(4)+' USD';}catch(e){}};x.send();}
 loadPiPrice();
 renderPosts();
+renderNotifs();
 </script>
 </body>
 </html>
