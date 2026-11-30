@@ -10,14 +10,12 @@
 body{background:#f8f9fa;color:#222;line-height:1.6}
 header{background:#111;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:100}
 header h1{color:#ffcc00;font-size:28px}
-header p{font-size:13px;color:#ddd}
 .ticker{background:#e60000;color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:bold;font-size:14px}
 .ticker span{display:inline-block;padding-left:100%;animation:move 18s linear infinite}
 @keyframes move{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 nav{background:#ffcc00;padding:11px;text-align:center}
 nav a{color:#111;text-decoration:none;font-weight:bold;margin:0 7px;font-size:13px}
 .hero{background:#000;color:#fff;text-align:center;padding:32px 15px}
-.hero h2{font-size:26px}
 .container{max-width:900px;margin:auto;padding:15px}
 .card{background:#fff;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .card h2{margin-bottom:10px;font-size:20px}
@@ -48,7 +46,6 @@ footer{background:#000;color:#ccc;text-align:center;padding:25px 15px;font-size:
 footer a{color:#ffcc00;text-decoration:none}
 input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:15px}
 .hidden{display:none}
-/* Like Comment Share */
 .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .actions button{border:0;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:14px}
 .like-btn{background:#ffe6e6;color:#e60000}
@@ -59,7 +56,6 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 .comment-input input{flex:1}
 .comment-input button{background:#111;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:bold}
 .one-comment{background:#f4f4f4;padding:8px;border-radius:8px;margin-top:6px;font-size:14px}
-/* FORUM */
 .forum-header{background:#111;color:#fff;padding:18px;border-radius:14px 14px 0 0}
 .forum-header h2{color:#ffcc00}
 .forum-tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
@@ -70,26 +66,39 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 .topic .meta{font-size:12px;color:#777;margin:4px 0}
 .topic .cat-tag{display:inline-block;background:#ffcc00;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold}
 .forum-comment{background:#f8f9fa;padding:11px;border-radius:10px;margin-top:8px;font-size:14px;border-left:3px solid #111}
-.quote-box{background:#fff3cd;border-left:3px solid #ffcc00;padding:8px;border-radius:6px;margin-bottom:6px;font-size:13px;font-style:italic}
 .quote-btn{background:#fff;border:1px solid #ddd;padding:5px 10px;border-radius:20px;font-size:12px;cursor:pointer;font-weight:bold;margin-top:6px}
 .reply-input{display:flex;gap:6px;margin-top:10px}
 .reply-input input{flex:1}
 .reply-input button{background:#e60000;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:bold}
 .new-topic-box{background:#f0f8ff;padding:16px;border-radius:12px;margin-top:12px;border:1px dashed #0066cc}
+/* SMILEY REACTIONS */
+.reactions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;background:#fff;padding:8px;border-radius:25px;border:1px solid #eee;width:fit-content;max-width:100%}
+.react-btn{background:#f4f4f4;border:0;padding:7px 10px;border-radius:20px;font-size:16px;cursor:pointer;display:flex;gap:4px;align-items:center}
+.react-btn span{font-size:12px;font-weight:bold;color:#555}
+.react-btn.active{background:#ffcc00;transform:scale(1.1)}
+.react-label{font-size:12px;color:#888;margin-top:6px;font-weight:bold}
+.emoji-picker{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.emoji-picker button{background:#fff;border:1px solid #ddd;font-size:22px;padding:8px 10px;border-radius:12px;cursor:pointer}
+.emoji-picker button:hover{transform:scale(1.2);background:#ffcc00}
 </style>
 </head>
 <body>
 
 <header><h1>☀️ EMY SOLAR TV</h1><p>Music • Movies • News • Stories • Forum</p></header>
-<div class="ticker"><span>🚨 BREAKING NEWS: Welcome to Emy Solar TV • Fresh Music Videos Don Land • Join Our Forum & Discuss • Nollywood News • Lagos News • Stay Tuned Everyday ••• </span></div>
+<div class="ticker"><span>🚨 BREAKING NEWS: Welcome to Emy Solar TV • React With Smiley 😂❤️😮 • Join Our Forum & Discuss • Fresh Music Videos Don Land ••• </span></div>
 <nav><a href="#">Home</a> <a href="#videos">Videos</a> <a href="#news">News</a> <a href="#forum">💬 Forum</a> <a href="#contact">Contact</a> <a href="#" onclick="adminLogin()">👑 Admin</a></nav>
-<div class="hero"><h2>Welcome to Emy Solar TV</h2><p>Your number 1 place for Entertainment, News, Real African Stories & Community Discussion</p></div>
+<div class="hero"><h2>Welcome to Emy Solar TV</h2><p>Your number 1 place for Entertainment, News, Real African Stories & Community Discussion</p><p style="margin-top:10px;font-size:22px;">😂 ❤️ 😮 😢 😡 👍 🔥</p></div>
 
 <div class="container">
 
 <div class="signup-box">
 <h2>👤 Join Emy Solar TV</h2>
-<p id="userStatus">Sign up to Like, Comment, Share & Join Forum!</p>
+<p id="userStatus">Sign up to Like, React, Comment, Share & Join Forum!</p>
+<p style="font-size:13px;">How you feel? Pick your mood:</p>
+<div class="emoji-picker" style="justify-content:center;">
+<button onclick="pickMood('😂')">😂</button><button onclick="pickMood('❤️')">❤️</button><button onclick="pickMood('😍')">😍</button><button onclick="pickMood('😮')">😮</button><button onclick="pickMood('😢')">😢</button><button onclick="pickMood('😡')">😡</button><button onclick="pickMood('🔥')">🔥</button><button onclick="pickMood('🙏')">🙏</button>
+</div>
+<p id="moodText" style="margin-top:8px;font-weight:bold;">Your mood: 🙂</p>
 <input type="text" id="userName" placeholder="Type your name e.g. Tunde">
 <input type="text" id="userPhone" placeholder="Your WhatsApp number (optional)">
 <button onclick="signUp()">✅ Sign Up Free</button>
@@ -131,18 +140,17 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 
 <div class="card" id="news">
 <h2>📰 Latest News & Pictures</h2>
-<p>Admin only fit upload. Everybody fit Like, Comment & Share.</p>
+<p>Admin only fit upload. Everybody fit React 😂, Comment & Share.</p>
 <button class="btn upload-btn" onclick="uploadNews()">+ Upload News</button>
 <input type="file" id="picInput" accept="image/*" class="hidden" onchange="uploadPic(event)">
 <button class="btn pic-btn" onclick="checkAdminForPic()">📸 Upload Pictures</button>
 <div id="newsBox"></div>
 </div>
 
-<!-- FORUM START -->
 <div class="card" id="forum" style="padding:0;overflow:hidden;">
 <div class="forum-header">
 <h2>💬 Emy Solar TV Forum</h2>
-<p>Every member fit post topic. Everybody fit discuss, reply & quote.</p>
+<p>Every member fit post topic. Everybody fit discuss, reply, quote & react with smiley.</p>
 </div>
 <div style="padding:18px;">
 <div class="forum-tabs" id="forumTabs">
@@ -153,21 +161,19 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 <button onclick="filterForum('Football',this)">⚽ Football</button>
 <button onclick="filterForum('Life',this)">❤️ Life & Stories</button>
 </div>
-
 <div class="new-topic-box">
 <h3>✍️ Start New Discussion</h3>
-<p style="font-size:13px;color:#555;">Sign up first, then post your topic here.</p>
+<p style="font-size:13px;color:#555;">Add your feeling with smiley:</p>
+<div class="emoji-picker"><button onclick="addEmojiToTopic('😂')">😂</button><button onclick="addEmojiToTopic('❤️')">❤️</button><button onclick="addEmojiToTopic('😮')">😮</button><button onclick="addEmojiToTopic('😢')">😢</button><button onclick="addEmojiToTopic('😡')">😡</button><button onclick="addEmojiToTopic('🔥')">🔥</button><button onclick="addEmojiToTopic('🙏')">🙏</button><button onclick="addEmojiToTopic('👍')">👍</button></div>
 <input type="text" id="topicTitle" placeholder="Topic Title e.g. Who be best Afrobeats artist for 2026?">
 <select id="topicCat"><option>Music</option><option>Movies</option><option>News</option><option>Football</option><option>Life</option></select>
 <textarea id="topicBody" rows="3" placeholder="Write your topic details..."></textarea>
 <button class="btn" style="background:#111;color:#ffcc00;" onclick="postTopic()">+ Post Topic to Forum</button>
 </div>
-
 <p id="forumCount" style="margin-top:12px;font-weight:bold;font-size:14px;"></p>
 <div id="forumBox"></div>
 </div>
 </div>
-<!-- FORUM END -->
 
 <div class="card">
 <h2>❤️ Story: A Good African Mother</h2>
@@ -183,13 +189,12 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;bo
 <a class="mail" href="mailto:emysolartv@gmail.com">✉️ emysolartv@gmail.com</a>
 <p style="margin-top:10px;font-size:13px;">WhatsApp: +2349131952537<br>Email: emysolartv@gmail.com<br>Pi: @emysolartv0884</p>
 </div>
-
 </div>
 
 <footer>
 <h3>Terms & Conditions</h3>
-<p>By using Emy Solar TV, you agree to our terms. All news, music, movies and stories on this site are for entertainment and information only. Be respectful in Forum - no insult, no hate.</p>
-<p>Do not copy our content without permission. We are not responsible for any external links shared on this site.</p>
+<p>By using Emy Solar TV, you agree to our terms. Be respectful in Forum - no insult, no hate.</p>
+<p>Do not copy our content without permission.</p>
 <p style="margin-top:12px;"><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">About Us</a></p>
 <p style="margin-top:12px;">© 2026 Emy Solar TV. All Rights Reserved.</p>
 </footer>
@@ -199,23 +204,34 @@ Pi.init({version:"2.0", sandbox:true});
 let isAdmin=false;
 const ADMIN_CODE="Emy1515";
 let currentUser = localStorage.getItem('emyUser') || "";
-let forumFilter='All';
-
-function updateUserUI(){
-  if(currentUser){
-    document.getElementById('userStatus').innerText="✅ Welcome, "+currentUser+"! You fit Like, Comment, Share & Post for Forum.";
-  }
-}
+let myMood = "🙂";
+function pickMood(m){ myMood=m; document.getElementById('moodText').innerText="Your mood: "+m; }
+function addEmojiToTopic(e){ document.getElementById('topicBody').value += " "+e+" "; document.getElementById('topicBody').focus(); }
+function updateUserUI(){ if(currentUser){ document.getElementById('userStatus').innerText="✅ Welcome, "+currentUser+" "+myMood+"! You fit React, Comment, Share & Post for Forum."; } }
 updateUserUI();
-function signUp(){
-  let n=document.getElementById('userName').value.trim();
-  if(!n){alert("Abeg type your name first");return;}
-  currentUser=n; localStorage.setItem('emyUser', n); updateUserUI();
-  alert("Welcome "+n+"! You don join Emy Solar TV ✅");
+function signUp(){ let n=document.getElementById('userName').value.trim(); if(!n){alert("Abeg type your name first");return;} currentUser=n; localStorage.setItem('emyUser', n); updateUserUI(); alert("Welcome "+n+" "+myMood+"! You don join Emy Solar TV ✅"); }
+function needLogin(){ if(!currentUser){ alert("Abeg Sign Up first with your name!"); document.getElementById('userName').focus(); return false; } return true; }
+function makeReactions(){
+  return `<div class="react-label">How you feel? Tap smiley:</div><div class="reactions">
+  <button class="react-btn" onclick="reactMe(this)">👍 <span>0</span></button>
+  <button class="react-btn" onclick="reactMe(this)">❤️ <span>0</span></button>
+  <button class="react-btn" onclick="reactMe(this)">😂 <span>0</span></button>
+  <button class="react-btn" onclick="reactMe(this)">😮 <span>0</span></button>
+  <button class="react-btn" onclick="reactMe(this)">😢 <span>0</span></button>
+  <button class="react-btn" onclick="reactMe(this)">😡 <span>0</span></button>
+  <button class="react-btn" onclick="reactMe(this)">🔥 <span>0</span></button>
+  <button class="react-btn" onclick="reactMe(this)">🙏 <span>0</span></button>
+  </div>`;
 }
-function needLogin(){
-  if(!currentUser){ alert("Abeg Sign Up first with your name!"); document.getElementById('userName').focus(); return false; }
-  return true;
+function reactMe(btn){
+  if(!needLogin()) return;
+  let span=btn.querySelector('span'); let count=parseInt(span.innerText);
+  if(btn.classList.contains('active')){ span.innerText=count-1; btn.classList.remove('active'); }
+  else {
+    // remove other active in same group so person pick one feeling at a time
+    let group=btn.parentElement; group.querySelectorAll('.react-btn').forEach(b=>{ if(b.classList.contains('active')){ b.querySelector('span').innerText=parseInt(b.querySelector('span').innerText)-1; b.classList.remove('active'); } });
+    span.innerText=count+1; btn.classList.add('active');
+  }
 }
 function makeActions(title){
   return `<div class="actions">
@@ -223,7 +239,13 @@ function makeActions(title){
   <button class="comment-btn" onclick="toggleComment(this)">💬 Comment</button>
   <button class="share-btn" onclick="shareMe('${title}')">🔗 Share</button>
   </div>
-  <div class="comments hidden"><div class="comment-list"></div><div class="comment-input"><input placeholder="Write comment..."><button onclick="postComment(this)">Send</button></div></div>`;
+  <div class="comments hidden"><div class="comment-list"></div><div class="comment-input"><input placeholder="Write comment..."><button onclick="postComment(this)">Send</button><button onclick="addEmojiToComment(this)" style="background:#ffcc00;color:#111;">😂</button></div></div>` + makeReactions();
+}
+function addEmojiToComment(btn){
+  let input=btn.parentElement.querySelector('input');
+  let emojis=["😂","❤️","😍","😮","😢","😡","🔥","🙏","👍","🎉"];
+  let e=prompt("Pick smiley - copy one: "+emojis.join(" "));
+  if(e) input.value += " "+e+" ";
 }
 function likeMe(btn){
   if(!needLogin()) return;
@@ -231,26 +253,22 @@ function likeMe(btn){
   if(btn.dataset.liked=="1"){ span.innerText=count-1; btn.dataset.liked="0"; btn.style.background="#ffe6e6"; btn.style.color="#e60000"; }
   else { span.innerText=count+1; btn.dataset.liked="1"; btn.style.background="#e60000"; btn.style.color="#fff"; }
 }
-function toggleComment(btn){
-  if(!needLogin()) return;
-  btn.parentElement.nextElementSibling.classList.toggle('hidden');
-}
+function toggleComment(btn){ if(!needLogin()) return; btn.parentElement.nextElementSibling.classList.toggle('hidden'); }
 function postComment(btn){
   if(!needLogin()) return;
   let input=btn.parentElement.querySelector('input'); let text=input.value.trim(); if(!text) return;
   let list=btn.closest('.comments').querySelector('.comment-list');
-  let div=document.createElement('div'); div.className="one-comment"; div.innerHTML="<b>"+currentUser+":</b> "+text; list.appendChild(div); input.value="";
+  let div=document.createElement('div'); div.className="one-comment"; div.innerHTML="<b>"+currentUser+" "+myMood+":</b> "+text+" "+makeMiniReactions(); list.appendChild(div); input.value="";
+}
+function makeMiniReactions(){
+  return `<div style="display:flex;gap:4px;margin-top:6px;"><button onclick="reactMe(this)" style="border:0;background:#fff;padding:4px 8px;border-radius:15px;cursor:pointer;">❤️ <span>0</span></button><button onclick="reactMe(this)" style="border:0;background:#fff;padding:4px 8px;border-radius:15px;cursor:pointer;">😂 <span>0</span></button><button onclick="reactMe(this)" style="border:0;background:#fff;padding:4px 8px;border-radius:15px;cursor:pointer;">🔥 <span>0</span></button></div>`;
 }
 function shareMe(title){
   let url=window.location.href; let text="Check this for Emy Solar TV: "+title+" - "+url;
   if(navigator.share){ navigator.share({title:title, text:text, url:url}); }
   else { window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank"); }
 }
-function adminLogin(){
-  let code=prompt("Enter Admin Code:");
-  if(code===ADMIN_CODE){ isAdmin=true; document.getElementById('adminStatus').innerText="✅ Welcome Admin Emy! You fit upload news & pictures now."; alert("Welcome Admin Emy! 👑"); }
-  else alert("Wrong code!");
-}
+function adminLogin(){ let code=prompt("Enter Admin Code:"); if(code===ADMIN_CODE){ isAdmin=true; document.getElementById('adminStatus').innerText="✅ Welcome Admin Emy! You fit upload news & pictures now."; alert("Welcome Admin Emy! 👑"); } else alert("Wrong code!"); }
 function adminLogout(){ isAdmin=false; document.getElementById('adminStatus').innerText="You are NOT logged in as Admin."; alert("Admin logged out"); }
 function checkAdminForPic(){ if(!isAdmin){alert("Only Admin fit upload pictures. Login as Admin first.");return;} document.getElementById('picInput').click(); }
 function uploadPic(event){
@@ -263,76 +281,8 @@ function uploadPic(event){
   };
   reader.readAsDataURL(file);
 }
-function showCat(c,btn){
-  document.getElementById('catText').innerText="You dey see: "+c;
-  document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');b.classList.add('inactive')});
-  btn.classList.add('active');btn.classList.remove('inactive');
-}
+function showCat(c,btn){ document.getElementById('catText').innerText="You dey see: "+c; document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');b.classList.add('inactive')}); btn.classList.add('active');btn.classList.remove('inactive'); }
 function play(t){alert('Now Playing: '+t)}
 function uploadNews(){
   if(!isAdmin){alert("Only Admin fit upload news. Login as Admin first.");return;}
-  var title=prompt("Type News Title:"); if(!title) return;
-  var body=prompt("Type News Body:"); if(!body) return;
-  var div=document.createElement('div'); div.className="news-item";
-  div.innerHTML="<h3>"+title+"</h3><p>"+body+"</p><small>Just Now - Admin Emy</small>"+makeActions(title)+"<br><button onclick='this.parentElement.remove()' style='background:red;color:#fff;border:0;padding:6px 12px;border-radius:10px;margin-top:8px;'>Delete (Admin)</button>";
-  document.getElementById('newsBox').prepend(div); alert("News don upload! ✅");
-}
-// FORUM LOGIC
-function createTopic(title, cat, body, author, replies){
-  let div=document.createElement('div'); div.className="topic"; div.dataset.cat=cat;
-  let repliesHtml = replies.map(r=>`<div class="forum-comment"><b>${r.author}:</b> ${r.text} <br><button class="quote-btn" onclick="quoteThis(this, '${r.author}', '${r.text.replace(/'/g,"")}')">↩ Quote</button></div>`).join('');
-  div.innerHTML=`<span class="cat-tag">${cat}</span><h3>${title}</h3><p>${body}</p><div class="meta">Posted by <b>${author}</b> • Just Now • <span class="replyCount">${replies.length} replies</span></div>
-  <div class="actions"><button class="like-btn" onclick="likeMe(this)">❤️ Like (<span>0</span>)</button><button class="comment-btn" onclick="toggleForumReply(this)">💬 Reply</button><button class="share-btn" onclick="shareMe('${title}')">🔗 Share</button></div>
-  <div class="forum-replies">${repliesHtml}</div>
-  <div class="reply-input hidden"><input placeholder="Reply to this topic..."><button onclick="postForumReply(this)">Send Reply</button></div>`;
-  if(isAdmin){
-    let del=document.createElement('button'); del.innerText="Delete Topic (Admin)"; del.style.cssText="background:red;color:#fff;border:0;padding:6px 12px;border-radius:10px;margin-top:10px;"; del.onclick=()=>div.remove(); div.appendChild(del);
-  }
-  return div;
-}
-function postTopic(){
-  if(!needLogin()) return;
-  let t=document.getElementById('topicTitle').value.trim();
-  let c=document.getElementById('topicCat').value;
-  let b=document.getElementById('topicBody').value.trim();
-  if(!t || !b){alert("Abeg fill Title and Details");return;}
-  let div=createTopic(t,c,b,currentUser,[]);
-  document.getElementById('forumBox').prepend(div);
-  document.getElementById('topicTitle').value=""; document.getElementById('topicBody').value="";
-  updateForumCount(); alert("Your topic don post for Forum! ✅");
-}
-function toggleForumReply(btn){
-  if(!needLogin()) return;
-  let box=btn.closest('.topic').querySelector('.reply-input');
-  box.classList.toggle('hidden');
-}
-function postForumReply(btn){
-  if(!needLogin()) return;
-  let input=btn.parentElement.querySelector('input'); let text=input.value.trim(); if(!text) return;
-  let topic=btn.closest('.topic');
-  let div=document.createElement('div'); div.className="forum-comment";
-  div.innerHTML=`<b>${currentUser}:</b> ${text} <br><button class="quote-btn" onclick="quoteThis(this, '${currentUser}', '${text.replace(/'/g,"")}')">↩ Quote</button>`;
-  topic.querySelector('.forum-replies').appendChild(div);
-  let rc=topic.querySelector('.replyCount'); rc.innerText=(parseInt(rc.innerText)+1)+" replies";
-  input.value=""; input.parentElement.classList.add('hidden');
-}
-function quoteThis(btn, author, text){
-  if(!needLogin()) return;
-  let topic=btn.closest('.topic');
-  let input=topic.querySelector('.reply-input input');
-  let box=topic.querySelector('.reply-input');
-  box.classList.remove('hidden');
-  input.value=`@${author} said: "${text}" - `;
-  input.focus();
-}
-function filterForum(cat, btn){
-  forumFilter=cat;
-  document.querySelectorAll('#forumTabs button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.topic').forEach(t=>{
-    t.style.display = (cat=='All' || t.dataset.cat==cat) ? 'block' : 'none';
-  });
-}
-function updateForumCount(){
-  let n=document.querySelectorAll('.topic').length;
-  do
+  var title=promp
