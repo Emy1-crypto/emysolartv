@@ -52,8 +52,9 @@ footer a{color:#ffcc00}
 <div class="wrap">
 <div class="row">
 <button onclick="openBox('loginBox')" style="flex:1;background:#fff;color:#000;border:1px solid #ddd">Login / Signup</button>
-<button onclick="piLogin()" style="background:#6a1b9a">Pi Login ⬤</button>
+<button id="adminBtn" onclick="openBox('adminBox')" style="flex:1;background:#b00020;color:#fff;display:none">Admin</button><button onclick="piLogin()" style="background:#6a1b9a">Pi Login ⬤</button>
 </div>
+  <script>if(location.search.includes('admin'))document.getElementById('adminBtn').style.display='block'</script>
 <div class="row"><input id="searchBox" placeholder="Search Solar, African, Pi..."><button onclick="doSearch()">SEARCH</button></div>
 <div id="searchInfo" style="font-weight:bold"></div>
 <div class="tabs">
