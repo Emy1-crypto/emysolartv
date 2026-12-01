@@ -10,60 +10,60 @@ body.dark{background:#111;color:#fff}
 body.dark .card,body.dark .cat,body.dark #notifBox,body.dark #policyBox,body.dark #termsBox{background:#222;color:#fff;border-color:#333}
 body.dark .comments{background:#333}
 body.dark input,body.dark textarea,body.dark select{background:#333;color:#fff;border-color:#444}
-.top-fixed{position:sticky;top:0;z-index:50}
+.top-fixed{position:relative;z-index:10}
 .ticker{background:#d60000;color:#fff;padding:9px;overflow:hidden;white-space:nowrap;font-weight:600;font-size:13px}
 .ticker span{display:inline-block;animation:move 25s linear infinite}@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.header{background:#111;color:#fff;padding:10px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:nowrap}
-.logo-text{font-weight:800;font-size:19px;letter-spacing:.3px;white-space:nowrap;flex-shrink:0}.logo-text span{color:#facc15}
-.header-btns{display:flex;gap:5px;align-items:center;flex-shrink:0}
-.icon-btn{background:#facc15;border:0;width:36px;height:36px;min-width:36px;border-radius:50%;font-size:16px;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;padding:0}
-.badge{position:absolute;top:-3px;right:-3px;background:#d60000;color:#fff;font-size:10px;min-width:17px;height:17px;padding:2px;border-radius:50%;font-weight:800;display:flex;align-items:center;justify-content:center}
-.signin-btn{background:#facc15;border:0;padding:8px 10px;border-radius:20px;font-weight:800;cursor:pointer;font-size:13px;white-space:nowrap;line-height:1.2}
-.pi-bar{background:#fff3cd;color:#111;padding:9px 10px;text-align:center;font-size:12px;font-weight:600;word-wrap:break-word}
+.header{background:#111;color:#fff;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.logo-text{font-weight:800;font-size:19px;white-space:nowrap}.logo-text span{color:#facc15}
+.header-btns{display:flex;gap:5px;align-items:center}
+.icon-btn{background:#facc15;border:0;width:36px;height:36px;min-width:36px;border-radius:50%;font-size:16px;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+.badge{position:absolute;top:-3px;right:-3px;background:#d60000;color:#fff;font-size:10px;min-width:17px;height:17px;padding:2px;border-radius:50%;font-weight:800;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.signin-btn{background:#facc15;border:0;padding:8px 10px;border-radius:20px;font-weight:800;cursor:pointer;font-size:13px;white-space:nowrap;pointer-events:auto}
+.pi-bar{background:#fff3cd;color:#111;padding:9px 10px;text-align:center;font-size:12px;font-weight:600}
 #notifBox{display:none;background:#fff;border:2px solid #facc15;border-radius:14px;padding:14px;margin:10px;font-weight:600;line-height:1.6}
 .hero{max-width:1100px;margin:14px auto;padding:0 10px}
 .hero-main{background:#111;color:#fff;border-radius:16px;overflow:hidden}
 .hero-main img{width:100%;height:130px;object-fit:cover}
-.hero-main div{padding:14px}.hero-main h1{font-size:18px;line-height:1.4;margin:8px 0;font-weight:600}.hero-main p{font-size:14px;line-height:1.5;color:#ddd}
+.hero-main div{padding:14px}.hero-main h1{font-size:18px;line-height:1.4;margin:8px 0}.hero-main p{font-size:14px;line-height:1.5;color:#ddd}
 .cats{max-width:1100px;margin:10px auto;padding:0 10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .cat{background:#fff;border:1px solid #eee;padding:9px 14px;border-radius:25px;font-weight:600;cursor:pointer;font-size:13px}.cat.active{background:#111;color:#fff}
-.wrap{max-width:1100px;margin:0 auto;padding:0 10px 30px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 10px 30px;position:relative;z-index:1}
 .card{background:#fff;border-radius:18px;padding:14px;margin-bottom:14px;overflow:hidden}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;box-sizing:border-box;max-width:100%}
-.btn{background:#111;color:#fff;padding:12px 10px;border-radius:25px;font-weight:700;border:0;width:100%;cursor:pointer;font-size:14px;white-space:normal}.btn-yellow{background:#facc15;color:#000}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;max-width:100%;pointer-events:auto}
+button{pointer-events:auto;touch-action:manipulation}
+.btn{background:#111;color:#fff;padding:12px 10px;border-radius:25px;font-weight:700;border:0;width:100%;cursor:pointer;font-size:14px}.btn-yellow{background:#facc15;color:#000}
 .auth-card{display:flex;gap:6px;flex-wrap:wrap}.auth-card input{flex:1 1 120px;min-width:0}.auth-card button{flex:1 1 90px;min-width:0;padding:11px 6px;font-size:13px}
 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.actions button{background:#f1f1f1;border:0;padding:9px 10px;border-radius:20px;font-weight:600;cursor:pointer;font-size:13px;flex:1}
 .actions button.del-btn{background:#ffe8e8;color:#d60000}
 .comments{background:#f6f7f9;padding:10px;border-radius:12px;margin-top:12px}.comments input{width:100%;margin-bottom:6px}.comments button{width:100%;padding:11px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:700}
 .post-media{width:100%;border-radius:14px;margin:10px 0;max-height:340px;object-fit:cover}
 .upload-box{border:2px dashed #ddd;border-radius:14px;padding:10px;text-align:center;background:#fafafa;overflow:hidden}
-.upload-label{position:relative;display:block;background:#fff;border:1px solid #ddd;padding:12px 8px;border-radius:12px;margin:6px 0;font-weight:700;cursor:pointer;text-align:center;overflow:hidden;font-size:14px;word-wrap:break-word}
+.upload-label{position:relative;display:block;background:#fff;border:1px solid #ddd;padding:12px 8px;border-radius:12px;margin:6px 0;font-weight:700;cursor:pointer;text-align:center;overflow:hidden;font-size:14px}
 .upload-label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 iframe{width:100%;height:230px;border:0;border-radius:14px}
 .wa{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:14px;font-weight:700;text-decoration:none;margin-top:12px}
 .footer{background:#111;color:#ccc;text-align:center;padding:28px 12px;line-height:1.7}.footer a{color:#facc15;text-decoration:none;margin:0 6px;font-weight:700}
-.small{font-size:13px;color:#777;word-wrap:break-word}
-#msgBox{font-weight:700;color:#0a7a2f;background:#e8f5e9;padding:10px;border-radius:10px;display:none;word-wrap:break-word}
+.small{font-size:13px;color:#777}
+#msgBox{font-weight:700;color:#0a7a2f;background:#e8f5e9;padding:10px;border-radius:10px;display:none}
 #policyBox,#termsBox{display:none;background:#fff;color:#222;border-radius:14px;padding:16px;margin:10px;text-align:left;line-height:1.7}
-@media(max-width:360px){.logo-text{font-size:16px}.signin-btn{font-size:11px;padding:7px 8px}.icon-btn{width:32px;height:32px;min-width:32px;font-size:14px}}
 </style>
 </head>
 <body>
 <div class="top-fixed">
 <div class="ticker"><span>BREAKING — EMYSOLARTV IS LIVE WORLDWIDE • Post Video • Follow People • Go Live • Premium • Sign Up Free •</span></div>
-<div class="header"><div class="logo-text">EMY<span>SOLAR</span>TV</div><div class="header-btns"><button class="icon-btn" onclick="toggleDark()" title="Dark Mode">🌙</button><button class="icon-btn" onclick="showBell()" title="Notifications">🔔<span class="badge" id="bellCount">0</span></button><button class="signin-btn" onclick="document.getElementById('auth').scrollIntoView()">Sign In</button></div></div>
+<div class="header"><div class="logo-text">EMY<span>SOLAR</span>TV</div><div class="header-btns"><button type="button" class="icon-btn" onclick="toggleDark()">🌙</button><button type="button" class="icon-btn" onclick="showBell()">🔔<span class="badge" id="bellCount">0</span></button><button type="button" class="signin-btn" onclick="document.getElementById('auth').scrollIntoView()">Sign In</button></div></div>
 </div>
-<div id="notifBox"><b>🔔 Notifications</b><div id="notifList" style="margin-top:8px">No new notifications yet. When someone likes or comments, e go show here.</div><br><button onclick="clearNotifs()" style="background:#111;color:#fff;padding:8px 14px;border-radius:20px;border:0;font-weight:700">Clear All</button> <button onclick="document.getElementById('notifBox').style.display='none'" style="background:#eee;padding:8px 14px;border-radius:20px;border:0;font-weight:700">Close</button></div>
+<div id="notifBox"><b>🔔 Notifications</b><div id="notifList" style="margin-top:8px">No new notifications yet. When someone likes or comments, e go show here.</div><br><button type="button" onclick="clearNotifs()" style="background:#111;color:#fff;padding:8px 14px;border-radius:20px;border:0;font-weight:700">Clear All</button> <button type="button" onclick="document.getElementById('notifBox').style.display='none'" style="background:#eee;padding:8px 14px;border-radius:20px;border:0;font-weight:700">Close</button></div>
 <div class="pi-bar">LIVE Pi Price: <span id="piPrice">Loading...</span> • Live market price, no be EMYSOLARTV set am.</div>
 
 <div class="hero"><div class="hero-main"><img src="logo.png" onerror="this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900'"><div><h1>Welcome to EMYSOLARTV — post video, picture and news, and join the conversation.</h1><p>Follow people, go live, explore premium stories and trending posts, all in one calm place.</p></div></div></div>
 
-<div class="cats"><button class="cat active" onclick="setCat('all',this)">All</button><button class="cat" onclick="setCat('solar',this)">Solar</button><button class="cat" onclick="setCat('music',this)">Music</button><button class="cat" onclick="setCat('news',this)">News</button><button class="cat" onclick="setCat('tutorial',this)">Tutorial</button><button class="cat" onclick="setCat('community',this)">Community</button><button class="cat" onclick="setCat('premium',this)">Premium</button><button class="cat" onclick="setCat('live',this)">Live</button></div>
+<div class="cats"><button type="button" class="cat active" onclick="setCat('all',this)">All</button><button type="button" class="cat" onclick="setCat('solar',this)">Solar</button><button type="button" class="cat" onclick="setCat('music',this)">Music</button><button type="button" class="cat" onclick="setCat('news',this)">News</button><button type="button" class="cat" onclick="setCat('tutorial',this)">Tutorial</button><button type="button" class="cat" onclick="setCat('community',this)">Community</button><button type="button" class="cat" onclick="setCat('premium',this)">Premium</button><button type="button" class="cat" onclick="setCat('live',this)">Live</button></div>
 
 <div class="wrap">
-<div class="card" id="auth"><h2>Welcome — Join EMYSOLARTV</h2><p class="small">Admin: emysolartv</p><div class="auth-card"><input id="username" placeholder="Your name"><input id="userpass" type="password" placeholder="Password"></div><div class="auth-card"><button class="btn btn-yellow" onclick="signup()">Sign Up Free</button><button class="btn" onclick="signin()">Sign In</button><button class="btn" onclick="piLogin()">Login with Pi</button></div><p id="welcome" style="font-weight:700;color:#0a7a2f"></p><p id="msgBox"></p></div>
+<div class="card" id="auth"><h2>Welcome — Join EMYSOLARTV</h2><p class="small">Admin: emysolartv</p><div class="auth-card"><input id="username" placeholder="Your name"><input id="userpass" type="password" placeholder="Password"></div><div class="auth-card"><button type="button" class="btn btn-yellow" onclick="signup()">Sign Up Free</button><button type="button" class="btn" onclick="signin()">Sign In</button><button type="button" class="btn" onclick="piLogin()">Login with Pi</button></div><p id="welcome" style="font-weight:700;color:#0a7a2f"></p><p id="msgBox"></p></div>
 
-<div class="card"><h2>📹 Go Live</h2><video id="liveVideo" autoplay playsinline muted style="width:100%;border-radius:14px;background:#000;display:none"></video><button class="btn" style="background:#d60000" onclick="goLive()">Go Live Now</button><button class="btn" onclick="stopLive()" style="margin-top:8px">Stop Live</button><p id="liveStatus" style="font-weight:700;color:red"></p></div>
+<div class="card"><h2>📹 Go Live</h2><video id="liveVideo" autoplay playsinline muted style="width:100%;border-radius:14px;background:#000;display:none"></video><button type="button" class="btn" style="background:#d60000" onclick="goLive()">Go Live Now</button><button type="button" class="btn" onclick="stopLive()" style="margin-top:8px">Stop Live</button><p id="liveStatus" style="font-weight:700;color:red"></p></div>
 
 <div class="card"><h2>✍️ Post Video / Picture / News</h2><input id="postTitle" placeholder="Headline..."><textarea id="postText" rows="3" placeholder="Write your story..."></textarea><select id="postCat"><option value="news">News</option><option value="solar">Solar</option><option value="music">Music</option><option value="tutorial">Tutorial</option><option value="community">Community</option><option value="premium">Premium — Unlock with Pi</option><option value="live">Live</option></select><input id="ytLink" placeholder="OR paste YouTube link...">
 <div class="upload-box">
@@ -73,7 +73,7 @@ iframe{width:100%;height:230px;border:0;border-radius:14px}
 <img id="previewImg" class="post-media" style="display:none">
 <video id="previewVid" class="post-media" controls style="display:none"></video>
 </div>
-<button class="btn btn-yellow" onclick="addPost()">Publish Post</button></div>
+<button type="button" class="btn btn-yellow" onclick="addPost()">Publish Post</button></div>
 
 <input id="search" placeholder="🔍 Search posts..." oninput="renderPosts()">
 <div id="feed"></div>
@@ -87,7 +87,7 @@ iframe{width:100%;height:230px;border:0;border-radius:14px}
 <p><b>4. Cookies:</b> We may use basic cookies to keep you signed in. No tracking for sale.</p>
 <p><b>5. Your rights:</b> You can delete your posts by clearing your browser data, or contact us to remove your account: emysolartv@gmail.com</p>
 <p><b>6. Children:</b> This site is for users 18 years and above, or with parent permission.</p>
-<button onclick="document.getElementById('policyBox').style.display='none'" style="background:#111;color:#fff;padding:10px 16px;border-radius:20px;border:0;font-weight:700">Close</button>
+<button type="button" onclick="document.getElementById('policyBox').style.display='none'" style="background:#111;color:#fff;padding:10px 16px;border-radius:20px;border:0;font-weight:700">Close</button>
 </div>
 
 <div id="termsBox">
@@ -99,7 +99,7 @@ iframe{width:100%;height:230px;border:0;border-radius:14px}
 <p><b>5. Your Account:</b> You are responsible for wetin you post. Admin can remove any post or block any account wey break these rules, without warning. Posts wey contain banned words go be automatically blocked.</p>
 <p><b>6. Disclaimer:</b> All Pi price, news and opinions here are for information only. EMYSOLARTV is not financial advice.</p>
 <p><b>7. Agreement:</b> By using EMYSOLARTV, you agree to these Terms and Privacy Policy.</p>
-<button onclick="document.getElementById('termsBox').style.display='none'" style="background:#111;color:#fff;padding:10px 16px;border-radius:20px;border:0;font-weight:700">Close</button>
+<button type="button" onclick="document.getElementById('termsBox').style.display='none'" style="background:#111;color:#fff;padding:10px 16px;border-radius:20px;border:0;font-weight:700">Close</button>
 </div>
 
 <div class="footer"><p><b>CONTACT US</b><br>Email: emysolartv@gmail.com<br>WhatsApp: +2349131952537<br><a class="wa" href="https://wa.me/2349131952537?text=Hello%20EMYSOLARTV" style="max-width:300px;margin:12px auto">Chat on WhatsApp</a></p><p>© 2026 EMYSOLARTV</p><p><a href="#" onclick="showPolicy();return false">Privacy Policy</a> • <a href="#" onclick="showTerms();return false">Terms & Conditions</a></p><p class="small" style="color:#999">Pi price is live market data only. EMYSOLARTV does not set price. EMYSOLARTV is not affiliated with Pi Network.</p></div>
@@ -111,7 +111,7 @@ var posts=[]; try{posts=JSON.parse(localStorage.getItem('emy_posts')||'[]');}cat
 var notifs=[]; try{notifs=JSON.parse(localStorage.getItem('emy_notifs')||'[]');}catch(e){notifs=[];}
 var tempMedia=null,tempType=null;
 var BANNED=['passphrase','wallet password','send pi','double pi','buy pi','sell pi','trade pi','send your pi','giveaway pi','porn','sex video','nude','scam','ponzi','double your pi','free pi giveaway'];
-function isAdmin(){return currentUser.toLowerCase()==='emysolartv';}
+function isAdmin(){return (currentUser||'').toLowerCase()==='emysolartv';}
 function hasBanned(text){var t=(text||'').toLowerCase();for(var i=0;i<BANNED.length;i++){if(t.indexOf(BANNED[i])!==-1)return BANNED[i];}return null;}
 function showMsg(t){var m=document.getElementById('msgBox');m.innerText=t;m.style.display='block';}
 function toggleDark(){document.body.classList.toggle('dark');}
@@ -134,4 +134,4 @@ var liveStream=null;
 function goLive(){if(!navigator.mediaDevices){showMsg('Browser no support Live');return;}navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(s){liveStream=s;var v=document.getElementById('liveVideo');v.srcObject=s;v.style.display='block';document.getElementById('liveStatus').innerText='YOU ARE LIVE NOW!';}).catch(function(){showMsg('Allow camera to go live.');});}
 function stopLive(){if(liveStream){liveStream.getTracks().forEach(function(t){t.stop();});}document.getElementById('liveVideo').style.display='none';document.getElementById('liveStatus').innerText='Live ended.';}
 function deletePost(i){if(!isAdmin()){showMsg('Only admin fit delete post');return;}posts.splice(i,1);try{localStorage.setItem('emy_posts',JSON.stringify(posts));}catch(e){}renderPosts();showMsg('Post deleted by Admin ✅');}
-function renderPosts(){var feed=document.getElementById('feed');var q=(document.getElementById('search').value||'').toLowerCase();feed.innerHTML='';for(var idx=0;idx<posts.length;idx++){var p=posts[idx];if(currentCat!=='all'&&p.cat!==currentCat)continue;if(q&&(p.title+p.text).toLowerCase().indexOf(q)===-1)continue;var cm='';for(var j=0;j<p.comments.length;j++){cm+='<p><b>'+esc(p.comments[j].user)+':</b> '+esc(p.comments[j].text)+'</p>';}var media='';if(p.yt)media='<iframe src="https://www.youtube.com/embed/'+p.yt+'" allowfullscreen></iframe>';else if(p.media&&p.mediaType==='image')media='<img src="'+p.media+'" class="post-media">';else if(p.media&&p.mediaType==='video')media='<video src="'+p.media+'" class="post-media" controls playsinline></video>';var delBtn=isAdmin()?'<button class="del-btn" onclick="deletePost('+idx+')">🗑️ Delete</button>':'';feed.innerHTML+='<div class="card"><b>'+esc(p.cat.toUpperCase())+' — by '+esc(p.user)+'</b><h2>'+esc(p.title)+'</h2><p>'+esc(p.text)+'</p>'+media+'<div class="actions"><button onclick="likePost('
+function renderPosts(){var feed=document.getElementById('feed');var q=(document.getElementById('search').value||'').toLowerCase();feed.innerHTML='';for(var idx=0;idx<posts.length;idx++){var p=posts[idx];if(currentCat!=='all'&&p.cat!==currentCat)continue;if(q&&(p.title+p.text).toLowerCase().indexOf(q)===-1)continue;var cm='';for(var j=0;j<p.comments.length;j++){cm+='<p><b>'+esc(p.comments[j].user)+':</b> '+esc(p.comments[j].text)+'</p>';}var media='';if(p.yt)media='<iframe src="https://www.youtube.com/embed/'+p.yt+'" allowfullscreen></iframe>';else if(p.media&&p.mediaType==='image')media='<img src="'+p.media+'" class="post-media">';else if(p.media&&p.mediaType==='video')media='<video src="'+p.media+'" class="post-media" controls playsinline></video>';var delBtn=isAdmin()?'<button type="button" class="del-btn" onclick="deletePost('+idx+')">🗑️ Delete</button>':'';feed.innerHTML+='<div class="card"><b>'+esc(p.cat.toUpperCase())+' — by '+esc(p.user)+'</b><h2>'+esc(p.title)+'</h2><p>'+esc(p.text)+'</p>'+media+'<div class=
