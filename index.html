@@ -4,47 +4,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EmySolar TV</title>
 <style>
-body{font-family:Arial;background:#fff;margin:0;padding:10px}
-button{padding:10px 14px;margin:4px;border-radius:8px;border:1px solid #ccc;background:#eee}
-button.active{background:#000;color:#fff}
-.card{border:1px solid #ddd;padding:12px;border-radius:10px;margin:10px 0}
+body{font-family:Arial;background:#f5f5f5;margin:0;padding:0}
+header{background:#000;color:#fff;padding:12px;text-align:center}
+header h1{margin:0;font-size:22px}
+.ticker{position:sticky;top:0;z-index:50;background:#b00020;color:#fff;padding:8px;overflow:hidden;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.ticker marquee{flex:1}
+.pi-badge{background:#6a1b9a;padding:4px 8px;border-radius:5px;white-space:nowrap;font-size:12px;font-weight:bold}
+nav{display:flex;gap:6px;padding:10px;overflow:auto;background:#fff}
+nav button{padding:9px 14px;border-radius:20px;border:1px solid #ddd;background:#eee;white-space:nowrap}
+nav button.active{background:#000;color:#fff}
+.wrap{padding:10px;max-width:700px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.card img{width:100%;border-radius:10px;margin-top:8px}
+input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.btn{background:#000;color:#fff;border:none;padding:11px;border-radius:8px;width:100%}
+.small{font-size:13px;color:#555}
+.topbtns{display:flex;gap:8px}
+.topbtns button{flex:1;padding:10px;border-radius:8px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);padding:15px;overflow:auto;z-index:99}
+.modal>div{background:#fff;padding:16px;border-radius:12px;max-width:600px;margin:auto}
+footer{background:#000;color:#fff;text-align:center;padding:16px;font-size:13px;margin-top:20px}
+footer a{color:#ffcc00}
 </style>
 </head>
 <body>
-<h1>EmySolar TV</h1>
-<button onclick="setCat('all')" id="btn-all">All</button>
+<header><h1>EmySolar TV 📺</h1><div class="small" style="color:#ccc">Solar • News • Music • Pi Network</div></header>
+
+<!-- BREAKING NEWS TICKER - STAYS ON TOP WHEN SCROLLING -->
+<div class="ticker">
+<span style="background:#000;padding:4px 8px;border-radius:5px;font-weight:bold">BREAKING ●</span>
+<marquee behavior="scroll" scrollamount="5">🔥 EmySolar TV: Solar dey shine for Lagos! | Pi Network update dey come! | Stay safe, no share your Pi passphrase! | Contact: emysolartv@gmail.com | WhatsApp +2349131952537 |</marquee>
+<span id="piPrice" class="pi-badge">Pi: Loading...</span>
+</div>
+
+<div class="wrap">
+<div class="topbtns">
+<button onclick="openModal('loginBox')">Login / Signup</button>
+<button onclick="openModal('postBox')">+ Post</button>
+<button onclick="openModal('adminBox')" style="background:#b00020;color:#fff">Admin</button>
+</div>
+
+<div style="display:flex;gap:6px;margin-top:10px">
+<input id="searchBox" placeholder="Search..." oninput="renderPosts()">
+<button onclick="piLogin()" style="background:#6a1b9a;color:#fff;width:130px;border-radius:8px">Pi Login ⬤</button>
+</div>
+
+<div style="background:#fff;padding:10px;border-radius:10px;margin-top:10px;text-align:center">
+<b>Pi Live Price:</b> <span id="piPrice2" style="color:#6a1b9a;font-weight:bold">Loading...</span> | <span id="piTime" class="small"></span>
+</div>
+
+<nav>
+<button onclick="setCat('all')" id="btn-all" class="active">All</button>
 <button onclick="setCat('solar')" id="btn-solar">Solar</button>
 <button onclick="setCat('news')" id="btn-news">News</button>
 <button onclick="setCat('music')" id="btn-music">Music</button>
+<button onclick="setCat('pi')" id="btn-pi">Pi Network</button>
+</nav>
+
+<div id="userInfo" class="small"></div>
 <div id="feed"></div>
+</div>
+
+<footer>
+<b>EmySolar TV</b><br>
+<a href="#" onclick="openModal('termsBox');return false">Terms & Conditions</a> | <a href="#" onclick="openModal('privacyBox');return false">Privacy Policy</a><br><br>
+Contact: <a href="mailto:emysolartv@gmail.com">emysolartv@gmail.com</a><br>
+WhatsApp: <a href="https://wa.me/2349131952537">+2349131952537</a><br>
+© 2026 EmySolar TV. All Rights Reserved.
+</footer>
+
+<div id="loginBox" class="modal"><div><h2>Login / Signup</h2><input id="uEmail" placeholder="Email"><input id="uName" placeholder="Your Name"><button class="btn" onclick="doLogin()">Continue</button><p class="small">By continuing you agree to our Terms & Privacy Policy.</p><button onclick="closeModal('loginBox')">Close</button></div></div>
+<div id="postBox" class="modal"><div><h2>New Post</h2><select id="pCat"><option value="solar">Solar</option><option value="news">News</option><option value="music">Music</option><option value="pi">Pi Network</option></select><input id="pTitle" placeholder="Title"><textarea id="pText" placeholder="Write something..."></textarea><input type="file" id="pImg" accept="image/*"><button class="btn" onclick="addPost()">Publish Post</button><button onclick="closeModal('postBox')">Close</button></div></div>
+<div id="adminBox" class="modal"><div><h2>Admin Panel 🔒</h2><p class="small">Admin Email: emysolartv@gmail.com</p><input id="adminPass" type="password" placeholder="Admin Password (admin123)"><button class="btn" onclick="adminLogin()">Unlock Admin</button><div id="adminPanel" style="display:none"><h3>Blocked Posts / Banned Words</h3><p class="small">Banned: scam, porn, sex, fraud, fake pi, hack, kill, abuse</p><input id="banWord" placeholder="Add banned word"><button class="btn" onclick="addBan()">Add Banned Word</button><div id="adminList"></div></div><button onclick="closeModal('adminBox')">Close</button></div></div>
+<div id="termsBox" class="modal"><div><h2>Terms & Conditions - EmySolar TV</h2><p class="small">1. No scam, fraud, porn, hate, or fake Pi Network posts. 2. Admin can block, delete, or ban any post/user that violates rules. 3. Users are responsible for their posts. 4. Pi payments, if any, follow Pi Network rules. 5. Contact: emysolartv@gmail.com, WhatsApp +2349131952537. 6. We can update these terms anytime.</p><button onclick="closeModal('termsBox')">Close</button></div></div>
+<div id="privacyBox" class="modal"><div><h2>Privacy Policy - EmySolar TV</h2><p class="small">We collect only your name, email and posts to run the site. We do NOT sell your data. Posts are public. You can request deletion via emysolartv@gmail.com or WhatsApp +2349131952537. We use local storage in your browser. Pi Login uses Pi Network authentication.</p><button onclick="closeModal('privacyBox')">Close</button></div></div>
+
 <script>
-var posts=[
-{cat:'solar',title:'Solar Power',text:'Solar panel dey work well for Lagos'},
-{cat:'news',title:'News Today',text:'Latest news for today'},
-{cat:'music',title:'Music',text:'New music video'}
+var BANNED=['scam','porn','sex','fraud','fake pi','hack','kill','abuse'];
+var posts=JSON.parse(localStorage.getItem('emy_posts')||'null')||[
+{cat:'solar',title:'Solar Power',text:'Solar panel dey work well for Lagos',user:'Admin',img:'',likes:5},
+{cat:'news',title:'News Today',text:'Latest news for today',user:'Admin',img:'',likes:3},
+{cat:'pi',title:'Pi Network Update',text:'Pi Network dey grow. Stay safe, no share your passphrase!',user:'Admin',img:'',likes:10},
+{cat:'music',title:'Music',text:'New music video',user:'Admin',img:'',likes:2}
 ];
 var currentCat='all';
-function setCat(c){
-currentCat=c;
-var btns=document.querySelectorAll('button');
-for(var i=0;i<btns.length;i++){btns[i].classList.remove('active');}
-var b=document.getElementById('btn-'+c);
-if(b){b.classList.add('active');}
-renderPosts();
-}
-function renderPosts(){
-var f=document.getElementById('feed');
-f.innerHTML='';
-for(var i=0;i<posts.length;i++){
-var p=posts[i];
-if(currentCat!=='all' && p.cat!==currentCat){continue;}
-var d=document.createElement('div');
-d.className='card';
-d.innerHTML='<b>'+p.cat.toUpperCase()+'</b><h2>'+p.title+'</h2><p>'+p.text+'</p>';
-f.appendChild(d);
-}
-}
-renderPosts();
+var currentUser=localStorage.getItem('emy_user')||'';
+function save(){localStorage.setItem('emy_posts',JSON.stringify(posts));}
+function isBanned(t){t=(t||'').toLowerCase();for(var i=0;i<BANNED.length;i++){if(t.indexOf(BANNED[i])>-1)return BANNED[i];}return null;}
+function openModal(id){document.getElementById(id).style.display='block';}
+function closeModal(id){document.getElementById(id).style.display='none';}
+function setCat(c){currentCat=c;var b=document.querySelectorAll('nav button');for(var i=0;i<b.length;i++)b[i].classList.remove('active');var el=document.getElementById('btn-'+c);if(el)el.classList.add('active');renderPosts();}
+function doLogin(){var e=document.getElementById('uEmail').value;var n=document.getElementById('uName').value||e;if(!e){alert('Enter email');return;}currentUser=n+' ('+e+')';localStorage.setItem('emy_user',currentUser);updateUser();closeModal('loginBox');alert('Welcome '+n);}
+function updateUser(){document.getElementById('userInfo').innerHTML=currentUser?'Logged in as: <b>'+currentUser+'</b> <button onclick="logout()">Logout</button>':'Not logged in - tap Login to post';}
+function logout(){currentUser='';localStorage.removeItem('emy_user');updateUser();}
+function addPost(){if(!currentUser){alert('Login first');openModal('loginBox');return;}var title=document.getElementById('pTitle').value;var text=document.getElementById('pText').value;var cat=document.getElementById('pCat').value;var bad=isBanned(title+' '+text);if(bad){alert('BLOCKED: This post contains banned word: '+bad+'\nYour post was blocked automatically. Contact emysolartv@gmail.com');return;}var file=document.getElementById('pImg').files[0];if(file){var r=new FileReader();r.onload=function(){posts.unshift({cat:cat,title:title,text:text,user:currentUser,img:r.result,likes:0});save();renderPosts();closeModal('postBox');};r.readAsDataURL(file);}else{posts.unshift({cat:cat,title:title,text:text,user:currentUser,img:'',likes:0});save();renderPosts();closeModal('postBox');}}
+function likePost(i){posts[i].likes=(posts[i].likes||0)+1;save();renderPosts();}
+function deletePost(i){if(confirm('Delete this post?')){posts.splice(i,1);save();renderPosts();}}
+function reportPost(i){alert('Post reported to Admin. Admin will review. Contact: emysolartv@gmail.com / +2349131952537');}
+function piLogin(){alert('Pi Network Login: This works inside Pi Browser with Pi SDK. Connect your Pi Wallet to continue. No passphrase sharing!');}
+function adminLogin(){if(document.getElementById('adminPass').value==='admin123'){document.getElementById('adminPanel').style.display='block';showAdmin();}else{alert('Wrong password');}}
+function addBan(){var w=document.getElementById('banWord').value.toLowerCase();if(w){BANNED.push(w);alert('Banned word added: '+w);showAdmin();}}
+function showAdmin(){var h='';for(var i=0;i<posts.length;i++){h+='<div class="card"><b>'+posts[i].title+'</b><br><button onclick="deletePost('+i+')">Block / Delete Post</button></div>';}document.getElementById('adminList').innerHTML=h;}
+function renderPosts(){var f=document.getElementById('feed');var q=(document.getElementById('searchBox').value||'').toLowerCase();f.innerHTML='';for(var i=0;i<posts.length;i++){var p=posts[i];if(currentCat!=='all'&&p.cat!==currentCat)continue;if(q&&(p.title+' '+p.text).toLowerCase().indexOf(q)===-1)continue;var d=document.createElement('div');d.className='card';var img=p.img?'<img src="'+p.img+'">':'';d.innerHTML='<b>'+p.cat.toUpperCase()+' - by '+p.user+'</b><h2>'+p.title+'</h2><p>'+p.text+'</p>'+img+'<div><button onclick="likePost('+i+')">❤️ '+(p.likes||0)+'</button> <button onclick="reportPost('+i+')">Report</button> <button onclick="deletePost('+i+')">Delete</button></div>';f.appendChild(d);}if(!f.innerHTML)f.innerHTML='<p class="small">No posts for this category yet.</p>';}
+function loadPiPrice(){fetch('https://api.coingecko.com/api/v3/simple/price?ids=pi-network&vs_currencies=usd,ngn').then(r=>r.json()).then(d=>{var usd=d['pi-network'].usd;var ngn=d['pi-network'].ngn;var txt='Pi: $'+usd+' | ₦'+ngn;document.getElementById('piPrice').innerHTML=txt;document.getElementById('piPrice2').innerHTML='$'+usd+' / ₦'+ngn;document.getElementById('piTime').innerHTML='Updated: '+new Date().toLocaleTimeString();}).catch(e=>{document.getElementById('piPrice').innerHTML='Pi: Live';document.getElementById('piPrice2').innerHTML='Live - check Pi Browser';});}
+loadPiPrice();setInterval(loadPiPrice,60000);
+updateUser();renderPosts();
 </script>
 </body>
 </html>
