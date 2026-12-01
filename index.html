@@ -6,7 +6,7 @@
 <style>
 body{margin:0;font-family:sans-serif;background:#f6f7f9;color:#222}
 body.dark{background:#111;color:#fff}
-body.dark .card,body.dark .cat,body.dark #notifBox{background:#222;color:#fff;border-color:#333}
+body.dark .card,body.dark .cat,body.dark #notifBox,body.dark #policyBox,body.dark #termsBox{background:#222;color:#fff;border-color:#333}
 body.dark .comments{background:#333}
 body.dark input,body.dark textarea,body.dark select{background:#333;color:#fff;border-color:#444}
 .top-fixed{position:sticky;top:0;z-index:50}
@@ -42,6 +42,7 @@ iframe{width:100%;height:230px;border:0;border-radius:14px}
 .footer{background:#111;color:#ccc;text-align:center;padding:28px 16px;line-height:1.7}.footer a{color:#facc15;text-decoration:none;margin:0 10px;font-weight:700}
 .small{font-size:13px;color:#777}
 #msgBox{font-weight:700;color:#0a7a2f;background:#e8f5e9;padding:10px;border-radius:10px;display:none}
+#policyBox,#termsBox{display:none;background:#fff;color:#222;border-radius:14px;padding:18px;margin:12px auto;max-width:1100px;text-align:left;line-height:1.7}
 </style>
 </head>
 <body>
@@ -75,7 +76,30 @@ iframe{width:100%;height:230px;border:0;border-radius:14px}
 <div id="feed"></div>
 </div>
 
-<div class="footer"><p><b>CONTACT US</b><br>Email: emysolartv@gmail.com<br>WhatsApp: +2349131952537<br><a class="wa" href="https://wa.me/2349131952537?text=Hello%20EMYSOLARTV" style="max-width:300px;margin:12px auto">Chat on WhatsApp</a></p><p>© 2026 EMYSOLARTV</p><p class="small" style="color:#999">Pi price is live market data only. EMYSOLARTV does not set price.</p></div>
+<div id="policyBox">
+<h3>Privacy Policy - EMYSOLARTV</h3>
+<p><b>1. What we collect:</b> Only your name / username and password you type when you Sign Up. We do NOT collect your Pi wallet password, Pi passphrase, bank details, or BVN. Never give your Pi passphrase to anybody.</p>
+<p><b>2. Where your data stays:</b> Your posts, likes and comments are saved on your own device browser (local storage) for now. We do not sell your data.</p>
+<p><b>3. Pi Network:</b> EMYSOLARTV is NOT owned by, endorsed by, or affiliated with Pi Network / Pi Core Team. Pi price shown here is live public market data only from CoinGecko. EMYSOLARTV does NOT set Pi price, does NOT sell Pi, does NOT buy Pi, and does NOT promise any Pi profit or Pi payment.</p>
+<p><b>4. Cookies:</b> We may use basic cookies to keep you signed in. No tracking for sale.</p>
+<p><b>5. Your rights:</b> You can delete your posts by clearing your browser data, or contact us to remove your account: emysolartv@gmail.com</p>
+<p><b>6. Children:</b> This site is for users 18 years and above, or with parent permission.</p>
+<button onclick="document.getElementById('policyBox').style.display='none'" style="background:#111;color:#fff;padding:10px 16px;border-radius:20px;border:0;font-weight:700">Close</button>
+</div>
+
+<div id="termsBox">
+<h3>Terms & Conditions - EMYSOLARTV</h3>
+<p><b>1. Respect:</b> No hate speech, no tribal attack, no bullying, no threat, no porn / nude content, no graphic violence.</p>
+<p><b>2. Truth:</b> No fake news, no scam, no Ponzi, no fake Pi giveaway, no “send Pi to double Pi”. Anybody wey post scam go be removed.</p>
+<p><b>3. Copyright:</b> Only post video / picture wey be your own or you get permission to post. No stolen content.</p>
+<p><b>4. Pi Rules:</b> Do NOT use this site to sell Pi, buy Pi, trade Pi for cash, or promise Pi returns. Do NOT ask anybody for Pi passphrase or wallet password. EMYSOLARTV is a community / news / entertainment site only, NOT a crypto exchange, NOT a Pi bank.</p>
+<p><b>5. Your Account:</b> You are responsible for wetin you post. Admin can remove any post or block any account wey break these rules, without warning.</p>
+<p><b>6. Disclaimer:</b> All Pi price, news and opinions here are for information only. EMYSOLARTV is not financial advice.</p>
+<p><b>7. Agreement:</b> By using EMYSOLARTV, you agree to these Terms and Privacy Policy.</p>
+<button onclick="document.getElementById('termsBox').style.display='none'" style="background:#111;color:#fff;padding:10px 16px;border-radius:20px;border:0;font-weight:700">Close</button>
+</div>
+
+<div class="footer"><p><b>CONTACT US</b><br>Email: emysolartv@gmail.com<br>WhatsApp: +2349131952537<br><a class="wa" href="https://wa.me/2349131952537?text=Hello%20EMYSOLARTV" style="max-width:300px;margin:12px auto">Chat on WhatsApp</a></p><p>© 2026 EMYSOLARTV</p><p><a href="#" onclick="showPolicy();return false">Privacy Policy</a> • <a href="#" onclick="showTerms();return false">Terms & Conditions</a></p><p class="small" style="color:#999">Pi price is live market data only. EMYSOLARTV does not set price. EMYSOLARTV is not affiliated with Pi Network.</p></div>
 
 <script>
 var currentUser=''; try{currentUser=localStorage.getItem('emy_user')||'';}catch(e){}
@@ -86,6 +110,8 @@ var tempMedia=null,tempType=null;
 function showMsg(t){var m=document.getElementById('msgBox');m.innerText=t;m.style.display='block';}
 function toggleDark(){document.body.classList.toggle('dark');}
 function showBell(){var b=document.getElementById('notifBox');b.style.display=(b.style.display==='block'?'none':'block');renderNotifs();}
+function showPolicy(){document.getElementById('policyBox').style.display='block';document.getElementById('termsBox').style.display='none';document.getElementById('policyBox').scrollIntoView();}
+function showTerms(){document.getElementById('termsBox').style.display='block';document.getElementById('policyBox').style.display='none';document.getElementById('termsBox').scrollIntoView();}
 function renderNotifs(){var l=document.getElementById('notifList');document.getElementById('bellCount').innerText=notifs.length;if(!notifs.length){l.innerHTML='No new notifications yet. When someone likes or comments, e go show here.';return;}var h='';for(var i=0;i<notifs.length;i++){h+='<div style="padding:8px 0;border-bottom:1px solid #eee">• '+notifs[i]+'</div>';}l.innerHTML=h;}
 function addNotif(t){notifs.unshift(t);try{localStorage.setItem('emy_notifs',JSON.stringify(notifs));}catch(e){}renderNotifs();}
 function clearNotifs(){notifs=[];try{localStorage.setItem('emy_notifs','[]');}catch(e){}renderNotifs();}
