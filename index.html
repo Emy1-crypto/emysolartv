@@ -47,22 +47,27 @@ footer a{color:#ffcc00}
 <div class="topbar">
 <button onclick="goHome()">🏠 HOME</button>
 <button onclick="openBox('menuBox')">☰ MENU</button>
-<button class="yellow" onclick="openBox('postBox')">+ POST</button>
+<header style="background:#000;color:#fff;text-align:center;padding:12px 10px;position:sticky;top:0;z-index:99">
+<h1 style="margin:0;font-size:28px">EmySolar TV 📺</h1>
+<p style="margin:2px 0;color:#ffcc00;font-size:13px">Solar • News • Music • Pi Network • Forum</p>
+<div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+<button onclick="showTab('home')" style="background:#ffcc00;border:none;padding:8px 14px;border-radius:20px;font-weight:bold">🏠 Home</button>
+<button onclick="showTab('posts')" style="background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold">📺 Posts</button>
+<button onclick="showTab('forum')" style="background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold">💬 Forum</button>
+<button onclick="showTab('videos')" style="background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold">🎬 Videos</button>
 </div>
-<div class="ticker"><marquee>🔥 Solar dey shine for Lagos! | Pi Network update dey come! | No share your Pi passphrase! | emysolartv@gmail.com | +2349131952537</marquee></div>
-<div class="pi"><span>⬤ <b>PI LIVE:</b> <span id="piPrice">Loading...</span></span><span id="piTime"></span></div>
-<div class="wrap">
-<div class="row">
-<button onclick="openBox('loginBox')" style="flex:1;background:#fff;color:#000;border:1px solid #ddd">Login / Signup</button>
-<button id="adminBtn" onclick="openBox('adminBox')" style="flex:1;background:#b00020;color:#fff;display:none">Admin</button><button onclick="piLogin()" style="background:#6a1b9a">Pi Login ⬤</button>
+</header>
+
+<div style="background:#cc0000;color:#fff;padding:8px;white-space:nowrap;overflow:hidden"><marquee>🔴 BREAKING: Solar day shine for Lagos! | Pi Network update don come! | No share your Pi passphrase! | EmySolar TV - Solar, News, Music, Pi & Forum in one place!</marquee></div>
+
+<div style="background:#111;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:bold">
+<span>● PI LIVE: <span id="piPrice">Loading...</span></span>
+<span id="clock">4:46 PM</span>
 </div>
-  <script>if(location.search.includes('admin'))document.getElementById('adminBtn').style.display='block'</script>
-<div class="row"><input id="searchBox" placeholder="Search Solar, African, Pi..."><button onclick="doSearch()">SEARCH</button></div>
-<div id="searchInfo" style="font-weight:bold"></div>
-<div class="tabs">
-<button id="t-home" class="on" onclick="showTab('home')">🏠 Home</button>
-<button id="t-posts" onclick="showTab('posts')">📺 Posts</button>
-<button id="t-forum" onclick="showTab('forum')">💬 Forum</button>
+
+<div style="display:flex;gap:6px;justify-content:center;padding:10px;flex-wrap:wrap">
+<button onclick="showTab('home')">Login / Signup</button>
+<button onclick="showTab('home')" style="background:#6a00ff;color:#fff;border:none;padding:8px 12px;border-radius:8px">Pi Login ●</button>
 </div>
 <div id="userInfo" class="small"></div>
 <div id="v-home">
