@@ -263,16 +263,19 @@ updateUserUI(); renderFeed();
   console.log("Firebase connected - EmySolar TV");
 </script>
 
-<script>
-const db2 = window.db || window.firestoreDb || (window.firebase ? firebase.firestore() : null);
+<script type="module">
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const db2 = getFirestore();
 const postText2 = document.getElementById('postText') || document.querySelector('textarea');
 const postBtn2 = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Post Now'));
 const feedBox2 = document.getElementById('feed') || document.querySelector('[id*="feed"]') || postText2?.parentElement?.parentElement;
 
 async function loadPosts2(){
-  if(!db2 || !feedBox2) return;
+  if(!feedBox2) return;
   try{
-    const snap = await db2.collection('posts').orderBy('createdAt','desc').get();
+    const q = query(collection(db2,'posts'), orderBy('createdAt','desc'));
+    const snap = await getDocs(q);
     snap.forEach(doc=>{
       const p = doc.data();
       if(document.querySelector(`[data-fid="${doc.id}"]`)) return;
@@ -290,14 +293,13 @@ if(postBtn2 && postText2){
   postBtn2.addEventListener('click', async ()=>{
     const txt = postText2.value.trim();
     if(!txt) return;
-    if(!db2){ alert('Firebase db no connect'); return; }
     try{
-      await db2.collection('posts').add({ text: txt, user: 'Emeka', time: new Date().toLocaleString(), createdAt: new Date() });
+      await addDoc(collection(db2,'posts'), { text: txt, user: 'Emeka', time: new Date().toLocaleString(), createdAt: serverTimestamp() });
       alert('Saved to Firebase!');
+      postText2.value='';
+      location.reload();
     }catch(e){ alert('Firebase error: '+e.message); }
   }, true);
-} else {
-  alert('Button not found - check code');
 }
 </script>
 </script></body>
