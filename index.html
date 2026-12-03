@@ -265,8 +265,8 @@ updateUserUI(); renderFeed();
 
 <script>
 const db2 = window.db || window.firestoreDb || (window.firebase ? firebase.firestore() : null);
-const postBtn2 = document.querySelector('button.bg-blue-600');
-const postText2 = document.getElementById('postText');
+const postText2 = document.getElementById('postText') || document.querySelector('textarea');
+const postBtn2 = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Post Now'));
 const feedBox2 = document.getElementById('feed') || document.querySelector('[id*="feed"]') || postText2?.parentElement?.parentElement;
 
 async function loadPosts2(){
@@ -296,6 +296,8 @@ if(postBtn2 && postText2){
       alert('Saved to Firebase!');
     }catch(e){ alert('Firebase error: '+e.message); }
   }, true);
+} else {
+  alert('Button not found - check code');
 }
 </script>
 </script></body>
