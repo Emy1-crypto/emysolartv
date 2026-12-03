@@ -247,5 +247,20 @@ async function loadPi(){
 loadPi(); setInterval(loadPi,60000);
 updateUserUI(); renderFeed();
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyCN53-UBPmgGnhoOEiU0HIYulkIWfc2PiU",
+    authDomain: "emysolartv-27f9d.firebaseapp.com",
+    projectId: "emysolartv-27f9d",
+    storageBucket: "emysolartv-27f9d.firebasestorage.app",
+    messagingSenderId: "123753159750",
+    appId: "1:123753159750:web:7956257392aaa7b417be47"
+  };
+  const app = initializeApp(firebaseConfig);
+  window.db = getFirestore(app);
+  console.log("Firebase connected - EmySolar TV");
+</script>
 </body>
 </html>
