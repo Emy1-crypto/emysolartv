@@ -210,7 +210,7 @@ function getEmbed(link){
   if(link.endsWith('.mp4')) return '<video controls src="'+link+'"></video>';
   return '<a href="'+link+'" target="_blank">'+link+'</a>';
 }
-function createPost(){
+async function createPost(){
   if(!currentUser) return alert('Please login first');
   let text=document.getElementById('postText').value.trim();
   let link=document.getElementById('postLink').value.trim();
@@ -218,10 +218,8 @@ function createPost(){
   if(!text && !link && !file) return alert('Write something or add media');
   let newPost={id:Date.now(),user:currentUser.name,email:currentUser.email,type:link||file?'video':'article',text,link,likes:0,reactions:{},comments:[],time:'Just now',fileUrl:''};
   if(file){
-    let reader=new FileReader();
-    reader.onload=e=>{newPost.fileUrl=e.target.result;newPost.fileType=file.type;posts.unshift(newPost);save();renderFeed();};
-    reader.readAsDataURL(file);
-  } else {posts.unshift(newPost);save();renderFeed();}
+newPost.fileUrl=await compressImage(file);newPost.fileType=file.type;posts.unshift(newPost);save();renderFeed();
+} else {posts.unshift(newPost);save();renderFeed();}
   document.getElementById('postText').value='';document.getElementById('postLink').value='';document.getElementById('postFile').value='';
 }
 function likePost(id){let p=posts.find(x=>x.id===id);p.likes++;save();renderFeed();}
